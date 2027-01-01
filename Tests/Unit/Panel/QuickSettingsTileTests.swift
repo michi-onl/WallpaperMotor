@@ -22,6 +22,7 @@ final class QuickSettingsTileTests: PanelTestCase {
       (QuickSettingsSection.openAtLogin, GeneralSettingsSection.launchAtLogin),
       (QuickSettingsSection.muteAll, PlaybackSettingsSection.muteAll),
       (QuickSettingsSection.activeDisplayOnly, PlaybackSettingsSection.activeDisplayOnly),
+      (QuickSettingsSection.hideAfterApplying, GeneralSettingsSection.hideAfterApplying),
       (QuickSettingsSection.liveEdits, DesktopSettingsSection.livePropertyEdits),
       (QuickSettingsSection.desktopWallpapers, DisplaysSettingsSection.desktops),
     ]
