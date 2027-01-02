@@ -373,7 +373,6 @@ private struct PlaylistEditor: View {
     }
     if source == .smart {
       PlaylistSmartRows(target: target, query: playlist.effectiveSmartQuery, off: false, forced: true)
-      PlaylistRow(title: matches(playlist)) { EmptyView() }
     }
     PlaylistRow(title: L("Order")) {
       DisplaysTitleMenu(
@@ -391,6 +390,7 @@ private struct PlaylistEditor: View {
         isOn: choice(playlist.preferHigherRated, "rated") { .preferHigherRated($0) })
     }
     if source == .list { chosen(playlist) }
+    if source == .smart { matched(playlist) }
   }
 
   private func title(of source: PlaylistSourceChoice, in collections: [CollectionRow]) -> String {
@@ -404,8 +404,23 @@ private struct PlaylistEditor: View {
     }
   }
 
-  private func matches(_ playlist: DisplayPlaylist) -> String {
-    PlaylistState.membershipNote(controller.smartCandidateCount(for: playlist))
+  /// The wallpapers the smart rules match now. The rules decide, so a row has nothing to move or remove.
+  @ViewBuilder private func matched(_ playlist: DisplayPlaylist) -> some View {
+    let ids = controller.smartPlaylistMemberIDs(for: playlist)
+    PlaylistRow(title: PlaylistState.membershipNote(ids?.count)) { EmptyView() }
+    if let ids, !ids.isEmpty {
+      // Lazy: loose rules can match the whole library.
+      LazyVStack(spacing: 0) {
+        ForEach(ids.compactMap { controller.libraryRow(id: $0) }) { row in
+          PlaylistWallpaperFace(row: row)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 12)
+            .frame(height: 44)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("playlist-match-\(row.id)")
+        }
+      }
+    }
   }
 
   /// The chosen wallpapers the library still has, in playing order.
@@ -569,7 +584,7 @@ private struct PlaylistWallpapers: View {
           .help(L("Drag to reorder"))
           .accessibilityHidden(true)
       }
-      face(row).frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
+      PlaylistWallpaperFace(row: row).frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
         .accessibilityActions {
@@ -608,16 +623,6 @@ private struct PlaylistWallpapers: View {
       })
   }
 
-  private func face(_ row: LibraryRow) -> some View {
-    HStack(spacing: 10) {
-      PanelImage(source: row.coverSource, pointSize: 56)
-        .frame(width: 56, height: 32)
-        .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
-        .accessibilityHidden(true)
-      Text(verbatim: row.title).font(.panel(.body)).lineLimit(1)
-    }
-  }
-
   private func select(by step: Int) -> KeyPress.Result {
     let index = rows.firstIndex { $0.id == selectedID }.map { $0 + step } ?? 0
     guard rows.indices.contains(index) else { return .ignored }
@@ -647,6 +652,21 @@ private struct PlaylistWallpapers: View {
   ) -> Task<Void, Never> {
     controller.launch(PanelActionCoordinator.key("playlistReorder", id: plan.id), policy: policy) {
       try await controller.reorderPlaylist(plan.id, to: order, expected: expected)
+    }
+  }
+}
+
+/// A wallpaper's cover and title in the editor's lists.
+private struct PlaylistWallpaperFace: View {
+  let row: LibraryRow
+
+  var body: some View {
+    HStack(spacing: 10) {
+      PanelImage(source: row.coverSource, pointSize: 56)
+        .frame(width: 56, height: 32)
+        .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
+        .accessibilityHidden(true)
+      Text(verbatim: row.title).font(.panel(.body)).lineLimit(1)
     }
   }
 }

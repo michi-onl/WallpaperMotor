@@ -746,6 +746,38 @@ final class ShellRenderTests: PanelTestCase {
     }
   }
 
+  func testASmartPlaylistListsItsMatchesAndBuildsOnlyTheRowsOnScreen() async throws {
+    try await withPanel { panel in
+      try await ShellFixtures.seed(panel.store, bridge: panel.bridge)
+      let controller = panel.controller
+      let ids = (0..<200).map { "long-\($0)" }
+      panel.store.librarySnapshot.wallpapers = ids.map { OrganizationFixtures.wallpaper($0) }
+      let playlist = try await controller.createPlaylist()
+      try await controller.editPlaylist(playlist, by: .source(.smart))
+      controller.playlistsPage.show(playlist)
+      let hosting = NSHostingView(
+        rootView: PlaylistsPage()
+          .environment(controller)
+          .environment(\.panelImages, controller.images)
+          .panelTheme(theme: controller.theme, locale: PanelLocale.shared))
+      let size = NSRect(x: 0, y: 0, width: 760, height: 900)
+      hosting.frame = size
+      let window = NSWindow(contentRect: size, styleMask: [.borderless], backing: .buffered, defer: false)
+      window.isReleasedWhenClosed = false
+      window.contentView = hosting
+      defer {
+        window.contentView = nil
+        window.close()
+      }
+      hosting.layoutSubtreeIfNeeded()
+      try await Task.sleep(for: .milliseconds(300))
+      hosting.layoutSubtreeIfNeeded()
+      let shown = Set(AccessibilityElement.everything(in: hosting).map(\.identifier))
+      XCTAssertTrue(shown.contains("playlist-match-long-0"))
+      XCTAssertFalse(shown.contains("playlist-match-long-199"))
+    }
+  }
+
   /// Each key with the character a Mac keyboard sends for it, after a click on the row; Return confirms. SwiftUI takes the
   /// click only in a window that is ordered in, so this one is transparent and below the desktop.
   func testEitherDeleteKeyRemovesTheSelectedWallpaperFromThePlaylist() async throws {

@@ -145,6 +145,7 @@ with zero background polling. Rules can filter by:
   wallpapers with a recorded energy rating match an explicit energy limit.
 - **Favorites only** and **Exclude mature** (omitting wallpapers tagged Mature or R-18).
 
+The editor lists the wallpapers that match now, under their count.
 The editor and Settings show **Checking local wallpaper tags…** while a rule waits for
 project tags. The count uses local project tags and your personal tags, just like rotation.
 Tags found only on Steam remain searchable in the Library. An unreadable project contributes
