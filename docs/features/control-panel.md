@@ -249,13 +249,13 @@ canvas, the widgets' layers and an inspector with tabs, which do not scroll as o
   selected section with the person's disclosure choices intact.
 - **Quick Settings** groups native switches that control the same
   preferences as their full rows. **Launch at login**, **Mute all wallpapers**,
-  **Different wallpaper for each desktop**, **Only play on the display I’m using**
-  and **Show property edits on the desktop as I make them** share those rows’ names.
+  **Different wallpaper for each desktop**, **Only play on the display I’m using**,
+  **Hide window after applying a wallpaper** and
+  **Show property edits on the desktop as I make them** share those rows’ names.
   The previous short names still work in search. The desktop switch names the target when
   there are several displays and explains when Space choices are unavailable. The active
   display switch appears with two or more enabled displays or while on. Other switches include
-  **Lock screen** and **Screen Saver** (both experimental), **Desktop Picture** and
-  **Hide After Applying**. A switch that
+  **Lock screen** and **Screen Saver** (both experimental) and **Desktop Picture**. A switch that
   cannot be switched is disabled with its reason (Desktop Picture leaves the reason to
   its row). Below the switches are modules with
   segmented controls: the **Quality** preset (Low, Medium, High; Custom shows when

@@ -179,7 +179,7 @@ the foot of the menu bar menu; the Shortcuts app shows its own.
 
 ## Keyboard shortcuts
 
-**Settings → Keyboard shortcuts** records one or more shortcuts for each of
+**Settings → Keyboard Shortcuts** records one or more shortcuts for each of
 **Play or pause wallpapers**, **Mute or unmute wallpapers**, **Previous wallpaper**, **Next wallpaper**, **Random wallpaper** (from every
 wallpaper, on the target display), **Open the control panel**, **Toggle desktop widgets**, **Toggle desktop icons**, **Presentation mode**, and **Wallpaper carousel** ([the carousel](wallpaper-carousel.md)), plus optional per-layout shortcuts for saved display layouts.
 None is set until recorded, so the app never takes a combination another app
@@ -312,7 +312,7 @@ any case, and an optional `collection=` (collection id or name); any other value
 
 A link with an unknown command, a query value the command does not take, a value
 given twice, or a path is ignored and logged rather than guessed at. A browser
-asks before it opens the app. **Settings → Keyboard shortcuts → Shortcuts app and links**
+asks before it opens the app. **Settings → Keyboard Shortcuts → Shortcuts app and links**
 lists the links. Plan and preset IDs are the IDs in their saved records, not their
 display names; Shortcuts supplies name-based pickers without requiring these IDs.
 

@@ -38,7 +38,7 @@ struct CollectionsFilterGroup: View {
       } label: {
         Label("New collection…", systemImage: "plus")
       }
-      .buttonStyle(.link)
+      .buttonStyle(.panelLink)
       .font(.system(size: 12))
       .disabled(editor.isChanging || editor.mode == .create)
       .accessibilityIdentifier("collection-new")

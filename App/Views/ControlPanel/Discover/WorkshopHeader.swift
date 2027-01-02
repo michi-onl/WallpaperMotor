@@ -565,10 +565,14 @@ struct WorkshopFavoritesBar: View {
       }
       .pickerStyle(.inline)
     } label: {
-      Text(verbatim: order.panelTitle)
+      HStack(spacing: 4) {
+        Text(verbatim: order.panelTitle)
+        PanelMenuChevron()
+      }
     }
     .menuStyle(.button)
     .buttonStyle(.panelCapsule)
+    .menuIndicator(.hidden)
     .fixedSize()
     .help(L("Sort favorites"))
     .accessibilityLabel(Text("Sort favorites"))

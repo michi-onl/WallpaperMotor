@@ -29,7 +29,8 @@ struct QuickSettingsSection: View {
     id: "quick.tile-active-display-only", section: .quick,
     title: PlaybackSettingsSection.activeDisplayOnly.title, keywords: ["Active Display Only"])
   static let hideAfterApplying = SettingsItem(
-    id: "quick.tile-hide-after-applying", section: .quick, title: "Hide After Applying")
+    id: "quick.tile-hide-after-applying", section: .quick,
+    title: GeneralSettingsSection.hideAfterApplying.title, keywords: ["Hide After Applying"])
   static let liveEdits = SettingsItem(
     id: "quick.tile-live-edits", section: .quick,
     title: DesktopSettingsSection.livePropertyEdits.title, keywords: ["Live Edits"])
