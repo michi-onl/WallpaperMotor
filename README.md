@@ -47,8 +47,8 @@
 
 1. **Download** the [free disk image](https://www.wallpapermachine.app/download) for the latest version.
 2. **Install**: open it and drag WallpaperMachine to Applications.
-3. **Open** it. Apple notarized the releases after 1.8.2, so they open right away. macOS
-   blocks the first launch of 1.8.2 and older until you click **Open Anyway** in
+3. **Open** it. Releases after 1.8.2 are notarized by Apple and open right away. For 1.8.2
+   and older, macOS blocks the first launch until you click **Open Anyway** in
    System Settings → Privacy & Security.
 
 With [Homebrew](https://brew.sh), one command does the first two steps:
@@ -60,29 +60,31 @@ brew install --cask wallpapermachine
 For Nix, the [Nix guide](docs/nix.md) covers the flake package and declarative
 configuration with Home Manager or nix-darwin.
 
-On first launch, a guide helps you set up the app. The app checks for updates and asks before downloading.
-The [install guide](https://www.wallpapermachine.app/guides/install/) shows each
-step with pictures.
+On first launch, a guide helps you set up the app. The app checks for updates on its own and asks
+before downloading one. The [install guide](https://www.wallpapermachine.app/guides/install/)
+shows each step with pictures.
 
-- **Without a Steam account:** the bundled video wallpaper Aurora Drift, pixiv illustrations,
-  your own videos and pictures, and browsing the whole Workshop.
-- **With a Steam account that owns Wallpaper Engine:** Workshop downloads, and scene
-  wallpapers, which use shared resources from the Wallpaper Engine you own.
+What you can use depends on your Steam account:
 
-Some wallpapers may look different than in Wallpaper Engine, and Application wallpapers don't run.
+- **Without one:** play the bundled video wallpaper Aurora Drift, pixiv illustrations and
+  your own videos and pictures, and browse the whole Workshop.
+- **With one that owns Wallpaper Engine:** also download from the Workshop and play scene
+  wallpapers, which need shared resources from your copy of Wallpaper Engine.
+
+Some wallpapers may look different from how they do in Wallpaper Engine, and Application wallpapers don't run.
 
 To build it yourself, see [Build from source](#build-from-source).
 
 ## The app
 
-One window with tabs across the top: your library (all wallpapers, favorites and your
-collections), Steam Workshop and pixiv to browse, and Settings, with what is playing in a bar
-along the bottom. You can [try a demo with a sample library in your browser](https://www.wallpapermachine.app/#app).
+The app is one window. Tabs across the top open your library (all wallpapers, favorites and
+your collections), Steam Workshop, pixiv and Settings, and a bar along the bottom shows what is
+playing. You can [try a demo with a sample library in your browser](https://www.wallpapermachine.app/#app).
 
 When you close the window, the app keeps running in the menu bar. From there you can pause,
-resume, mute or go to the previous, next or a random wallpaper, on each display separately if
-you have more than one. When it launches at login, it starts in the menu bar without opening
-the window.
+resume, mute, or switch to the previous, next or a random wallpaper. If you have several
+displays, you can control each one separately. When the app launches at login, it starts in the
+menu bar without opening the window.
 
 | Feature | What it does |
 | :--- | :--- |
@@ -95,7 +97,7 @@ the window.
 | [Automation](docs/features/automation.md) | Change wallpapers by time, sunrise and sunset, appearance or Focus, or control them from Shortcuts and Siri. |
 | [Your own files](docs/features/control-panel.md#downloads-and-import) | Import videos, pictures and Wallpaper Engine folders, or [link a folder](docs/features/linked-folders.md) so that new files in it show up in the library. |
 
-The app can also save [pixiv](docs/features/pixiv.md) illustrations as wallpapers, make wallpapers [react to music](docs/features/audio-response.md)
+The app can also save [pixiv](docs/features/pixiv.md) illustrations as wallpapers, make wallpapers [react to music](docs/features/audio-response.md),
 and [back up your setup](docs/features/backup-restore.md). The animated [lock screen and screen saver](docs/features/lock-screen.md) are experimental.
 The app is available in English, [简体中文, 繁體中文, 日本語, 한국어 and Português](docs/features/control-panel.md#language).
 The [documentation](docs/README.md) covers every feature.
@@ -103,18 +105,21 @@ The [documentation](docs/README.md) covers every feature.
 ## Privacy and security
 
 - **Privacy.** The app connects to Steam for the Workshop, to pixiv when you open
-  it, and to our website (or GitHub) for update checks. It also sends a
-  [daily count](docs/features/telemetry.md#daily-active-count) that it ran that day, with
-  its version and no install ID, so we know how many Macs use it. If you turn on
-  [Send performance data](docs/features/telemetry.md), it sends one small report a day
-  with load times, frame rates, memory and energy use, and whether the app crashed. The
+  it, and to our website (or GitHub) for update checks. Sign-ins and passwords stay on
+  your Mac.
+
+  Once a day, the app sends a [count](docs/features/telemetry.md#daily-active-count) that it
+  ran, with its version and no install ID, so we know how many Macs use it.
+
+  Performance reports are off until you turn on
+  [Send performance data](docs/features/telemetry.md). The app then sends one small report a
+  day with load times, frame rates, memory and energy use, and whether the app crashed. The
   report also holds the Workshop IDs of wallpapers you used, your Mac's model, hardware
-  and macOS version, and a random install ID. It has no names, files or
-  account details, and turning it off deletes what was sent. Sign-ins and passwords stay
-  on your Mac.
-- **Signed updates.** Sparkle checks WallpaperMachine’s signed feed and verifies the
-  archive before extraction. Updates come through our website with GitHub as a backup;
-  [you choose when to download and restart](docs/features/updates.md).
+  and macOS version, and a random install ID. It has no names, files or account details, and
+  turning it off deletes what was sent.
+- **Signed updates.** The updater, Sparkle, checks the signatures of WallpaperMachine's update
+  feed and of each download before unpacking it. Updates come from our website, with GitHub
+  as a backup, and [you choose when to download and restart](docs/features/updates.md).
 - **Verifiable builds.** [GitHub Actions](docs/release.md#build-buildyml) builds and tests
   every release from a tagged commit, then publishes it with a SHA-256 checksum and a
   build provenance attestation. To check that a download came from this repository's
@@ -125,7 +130,7 @@ The [documentation](docs/README.md) covers every feature.
 
 ## Architecture
 
-The app is written in Swift with AppKit and SwiftUI. Its renderer is written in Rust, with a C++ scene engine, and draws scenes on Metal.
+The app is written in Swift with AppKit and SwiftUI. Its renderer is written in Rust, with a C++ scene engine, and draws scenes with Metal.
 
 See [docs/architecture.md](docs/architecture.md) for how the parts work together and
 [docs/repository-layout.md](docs/repository-layout.md) for where each file is.
@@ -156,23 +161,25 @@ animated lock screen needs macOS 26 Tahoe or later. Intel Macs aren't supported.
 
 No. WallpaperMachine plays scene, video and web wallpapers, but some Workshop
 items may not look the same as in Wallpaper Engine, and Application wallpapers
-don't run. If one looks wrong,
-**Not working? Report on GitHub** in its details opens a new
-[GitHub issue](https://github.com/WallpaperMachine/WallpaperMachine/issues) with
-that wallpaper's information filled in, for you to check and send. To attach
+don't run.
+
+If a wallpaper looks wrong, click **Not working? Report on GitHub** in its details.
+This opens a new [GitHub issue](https://github.com/WallpaperMachine/WallpaperMachine/issues)
+with the wallpaper's information filled in, for you to check and send. To attach
 logs, export a [diagnostics report](docs/features/diagnostics.md) from
-Settings → Storage → Troubleshooting. Home folder paths, your Mac user name and
-Steam account names are replaced first.
+Settings → Storage → Troubleshooting. The app replaces home folder paths, your Mac
+user name and Steam account names in the report.
 
 </details>
 
 <details>
 <summary><b>Does it use my proxy?</b></summary>
 
-Yes, the macOS system proxy: browsing, previews and SteamCMD downloads all follow
-System Settings → Network → Details → Proxies, so there is no separate setting.
-A proxy app in rule mode still decides by host name, so if Steam downloads fail
-outside global mode, route `steamserver.net`, `steamcontent.com`,
+Yes. Browsing, previews and SteamCMD downloads all use the macOS system proxy from
+System Settings → Network → Details → Proxies, so the app has no separate setting.
+
+A proxy app in rule mode still decides by host name. If Steam downloads only work
+in global mode, route `steamserver.net`, `steamcontent.com`,
 `steamcommunity.com` and `steampowered.com` through the proxy
 ([details](docs/features/workshop-downloads.md#proxies)).
 
@@ -190,16 +197,16 @@ so there are no submodules to fetch.
 python3 scripts/build.py --configuration Release   # renderer, bindings, Xcode project, app
 ```
 
-The app lands in `build/Build/Products/Release/WallpaperMachine.app`.
+The built app is in `build/Build/Products/Release/WallpaperMachine.app`.
 `python3 scripts/test.py` runs the tests, and
 `python3 scripts/package.py --configuration Release --install` makes the bundle
 self-contained, wraps it in a disk image and copies it to `~/Applications`.
 Scene wallpapers also need shared resources from a Wallpaper Engine you own.
 
-Toolchain, packaging and troubleshooting: [docs/build.md](docs/build.md).
-Working on the code: [CONTRIBUTING.md](CONTRIBUTING.md).
-Translating the app, or asking for another language: [Crowdin](https://translate.wallpapermachine.app/project/wallpaper-machine),
-no code needed ([how it reaches the app](docs/localization.md#contributing-translations)).
+- Toolchain, packaging and troubleshooting: [docs/build.md](docs/build.md)
+- Working on the code: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Translating the app or asking for another language: [Crowdin](https://translate.wallpapermachine.app/project/wallpaper-machine),
+  no code needed ([how translations reach the app](docs/localization.md#contributing-translations))
 
 ## Documentation
 
@@ -264,10 +271,10 @@ and a link, a person with their avatar. Sponsoring does not unlock any features.
 Thank you to every Priority Support member. Those who choose to be shown are listed here and on the
 [thank-you wall](https://www.wallpapermachine.app/#sponsors). The listing is off by
 default for new buyers and isn't part of what they buy. Members who bought Priority
-Support under its earlier name, Supporter, keep the place they were promised.
+Support under its earlier name, Supporter, keep the place on the wall they were promised.
 
 [Priority Support](https://www.wallpapermachine.app/pricing/) is a paid service
-that answers your questions first; the app and its source stay free for everyone.
+that gets your questions answered first. The app and its source stay free for everyone.
 To sponsor the project, see [SPONSORS.md](SPONSORS.md).
 
 <!-- supporters:start: written by scripts/update_sponsors.py from the website's thank-you wall; edits here are overwritten -->
@@ -284,12 +291,14 @@ recorded in [ThirdParty/provenance.json](ThirdParty/provenance.json). Every reci
 keeps every right the GPL grants, whether or not they buy Priority Support.
 
 [LICENSING.md](LICENSING.md) explains where the code comes from, the license of
-each third-party component, Priority Support, and where the source of each download is. The
-Apache-2.0 and GPL-3.0 components the build used to link (MoltenVK, the Vulkan loader,
+each third-party component, Priority Support, and where the source of each download is.
+
+The Apache-2.0 and GPL-3.0 components the build used to link (MoltenVK, the Vulkan loader,
 SPIRV-Tools, glslang, the vendored spirv_reflect, and the spirv Rust crate) were removed
-on 2026-10-17 under the earlier GPL-2.0-only policy and are GPLv3-compatible. Workshop
-wallpapers belong to their creators, and scene resources come from a Wallpaper
-Engine you own; the app bundles neither.
+on 2026-10-17 under the earlier GPL-2.0-only policy and are GPLv3-compatible.
+
+Workshop wallpapers belong to their creators, and scene resources come from a Wallpaper
+Engine you own. The app bundles neither.
 
 ---
 
