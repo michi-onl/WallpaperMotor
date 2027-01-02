@@ -149,6 +149,68 @@ final class LockScreenWallpaperServiceTests: XCTestCase {
     try await service.shutdown()
   }
 
+  /// A restart keeps the selection, and the next launch goes on from it without a store write or a
+  /// reload that would show the system wallpaper. The originals still come back at a normal quit.
+  @MainActor
+  func testSelectionKeptAcrossARestartIsAdoptedAndStillRestorable() async throws {
+    let original = fixture()
+    try write(original)
+    var reloads = 0
+    let makeService = { [self] in
+      LockScreenWallpaperService(
+        prepareExtension: {}, notifyConfigurationChanged: {}, scenes: { [self] in [scene()] },
+        selection: LockScreenWallpaperSelection(storeURL: store, journalURL: journal, reload: { reloads += 1 }),
+        exchange: exchange, defaults: defaults, scheduleMonitor: scheduleMonitor, displayUUID: { _ in "one" })
+    }
+    let responder = readinessResponder()
+    defer { responder.cancel() }
+    let service = makeService()
+    service.setEnabled(true)
+    await waitFor("the lock screen") { !service.isBusy }
+    XCTAssertTrue(service.isEnabled, service.errorMessage ?? service.status)
+    let selected = try Data(contentsOf: store)
+    let manifest = exchange.appendingPathComponent(LockScreenConfiguration.fileName)
+    let published = try Data(contentsOf: manifest)
+    XCTAssertNotEqual(try storeValue(selected), original as NSDictionary)
+
+    try await service.shutdown(keepingSelection: true) { XCTFail("the posters' originals stay too") }
+    reloads = 0
+    let relaunched = makeService()
+    try await relaunched.start()
+    XCTAssertEqual(try Data(contentsOf: store), selected)
+    XCTAssertEqual(try Data(contentsOf: manifest), published)
+    XCTAssertEqual(reloads, 0)
+
+    relaunched.refresh()
+    await waitFor("the relaunched lock screen") { !relaunched.isBusy }
+    XCTAssertTrue(relaunched.isEnabled, relaunched.errorMessage ?? relaunched.status)
+    try await relaunched.shutdown()
+    XCTAssertEqual(try storeValue(Data(contentsOf: store)), original as NSDictionary)
+  }
+
+  /// A wallpaper chosen in System Settings before the app ran again is kept, as after a crash.
+  @MainActor
+  func testSelectionChangedBeforeTheRelaunchIsRecoveredNotAdopted() async throws {
+    try write(fixture())
+    let first = LockScreenWallpaperSelection(storeURL: store, journalURL: journal, reload: {})
+    try await first.synchronize(desktopDisplays: ["one"], screenSaverDisplays: [], revision: "a")
+    var changed = try XCTUnwrap(storeValue(Data(contentsOf: store)) as? [String: Any])
+    var displays = try XCTUnwrap(changed["Displays"] as? [String: [String: Any]])
+    displays["one"]?["Desktop"] = choice("chosen")
+    changed["Displays"] = displays
+    try write(changed)
+
+    let relaunched = LockScreenWallpaperSelection(storeURL: store, journalURL: journal, reload: {})
+    XCTAssertFalse(try relaunched.adopt())
+    try await relaunched.recover()
+    let recovered = try XCTUnwrap(storeValue(Data(contentsOf: store))["Displays"] as? [String: [String: Any]])
+    XCTAssertEqual(recovered["one"]?["Desktop"] as? NSDictionary, choice("chosen") as NSDictionary)
+  }
+
+  private func storeValue(_ data: Data) throws -> NSDictionary {
+    try XCTUnwrap(PropertyListSerialization.propertyList(from: data, format: nil) as? NSDictionary)
+  }
+
   @MainActor
   func testIndependentSaverWorksWithoutDesktopAssignmentAndPersistsItsChoice() async throws {
     let original = fixture()

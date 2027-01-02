@@ -265,14 +265,17 @@ final class LockScreenWallpaperService {
     return { source.cancel() }
   }
 
-  /// Always recover before either native or PNG providers are allowed to start.
+  /// Always recover before either native or PNG providers are allowed to start, unless the lock
+  /// screen can go on from the selection the last run left: restoring that one first would show
+  /// the system wallpaper until the first update.
   func start() async throws {
     defer { updateMonitor() }
     isRequested = lockScreenPreferences.isKeptOn
     screenSaverRequested = screenSaverPreferences.isKeptOn
     rotation.start()
     do {
-      try await selection.recover()
+      // A journal that cannot be read is `recover`'s to report.
+      if !isRequested || (try? selection.adopt()) != true { try await selection.recover() }
       recovered = true
       if isRequested { status = String(localized: "Waiting for committed wallpapers…") }
       if screenSaverRequested {
@@ -533,7 +536,11 @@ final class LockScreenWallpaperService {
     return timer
   }
 
-  func shutdown(restoringDesktop: () async throws -> Void = {}) async throws {
+  /// With `keepingSelection` the system wallpapers are not restored: the extension keeps the
+  /// desktop and the lock screen, and the journal stays for the next launch (`start`).
+  func shutdown(
+    keepingSelection: Bool = false, restoringDesktop: () async throws -> Void = {}
+  ) async throws {
     stopping = true
     deferredDesktopRefresh = nil
     updateMonitor()
@@ -547,6 +554,7 @@ final class LockScreenWallpaperService {
       work = nil
       isChangingSettings = false
     }
+    if keepingSelection { return }
     do {
       try await restoreNativeSelection()
       ownsDesktopProvider = false

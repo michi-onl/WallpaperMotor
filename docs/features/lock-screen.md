@@ -647,6 +647,13 @@ grep 'firstFrameAfter\|First frame took\|Connection closed\|Request shape' ~/Lib
 Disabling either control restores only its still-owned selections. Quitting restores
 both. Wallpaper and screen-saver changes made elsewhere are preserved.
 
+A logout, restart or shutdown keeps both selections when the app opens at login
+([desktop picture](desktop-picture.md#logout-restart-and-shutdown)), so the lock screen, the
+desktop and the menu bar show the wallpaper before the app has loaded. The next launch with
+**Animate lock screen** on takes the journal up without restoring
+(`LockScreenWallpaperSelection.adopt`), provided every journaled selection is still the app's.
+If one was changed meanwhile, it recovers as after a crash and keeps that choice.
+
 If the native provider replaced a desktop poster, quit restores the native selection
 first, then waits for WallpaperAgent's asynchronous reload and restores the poster's
 saved original (poster ownership and the quit wait are described in

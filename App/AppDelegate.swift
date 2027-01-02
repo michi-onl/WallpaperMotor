@@ -1578,8 +1578,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     func applicationWillTerminate(_ notification: Notification) {
-        // A quit that ran its stages restored the desktop and let the sync go; any other puts
-        // the desktop back here.
+        // A quit that ran its stages restored the desktop (or kept it for the launch at login)
+        // and let the sync go; any other puts the desktop back here.
         tearDownServices(restoringDesktop: true)
         if let displayChangeObserver {
             NotificationCenter.default.removeObserver(displayChangeObserver)
@@ -1728,10 +1728,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     /// Puts the user's own desktop picture back, the lock screen's first. A failure or a
-    /// stall cancels the quit.
+    /// stall cancels the quit. A logout, restart or shutdown keeps the wallpaper's picture when
+    /// the app opens at login: the desktop and the menu bar then show it from the first moment,
+    /// not the system's until the app has loaded. The journals stay for that launch.
     private func restoreDesktopForQuit(_ wallpaperRestorer: DesktopWallpaperSync?) async throws {
         await wallpaperRestorer?.drainPendingWrites()
         try Task.checkCancellation()
+        if quitMode == .powerOff, store?.settingsSnapshot.launchAtLoginEnabled == true {
+            AppLog.info("quit: power off; keeping the desktop picture for the launch at login")
+            try await store?.lockScreenWallpaper?.shutdown(keepingSelection: true)
+            return
+        }
         if let lockScreen = store?.lockScreenWallpaper {
             try await lockScreen.shutdown {
                 try await wallpaperRestorer?.restoreForTermination()

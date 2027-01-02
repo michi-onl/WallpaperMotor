@@ -182,6 +182,38 @@ final class LockScreenWallpaperSelection {
     try await synchronizeSelection(desktopDisplays: [], screenSaverDisplays: [], recovering: true)
   }
 
+  /// Takes up the selection an earlier run left in place, so a launch need not show the system
+  /// wallpaper first. False, with nothing taken, when there is none or the store no longer shows
+  /// all of it (a choice made in System Settings meanwhile); `recover` then sorts it out.
+  func adopt() throws -> Bool {
+    guard FileManager.default.fileExists(atPath: journalURL.path),
+      let root = try PropertyListSerialization.propertyList(from: Data(contentsOf: storeURL), format: nil)
+        as? [String: Any]
+    else { return false }
+    let journaled = try Self.decodeEntries(Data(contentsOf: journalURL))
+    let intact = journaled.allSatisfy { entry in
+      // macOS rewrites the fallbacks it copies, and reconciling never requires them to be ours.
+      if entry.observeOnly == true { return true }
+      guard let node = Self.node(root, path: entry.path) else {
+        // The global choice is removed while a mode is on; a Space can be gone after a restart.
+        return entry.path == Self.globalPath
+          || (entry.path[0] == "Spaces" && Self.node(root, path: Array(entry.path.prefix(2))) == nil)
+      }
+      if entry.path == Self.globalPath {
+        let global = Self.separatedLinked(node)
+        return entry.ownedFields.allSatisfy { global[$0] == nil || Self.ownsRevisionedSelection(global[$0]) }
+      }
+      return entry.ownedFields.allSatisfy { Self.ownsRevisionedSelection(node[$0]) }
+    }
+    guard intact, !journaled.isEmpty else { return false }
+    entries = journaled
+    readoptionNeedsPersistence = false
+    hasPersistedJournal = true
+    // As in `recoverSelection`: the last run may have ended between its write and the reload.
+    restartPending = true
+    return true
+  }
+
   func checkCompatibility() throws {
     let root =
       try PropertyListSerialization.propertyList(from: Data(contentsOf: storeURL), format: nil)

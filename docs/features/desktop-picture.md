@@ -595,6 +595,16 @@ the same ordered stages with shorter deadlines and goes on whatever restoration 
 | exit fuse after the quit finished | 5 s | 2 s |
 | restoration fails or does not finish | the quit is refused, with the alert and the panel | the quit goes on |
 
+When the app opens at login, this quit does not restore anything (`restoreDesktopForQuit`).
+Restoring would show the user's own picture, and tint the menu bar from it, between the login
+and the moment the app has loaded its wallpaper again. The poster or the native lock-screen
+selection stays, and so do the journals of the originals, as after a crash. The launch goes on
+from them: poster sync recognizes its poster, and the lock screen
+[adopts its selection](lock-screen.md#turning-it-off). A quit from the menu still restores. The
+picture also stays if another app calls the logout off after this one has quit; opening the app
+again and quitting it restores the originals. Without the login item, the quit restores under
+the limits above.
+
 The budgets are judgments, not measurements; the stage durations every quit logs are what
 to tune them from.
 
