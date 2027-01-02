@@ -716,6 +716,21 @@ final class WallpaperAutomationSchedulerTests: XCTestCase {
         XCTAssertEqual(states["primary"], original)
     }
 
+    func testAFocusForAllDisplaysChangesAndRestoresEachOne() async throws {
+        let original = states
+        let filter = WallpaperFocusFilter()
+        filter.action = .wallpaper
+        filter.wallpaper = .init(id: "work", title: "Work")
+        filter.display = .init(id: "primary", title: "Primary")
+        filter.allDisplays = true
+        focus.set(nil, selection: try filter.wallpaperSelection())
+        let scheduler = scheduler(); scheduler.start(); defer { scheduler.stop() }; await settle()
+        XCTAssertEqual(states["primary"]?.wallpaperID, "work")
+        XCTAssertEqual(states["secondary"]?.wallpaperID, "work")
+        focus.set(nil); await settle()
+        XCTAssertEqual(states, original)
+    }
+
     func testFocusExitUsesTheLatestScheduleInsteadOfReplayingMissedChanges() async throws {
         try rules.update("primary") { $0.mode = .schedule; $0.rules = [.init(minute: 480, target: target("morning")), .init(minute: 720, target: target("noon"))] }
         let scheduler = scheduler(); scheduler.start(); defer { scheduler.stop() }; await settle()

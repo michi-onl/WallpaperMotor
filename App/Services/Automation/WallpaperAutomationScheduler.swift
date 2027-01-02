@@ -340,7 +340,7 @@ final class WallpaperAutomationScheduler {
         // Temporary override precedence: Focus Filter > App-driven switch > Power-source (Battery).
         if let selection = focus.selection {
             let target = selection.displayID ?? focusDisplay ?? targetDisplay()
-            if display == target {
+            if display == target || target == WallpaperAutomationStore.globalDisplayID {
                 resolved.event = .init(key: "focus:" + selection.key, date: time, target: selection.target)
                 resolved.activeOverride = .focus
                 return resolved

@@ -2,6 +2,7 @@ import Foundation
 
 struct FocusWallpaperSelection: Codable, Equatable, Sendable {
     let target: WallpaperAutomationTarget
+    /// `WallpaperAutomationStore.globalDisplayID` for every display; nil for the panel's current one.
     let displayID: String?
 
     var key: String {

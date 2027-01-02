@@ -40,6 +40,8 @@ struct WallpaperFocusFilter: SetFocusFilterIntent {
     @Parameter(title: "Wallpaper") var wallpaper: WallpaperEntity?
     @Parameter(title: "Saved playlist") var playlist: WallpaperPlaylistEntity?
     @Parameter(title: "Display") var display: WallpaperDisplayEntity?
+    /// Outranks `display`, and reaches a display connected while the Focus is on.
+    @Parameter(title: "All displays", default: false) var allDisplays: Bool
 
     var displayRepresentation: DisplayRepresentation {
         DisplayRepresentation(
@@ -77,6 +79,6 @@ struct WallpaperFocusFilter: SetFocusFilterIntent {
             target = .init(kind: .playlist, id: playlist.id)
         default: return nil
         }
-        return .init(target: target, displayID: display?.id)
+        return .init(target: target, displayID: allDisplays ? WallpaperAutomationStore.globalDisplayID : display?.id)
     }
 }
