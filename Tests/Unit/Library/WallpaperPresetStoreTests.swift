@@ -344,6 +344,18 @@ final class WallpaperPresetStoreTests: XCTestCase {
     XCTAssertFalse(FileManager.default.fileExists(atPath: unused.path))
   }
 
+  func testReplacingAPresetInPlaceRetiresItsUnusedAttachments() async throws {
+    let context = try Context()
+    defer { context.close() }
+    let (id, unused) = try await importSlides(named: "Slides", in: context)
+    let incoming = WallpaperPropertyPreset(
+      id: UUID().uuidString, wallpaperID: "wallpaper", name: "Slides",
+      properties: [.init(id: "active", kind: "bool", value: .bool(true), usesDefault: false)])
+    _ = try await context.store.replacePortablePresets([incoming])
+    XCTAssertEqual(context.reopen().items.map(\.id), [id])
+    XCTAssertFalse(FileManager.default.fileExists(atPath: unused.path))
+  }
+
   private func importSlides(named name: String, in context: Context) async throws -> (String, URL) {
     let preset = WallpaperPropertyPreset(
       id: UUID().uuidString, wallpaperID: "wallpaper", name: name,

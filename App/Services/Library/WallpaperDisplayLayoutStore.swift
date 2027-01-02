@@ -96,11 +96,11 @@ final class WallpaperDisplayLayoutStore {
         return value
     }
 
-    /// Validate and publish the complete replacement in one write. A failed import leaves the
-    /// existing layouts and their auto-apply settings intact.
+    /// Validate and publish the complete replacement in one write, under the local IDs the sync plan
+    /// resolved. A failed import leaves the existing layouts and their auto-apply settings intact.
     func replaceFromSync(_ imported: [WallpaperDisplayLayout]) throws {
         let replacements = imported.map {
-            WallpaperDisplayLayout(name: $0.name, assignments: $0.assignments, autoApplyOnConnect: false)
+            WallpaperDisplayLayout(id: $0.id, name: $0.name, assignments: $0.assignments, autoApplyOnConnect: false)
         }
         try commit(replacements)
     }

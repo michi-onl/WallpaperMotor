@@ -317,12 +317,14 @@ extension SyncFolderService {
         _ input: PullPlanInput,
         notes: inout [String]
     ) -> SyncFolderPullPlan.LayoutsAction? {
+        // Keyboard shortcuts and saved Shortcuts name a layout by its local ID.
+        let ids = matchingLocalIDs(input.preview.snapshot.layouts, existing: input.localState.layouts, name: \.name)
         let spec = DisplayRemappedCategorySpec<WallpaperDisplayLayout>(
             category: .layouts,
             incoming: input.preview.snapshot.layouts,
             existing: input.localState.layouts,
             replaceLimit: WallpaperDisplayLayoutStore.limit,
-            remap: { remapSingleLayout($0, mapping: input.mapping) },
+            remap: { remapSingleLayout($0, id: ids[$0.id] ?? UUID().uuidString, mapping: input.mapping) },
             matchesExisting: layoutMatchesAny,
             skippedMessage: { String(localized: "Skipped \($0) display layout(s) with no mapped target displays.") }
         )
@@ -333,11 +335,12 @@ extension SyncFolderService {
 
     private static func remapSingleLayout(
         _ raw: WallpaperDisplayLayout,
+        id: String,
         mapping: PortableDisplayMapping
     ) -> WallpaperDisplayLayout? {
         let assignments = PortableSetupCodec.remapLayoutAssignments(raw.assignments, mapping: mapping)
         guard !assignments.isEmpty else { return nil }
-        return WallpaperDisplayLayout(id: raw.id, name: raw.name, assignments: assignments, autoApplyOnConnect: false)
+        return WallpaperDisplayLayout(id: id, name: raw.name, assignments: assignments, autoApplyOnConnect: false)
     }
 
     private static func layoutMatchesAny(

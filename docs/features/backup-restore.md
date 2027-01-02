@@ -184,8 +184,9 @@ drive), without background directory watchers, real-time merge races or CloudKit
   **Merge** (default: union sets, keep this Mac’s value on same-item conflicts, append non-duplicate
   items) or **Replace** (replace only the checked categories, leaving unchecked categories untouched).
   A playlist can use an existing collection on this Mac even when you pull only **Saved playlists**.
-  Matching collections and playlists keep their local IDs, with an exact ID taking precedence
-  over a case-insensitive name match. A display that plays a matching playlist
+  Matching collections, playlists, property presets and display layouts keep their local IDs, with
+  an exact ID taking precedence over a case-insensitive name match, so a layout's keyboard shortcut
+  and saved Shortcuts still work after **Replace**. A display that plays a matching playlist
   takes its changes and keeps playing. **Replace** keeps local collections that saved or active
   playlists still use. When a required collection is missing, **Merge** skips the affected
   playlists and **Replace** leaves saved playlists unchanged. The result includes a note.

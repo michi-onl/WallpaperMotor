@@ -232,7 +232,13 @@ extension PanelController {
 
       var notes = plan.notes
 
-      // Pre-validate names before mutating any store so a malformed entry cannot leave half-applied state.
+      // Pre-validate before mutating any store so a malformed entry or an unreadable preset archive
+      // cannot leave half-applied state.
+      if let presetsPlan = plan.presets, presetsPlan.replaceAll || !presetsPlan.presetsToImport.isEmpty,
+        let message = presets.error
+      {
+        throw WallpaperPresetError(message: message)
+      }
       if let collectionsPlan = plan.collections {
         for item in collectionsPlan.collectionsToCreate {
           _ = try WallpaperCollectionStore.validatedName(item.name)

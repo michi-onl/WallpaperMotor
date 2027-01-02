@@ -238,6 +238,75 @@ final class SyncFolderTests: PanelTestCase {
     }
   }
 
+  func testReplacingLayoutsAndPresetsKeepsLocalIdentities() async throws {
+    try await withRecordingPanel { panel, _ in
+      panel.configureDisplays()
+      let controller = panel.controller
+      let service = SyncFolderService(supportRoot: panel.root)
+      func assignment(_ wallpaperID: String) -> WallpaperDisplayAssignment {
+        .init(displayID: "primary", displayTitle: "Main", wallpaperID: wallpaperID)
+      }
+      func preset(_ name: String, wallpaperID: String = "100", bloom: Bool) -> WallpaperPropertyPreset {
+        .init(
+          id: UUID().uuidString, wallpaperID: wallpaperID, name: name,
+          properties: [.init(id: "bloom", kind: "bool", value: .bool(bloom), usesDefault: false)])
+      }
+      let desk = try controller.displayLayouts.save(name: "Desk", assignments: [assignment("100")])
+      let gone = try controller.displayLayouts.save(name: "Gone", assignments: [assignment("100")])
+      let calm = try XCTUnwrap(panel.presets.importPortablePresets([preset("Calm", bloom: true)]).first)
+      let options = SyncFolderPullOptions(
+        selectedCategories: [.layouts, .presets], conflictStrategy: .replace,
+        displayMapping: ["primary": "primary"])
+
+      // The exact ID wins over an earlier record that only shares the name.
+      let sameName = WallpaperDisplayLayout(name: "Desk", assignments: [assignment("200")])
+      let renamed = WallpaperDisplayLayout(id: desk.id, name: "Studio", assignments: [assignment("300")])
+      let first = try preview(.init(layouts: [sameName, renamed]), in: panel, service: service)
+      try await controller.applySyncFolderPull(
+        first, options: .init(
+          selectedCategories: [.layouts], conflictStrategy: .replace, displayMapping: ["primary": "primary"]),
+        service: service)
+      XCTAssertEqual(try controller.displayLayouts.layout(desk.id).name, "Studio")
+      XCTAssertEqual(Set(controller.displayLayouts.layouts.map(\.id)).count, 2)
+      XCTAssertThrowsError(try controller.displayLayouts.layout(gone.id))
+
+      let incoming = SyncFolderSnapshot(
+        presets: [preset("CALM", bloom: false), preset("Calm", wallpaperID: "200", bloom: true)]
+          .map { WallpaperPresetDocument(preset: $0) },
+        layouts: [WallpaperDisplayLayout(name: "STUDIO", assignments: [assignment("400")])])
+      let second = try preview(incoming, in: panel, service: service)
+      try await controller.applySyncFolderPull(second, options: options, service: service)
+      XCTAssertEqual(controller.displayLayouts.layouts.map(\.id), [desk.id])
+      XCTAssertEqual(controller.displayLayouts.layouts.first?.assignments.map(\.wallpaperID), ["400"])
+      XCTAssertEqual(try panel.presets.preset(id: calm.id).properties.first?.value, .bool(false))
+      XCTAssertEqual(panel.presets.items.filter { $0.id == calm.id }.count, 1)
+      XCTAssertEqual(panel.presets.items.count, 2, "the other wallpaper's preset gets an ID of its own")
+    }
+  }
+
+  func testUnreadablePresetsStopAPullBeforeItChangesAnything() async throws {
+    try await withRecordingPanel { panel, _ in
+      let service = SyncFolderService(supportRoot: panel.root)
+      panel.defaults.set(Data("broken".utf8), forKey: WallpaperPresetStore.preferenceKey)
+      panel.presets = WallpaperPresetStore(defaults: panel.defaults)
+      let controller = panel.buildController()
+      XCTAssertNotNil(controller.presets.error)
+      let kept = try panel.collections.create(name: "Keep", wallpaperIDs: ["100"])
+      controller.favoriteIDs = ["100"]
+      let snapshot = SyncFolderSnapshot(
+        favorites: ["200"], collections: [.init(id: "remote", name: "Other", wallpaperIDs: ["200"])])
+      let pull = try preview(snapshot, in: panel, service: service)
+      do {
+        try await controller.applySyncFolderPull(
+          pull, options: .init(
+            selectedCategories: [.favorites, .collections, .presets], conflictStrategy: .replace), service: service)
+        XCTFail("the pull must report the unreadable presets")
+      } catch {}
+      XCTAssertEqual(controller.favoriteIDs, ["100"])
+      XCTAssertEqual(panel.collections.collections, [kept])
+    }
+  }
+
   func testAPullUpdatesAndRemovesPlaylistsOfDisplaysInAFocus() async throws {
     try await withRecordingPanel { panel, _ in
       let service = SyncFolderService(supportRoot: panel.root)

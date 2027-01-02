@@ -387,7 +387,7 @@ final class PanelFixture {
   let systemConditions = SystemConditionState()
   let collections: WallpaperCollectionStore
   let metadata: WallpaperMetadataStore
-  let presets: WallpaperPresetStore
+  var presets: WallpaperPresetStore
   let backup: WallpaperBackupStore
   let imagePlacement: StillImagePlacementStore
   let compatibility: WallpaperCompatibilityStore

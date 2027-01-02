@@ -741,19 +741,26 @@ final class WallpaperPresetStore {
 
   /// Validate and publish a complete replacement before retiring any attachments. A broken
   /// asset manifest must never leave a sync pull halfway through deleting the old archive.
+  /// A preset that matches a local one of the same wallpaper keeps its ID, which saved Shortcuts use.
   func replacePortablePresets(
     _ incoming: [WallpaperPropertyPreset], preservingPaths: Set<String> = []
   ) async throws -> Int {
-    let replacements = try portableCopies(incoming, alongside: [])
+    var localIDs: [String: String] = [:]
+    for (wallpaper, group) in Dictionary(grouping: incoming, by: \.wallpaperID) {
+      localIDs.merge(
+        SyncFolderService.matchingLocalIDs(group, existing: presets(wallpaperID: wallpaper), name: \.name)
+      ) { first, _ in first }
+    }
+    let replacements = try portableCopies(incoming, alongside: [], localIDs: localIDs)
     let retired = items.filter { $0.properties.contains { $0.retainedPath != nil } }
     try publish(replacements)
     guard !retired.isEmpty else { return replacements.count }
     await Task.detached(priority: .utility) {
-      let saved = Set(replacements.map(\.id))
       let retiredIDs = Set(retired.map(\.id))
       for wallpaper in Set(retired.map(\.wallpaperID)) {
         do {
-          try self.pruneRetained(wallpaperID: wallpaper, savedIDs: saved, preservingPaths: preservingPaths,
+          // Portable presets have no attachments, so none protects its ID's old ones.
+          try self.pruneRetained(wallpaperID: wallpaper, savedIDs: [], preservingPaths: preservingPaths,
                                  retiringOnly: retiredIDs)
         } catch {
           // A future apply/delete can reclaim these files once their references are readable.
@@ -765,7 +772,8 @@ final class WallpaperPresetStore {
   }
 
   private func portableCopies(
-    _ incoming: [WallpaperPropertyPreset], alongside existing: [WallpaperPropertyPreset]
+    _ incoming: [WallpaperPropertyPreset], alongside existing: [WallpaperPropertyPreset],
+    localIDs: [String: String] = [:]
   ) throws -> [WallpaperPropertyPreset] {
     if let error { throw WallpaperPresetError(message: error) }
     var combined = existing
@@ -777,7 +785,7 @@ final class WallpaperPresetStore {
       }
       guard !duplicate else { continue }
       var copy = raw
-      copy.id = UUID().uuidString
+      copy.id = localIDs[raw.id] ?? UUID().uuidString
       combined.append(copy)
     }
     return Array(combined.dropFirst(existing.count))
