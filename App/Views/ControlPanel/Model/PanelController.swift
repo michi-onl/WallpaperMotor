@@ -35,6 +35,8 @@ final class PanelController {
   /// and pauses; nil where nothing renders (a test's panel), and its rows are then left out. Whoever
   /// builds the controller sets it before the panel is shown.
   @ObservationIgnored var stillRendering: WallpaperStillBaker?
+  /// The app's ways to sort wallpapers, which the Playlists page switches; empty leaves them out, as above.
+  @ObservationIgnored var sorters: [WallpaperSorter] = []
   let importPicker = WallpaperImportPicker()
   let theme: AppThemeStore
   let appLanguage: AppLanguageStore

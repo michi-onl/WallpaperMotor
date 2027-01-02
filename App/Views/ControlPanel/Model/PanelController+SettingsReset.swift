@@ -67,6 +67,7 @@ extension PanelController {
     PanelPreferences.setCarouselAnimatedPreviews(nil, in: defaults)
     // The question is asked again after the next use of the carousel; the stills made stay.
     stillRendering?.reset()
+    sorters.forEach { $0.reset() }
     MenuBarIconVisibility.save(true, in: defaults)
     StatusItemClick.save(.panel, in: defaults)
     MenuBarEnergyPreference.save(false, in: defaults)

@@ -123,6 +123,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     /// Renders a still of each wallpaper that has none, in the background, once the user allows it
     /// (`AppDelegate+StillBaker`).
     private(set) lazy var wallpaperStillBaker = makeWallpaperStillBaker()
+    /// Tag wallpapers by mood and for work once the user turns them on (`AppDelegate+WallpaperSorter`).
+    private(set) lazy var wallpaperSorters = WallpaperSorting.allCases.map(makeWallpaperSorter)
     /// The library the settled posters were last trimmed to.
     var settledPosterLibrary: Set<String>?
     var retainedSpacePosters: Set<DesktopSpacePosterCache.Key>?
@@ -661,6 +663,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 }
                 self.retainSettledPosters()
                 self.wallpaperStillBaker.evaluate()
+                self.wallpaperSorters.forEach { $0.evaluate() }
                 // Posters keep the desktop unless the native provider has it or an animated lock
                 // screen is on its way to taking it; a screen saver chosen on its own leaves it here.
                 self.requestDesktopPosterSync(.snapshot, lockScreen: lockScreen)
@@ -2479,7 +2482,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             return AnyView(ControlPanelView(
                 store: store, navigation: controlPanelNavigation, workshop: workshopStore,
                 pixiv: pixivStore, updater: updates.status, imports: libraryImports,
-                linkedFolders: linkedFolders, stillRendering: wallpaperStillBaker))
+                linkedFolders: linkedFolders, stillRendering: wallpaperStillBaker,
+                sorters: wallpaperSorters))
         }
         let error = startupError ?? lastError
         return AnyView(BridgeUnavailableView(

@@ -171,6 +171,37 @@ Rotating playlists also support:
   within that window via `WallpaperHistoryStore.lastUsedDates()`, automatically falling back to
   the full candidate pool when every alternative candidate was used recently.
 
+### Sort by mood and Sort for work
+
+Two switches under the playlists tag each wallpaper from its preview and make a Smart playlist for
+each tag that has none. Both are off until the user turns them on.
+
+| Switch | Tags | An unclear wallpaper |
+| --- | --- | --- |
+| **Sort by mood** | **Calm**, **Energetic**, **Neither** | is tagged **Neither** |
+| **Sort for work** | **Professional**, **Casual**, **Unprofessional** | is tagged **Casual** |
+
+To play them at certain times or on certain desktops, choose the playlists in Settings › Displays;
+a Focus filter can choose one too ([automation](automation.md)).
+
+- `WallpaperClassifier` compares the preview (three frames of an animation, which have to agree) with
+  the texts in `App/Resources/SortingLabels.json` using CLIP ViT-B/32 through Core ML. Previews stay
+  on this Mac.
+- **Professional** needs near certainty. A content rating of Questionable, Mature or R-18 always means
+  **Unprofessional**, and a wallpaper of the Memes genre is never Professional. A rating of Everyone proves
+  nothing, because authors rate their own items. Only the preview is looked at, not the whole
+  wallpaper or its sound, so the user should look through the playlist before relying on it.
+- The image encoder (83 MB, MIT) is downloaded once from Hugging Face, pinned by revision and
+  SHA-256, and kept in `Cache/SortingModel`. It is in memory only during a run.
+- `WallpaperSorter` runs when the library changes and only for wallpapers it has not sorted yet. A tag
+  the user removes or changes is left alone, and a wallpaper that already has one of the sorting's
+  tags is skipped.
+- After a failure nothing is retried until **Try again** or the next launch.
+- Turning a switch off keeps the tags and the playlists. **Reset all settings** also forgets which
+  wallpapers were sorted.
+
+The tags are not translated, so the playlists keep working when the language changes.
+
 ### Sleep Timer
 
 The Now Playing **Playlist** popover includes a session-only one-shot **Sleep timer** (15

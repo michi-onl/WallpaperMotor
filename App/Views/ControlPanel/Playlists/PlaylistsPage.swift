@@ -90,8 +90,56 @@ private struct PlaylistsList: View {
       if shownID != nil {
         NewPlaylistButton().buttonStyle(.panelSecondary).padding(12)
       }
+      ForEach(controller.sorters, id: \.sorting) { SortingControl(sorter: $0) }
     }
     .frame(width: SettingsSectionList.width)
+  }
+}
+
+/// The switch of one way to sort wallpapers, with what it does or how far it is.
+private struct SortingControl: View {
+  let sorter: WallpaperSorter
+
+  @Environment(PanelController.self) private var controller
+  @Environment(\.panelTheme) private var theme
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 4) {
+      Toggle(sorter.sorting == .mood ? L("Sort by mood") : L("Sort for work"), isOn: Binding(get: { sorter.isOn }, set: { set($0) }))
+        .toggleStyle(.switch)
+        .controlSize(.small)
+        .accessibilityHint(Text(verbatim: note))
+        .accessibilityIdentifier("playlist-\(sorter.sorting.rawValue)-sorting")
+      Text(verbatim: note)
+        .font(.panel(.caption))
+        .foregroundStyle(theme.surface.muted.color)
+        .fixedSize(horizontal: false, vertical: true)
+      if case .failed = sorter.activity {
+        Button("Try again") { set(true) }.buttonStyle(.panelSecondary(size: .small))
+      }
+    }
+    .padding([.horizontal, .bottom], 12)
+  }
+
+  private var note: String {
+    switch sorter.activity {
+    case .preparing: L("Preparing the model…")
+    case .sorting(let done, let total): L("Sorting: \(done) of \(total) wallpapers done.")
+    case .failed(let reason): L("Couldn’t sort wallpapers: \(reason)")
+    case .idle:
+      switch (sorter.sorting, sorter.isOn) {
+      case (.mood, true): L("New wallpapers are tagged Calm, Energetic or Neither as they arrive.")
+      case (.mood, false): L("Tags wallpapers Calm, Energetic or Neither on this Mac and makes a playlist of each. Downloads a model once (83 MB).")
+      case (.work, true): L("New wallpapers are tagged as they arrive. Look through Professional before you use it at work.")
+      case (.work, false): L("Tags wallpapers Professional, Casual or Unprofessional on this Mac and makes a playlist of each. Downloads a model once (83 MB).")
+      }
+    }
+  }
+
+  private func set(_ on: Bool) {
+    controller.launch(PanelActionCoordinator.key("sorting-\(sorter.sorting.rawValue)"), policy: .latestWins) {
+      try await controller.setSorting(sorter, on: on)
+    }
   }
 }
 
