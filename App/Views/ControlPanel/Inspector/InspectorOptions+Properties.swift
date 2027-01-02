@@ -73,13 +73,6 @@ extension InspectorOptions {
 
       let selection: Selection
 
-      var isCustomBinding: Bool {
-        switch selection {
-        case .application, .shortcut: true
-        default: false
-        }
-      }
-
       var isBound: Bool { selection != .none }
     }
 

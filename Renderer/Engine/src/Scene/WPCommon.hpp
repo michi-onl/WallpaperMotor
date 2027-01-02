@@ -33,25 +33,7 @@ inline int32_t ReadVersion(std::string_view prefix, fs::IBinaryStream& file) {
     return number;
 }
 
-// Writes the first four letters of `prefix` and the version as four zero-padded
-// digits, then a NUL: nine bytes.
-inline void WriteVersion(std::string_view prefix, fs::IBinaryStreamW& file, int ver) {
-    std::array<char, 9> stamp {};
-    for (std::size_t i = 0; i < 4 && i < prefix.size(); ++i) stamp[i] = prefix[i];
-    unsigned left = static_cast<unsigned>(ver < 0 ? 0 : ver) % 10000u;
-    for (int i = 7; i >= 4; --i) {
-        stamp[static_cast<std::size_t>(i)] = static_cast<char>('0' + left % 10u);
-        left /= 10u;
-    }
-    file.Write(stamp.data(), stamp.size());
-}
-
 inline int32_t ReadTexVesion(fs::IBinaryStream& file) { return ReadVersion("TEX", file); }
 inline int32_t ReadMDLVesion(fs::IBinaryStream& file) { return ReadVersion("MDL", file); }
-
-inline int32_t ReadSPVVesion(fs::IBinaryStream& file) { return ReadVersion("SPV", file); }
-inline void    WriteSPVVesion(fs::IBinaryStreamW& file, int ver) {
-    WriteVersion("SPVS", file, ver);
-}
 
 } // namespace wallpaper

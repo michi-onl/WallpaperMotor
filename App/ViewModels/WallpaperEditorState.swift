@@ -52,7 +52,6 @@ final class WallpaperEditorState {
     /// The value a Wallpaper Engine option's slider is being dragged to, held like
     /// `propertyPreviewValues`: shown, never an edit.
     @ObservationIgnored private(set) var engineOptionPreviewValues: [EngineFieldKey: BridgePropertyValue] = [:]
-    var expandedSections: [FieldKey: Bool] = [:]
 
     static func scalingFormat(locale: Locale = .current) -> FloatingPointFormatStyle<Double> {
         .number.locale(locale).grouping(.never).precision(.fractionLength(0...8))

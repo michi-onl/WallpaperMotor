@@ -221,7 +221,6 @@ final class DisplaySpanStillImageHost {
 
     var activeDisplayIDs: Set<UInt32> { Set(surfaces.keys) }
     var isEmpty: Bool { surfaces.isEmpty }
-    var decodedImageCountForTest: Int { decodedImages.count }
     var inspectionCacheCountForTest: Int { inspectionCache.count }
     var decodeFailedCountForTest: Int { decodeFailedWallpapers.count }
 

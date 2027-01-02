@@ -10,7 +10,6 @@ import Foundation
 @MainActor
 enum UserAssetStorage {
     static var managedRootURL: URL { ClientPaths.userAssetsURL }
-    static var managedRootPath: String { managedRootURL.path }
 
     /// Opens the managed directory in Finder, creating it first so the user is never
     /// shown an error for a folder they have simply not filled yet.

@@ -373,10 +373,6 @@ struct LibraryStorageHealthService: Sendable {
             duplicateGroups.reduce(0) { $0 + $1.reclaimableBytes }
         }
 
-        var duplicateRedundantCopyCount: Int {
-            duplicateGroups.reduce(0) { $0 + max(0, $1.items.count - 1) }
-        }
-
         var orphanedStorageBytes: Int64 {
             orphanedStorage.reduce(0) { $0 + max(0, $1.sizeBytes) }
         }
@@ -388,13 +384,6 @@ struct LibraryStorageHealthService: Sendable {
                 candidate.diskSizeBytes >= minimumSize.rawValue
                     && recency.matches(lastUsedAt: candidate.lastUsedAt, relativeTo: scannedAt)
             }
-        }
-
-        func unusedReclaimableBytes(
-            minimumSize: MinimumSizeFilter, recency: RecencyFilter
-        ) -> Int64 {
-            unusedWallpapers(minimumSize: minimumSize, recency: recency)
-                .reduce(0) { $0 + max(0, $1.diskSizeBytes) }
         }
 
         func totalReclaimableBytes(

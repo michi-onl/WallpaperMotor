@@ -34,18 +34,11 @@ mod space_preloading;
 
 #[derive(kameo::Actor)]
 pub struct EngineActor {
-    #[allow(dead_code)]
     backend: OweBackend,
     first_frame_callback: FirstFrameCallback,
     pub state: EngineState,
     snapshots: Arc<EngineSnapshotPublisher>,
     weak_self: WeakActorRef<EngineActor>,
-    #[allow(dead_code)]
-    display_callback: Option<()>,
-    #[allow(dead_code)]
-    refresh_running: bool,
-    #[allow(dead_code)]
-    refresh_pending: bool,
     refresh_report_log: RefreshReportLog,
     #[cfg(test)]
     pub test_sequence: u64,
@@ -72,9 +65,7 @@ impl Drop for RuntimeOwner {
 
 #[derive(Clone)]
 pub struct EngineActorHandle {
-    #[allow(dead_code)]
     actor: ActorRef<EngineActor>,
-    #[allow(dead_code)]
     _runtime: Option<Arc<RuntimeOwner>>,
 }
 
@@ -149,9 +140,6 @@ impl EngineActor {
             state,
             snapshots,
             weak_self,
-            display_callback: None,
-            refresh_running: false,
-            refresh_pending: false,
             refresh_report_log: RefreshReportLog::default(),
             #[cfg(test)]
             test_sequence: 0,

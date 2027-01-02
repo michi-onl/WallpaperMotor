@@ -143,10 +143,6 @@ inline bool StartsWithText(const std::string_view text, const std::string_view p
 inline bool IsSpecTex(const std::string_view name) {
     return StartsWithText(name, WE_SPEC_PREFIX) || StartsWithText(name, WE_ALIAS_PREFIX);
 }
-inline std::string EnsureSpecTexName(const std::string_view name) {
-    if (name.empty() || IsSpecTex(name)) return std::string(name);
-    return std::string(WE_SPEC_PREFIX) + std::string(name);
-}
 inline bool IsSpecLinkTex(const std::string_view name) { return StartsWithText(name, SpecTex_Link); }
 /// The layer id after the link prefix; zero for anything that is not a run of digits that fits
 /// 32 bits right behind the prefix.

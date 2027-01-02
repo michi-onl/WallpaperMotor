@@ -55,38 +55,11 @@ public:
     }
 
     // Fixed-width little-endian integers; 0 when the stream holds fewer bytes than the width.
-    i64 ReadInt64() {
-        return _ReadInt<i64>();
-    }
-    u64 ReadUint64() {
-        return _ReadInt<u64>();
-    }
     i32 ReadInt32() {
         return _ReadInt<i32>();
     }
     u32 ReadUint32() {
         return _ReadInt<u32>();
-    }
-    i16 ReadInt16() {
-        return _ReadInt<i16>();
-    }
-    u16 ReadUint16() {
-        return _ReadInt<u16>();
-    }
-    i8 ReadInt8() {
-        return _ReadInt<i8>();
-    }
-    u8 ReadUint8() {
-        return _ReadInt<u8>();
-    }
-
-    // Bytes up to the next NUL, which is consumed but not returned; or whatever was
-    // left when the stream ended first.
-    std::string ReadStr() {
-        std::string text;
-        char        c { 0 };
-        while (Read(&c, 1) == 1 && c != '\0') text.push_back(c);
-        return text;
     }
 
     // Every byte from the current position to the end.

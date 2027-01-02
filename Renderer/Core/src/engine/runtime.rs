@@ -713,7 +713,7 @@ impl SceneRuntime {
         restore_scale: impl FnOnce(&mut OweScene, f64) -> Result<(), EngineError>,
     ) -> Result<Self, EngineError> {
         // Readiness first. The candidate has no withdrawal ownership until
-        // continue_from transfers the old registration under the same handle.
+        // continue_from_with transfers the old registration under the same handle.
         // In particular, a failed scale restoration cannot touch the old row.
         let mut candidate = prepare()?;
         candidate.continue_from_with(previous, restore_scale)?;
@@ -790,11 +790,6 @@ impl SceneRuntime {
     /// only the old scene object knew) and takes over the registry entry, so
     /// closing the old scene cannot withdraw it. Nothing is taken over when
     /// the scale is refused.
-    #[allow(dead_code)]
-    pub fn continue_from(&mut self, previous: &mut SceneRuntime) -> Result<(), EngineError> {
-        self.continue_from_with(previous, |renderer, scale| renderer.set_render_scale(scale))
-    }
-
     fn continue_from_with(
         &mut self,
         previous: &mut Self,

@@ -42,7 +42,6 @@ final class NativeVideoSpanFollowerWindow: NSWindow {
     override var canBecomeKey: Bool { false }
     override var canBecomeMain: Bool { false }
 
-    var leaderPlayerForTest: NativeVideoPlayer? { leader }
     var spanLayerForTest: AVPlayerLayer? { spanLayer }
 
     private func relayout(backingScale: CGFloat) {

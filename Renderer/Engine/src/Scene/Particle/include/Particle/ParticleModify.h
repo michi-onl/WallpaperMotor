@@ -22,12 +22,6 @@ inline linalg::Vector3d Wide(const linalg::Vector3f& v) noexcept {
 inline linalg::Vector3f Narrow(const linalg::Vector3d& v) noexcept {
     return { static_cast<float>(v.x()), static_cast<float>(v.y()), static_cast<float>(v.z()) };
 }
-// `v` turned by `angle` radians about the unit vector `axis` (right-handed).
-inline linalg::Vector3d TurnAbout(const linalg::Vector3d& v, const linalg::Vector3d& axis,
-                                  double angle) noexcept {
-    const double c = std::cos(angle), s = std::sin(angle);
-    return v * c + axis.cross(v) * s + axis * (axis.dot(v) * (1.0 - c));
-}
 } // namespace detail
 
 // --- position ---------------------------------------------------------------------
@@ -52,26 +46,6 @@ inline void MoveMultiply(Particle& p, const linalg::Vector3d& para) noexcept {
 }
 inline void MoveMultiply(Particle& p, double x, double y, double z) noexcept {
     MoveMultiply(p, linalg::Vector3d { x, y, z });
-}
-inline void MoveApplySign(Particle& p, int32_t x, int32_t y, int32_t z) noexcept {
-    const int32_t sign[3] = { x, y, z };
-    for (int i = 0; i < 3; i++) {
-        if (sign[i] != 0) p.position[i] = std::abs(p.position[i]) * static_cast<float>(sign[i]);
-    }
-}
-inline void SphereDirectOffset(Particle& p, const linalg::Vector3d& base, double direct) noexcept {
-    const linalg::Vector3d pos  = detail::Wide(p.position);
-    linalg::Vector3d       axis = base.cross(pos);
-    const double           len  = axis.norm();
-    if (! (len > 0.0)) return;
-    MoveTo(p, detail::TurnAbout(pos, axis / len, direct));
-}
-inline void RotatePos(Particle& p, double x, double y, double z) noexcept {
-    linalg::Vector3d v = detail::Wide(p.position);
-    v                  = detail::TurnAbout(v, linalg::Vector3d { 0.0, 1.0, 0.0 }, y);
-    v                  = detail::TurnAbout(v, linalg::Vector3d { 1.0, 0.0, 0.0 }, x);
-    v                  = detail::TurnAbout(v, linalg::Vector3d { 0.0, 0.0, 1.0 }, -z);
-    MoveTo(p, v);
 }
 
 // --- lifetime ---------------------------------------------------------------------
@@ -139,12 +113,6 @@ inline void MutiplyColor(Particle& p, double r, double g, double b) {
 }
 inline void MutiplyVelocity(Particle& p, double m) {
     p.velocity = detail::Narrow(detail::Wide(p.velocity) * m);
-}
-inline void ChangeSize(Particle& p, double s) {
-    p.size = static_cast<float>(static_cast<double>(p.size) + s);
-}
-inline void ChangeAlpha(Particle& p, double a) {
-    p.alpha = static_cast<float>(static_cast<double>(p.alpha) + a);
 }
 
 // --- birth ------------------------------------------------------------------------

@@ -159,7 +159,6 @@ pub enum AudioResponseBlock<'a> {
 /// layout it was fed: a stereo submission stays two independent channels all
 /// the way to the analyser.
 #[derive(Debug)]
-#[allow(dead_code)]
 pub struct AudioResponseResampler {
     /// Interleaved when `channels == 2`, otherwise one sample per frame.
     pending: Vec<f32>,

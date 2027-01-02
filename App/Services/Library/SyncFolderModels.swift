@@ -206,19 +206,6 @@ enum SyncFolderBindingStore {
         guard defaults.string(forKey: folderPathKey) == resolvedPath else { return }
         defaults.set(data, forKey: folderBookmarkKey)
     }
-
-    /// Resolves the stored security-scoped bookmark when available (refreshing it if stale),
-    /// falling back to the stored local path.
-    static func resolveURL(
-        for binding: SyncFolderBinding,
-        refreshingIn defaults: UserDefaults? = nil
-    ) -> (url: URL, isSecurityScoped: Bool) {
-        let resolved = resolveBookmarkOffMainActor(for: binding)
-        if let refreshed = resolved.refreshedBookmarkData, let defaults {
-            persistRefreshedBookmark(refreshed, for: resolved.url, in: defaults)
-        }
-        return (resolved.url, resolved.isSecurityScoped)
-    }
 }
 
 /// Selectable state categories included in a cross-Mac sync folder snapshot.
@@ -443,14 +430,6 @@ struct SyncFolderCategoryDiff: Equatable, Identifiable, Sendable {
     var localOnlyCount: Int
 
     var id: SyncFolderCategory { category }
-
-    var hasMergeChanges: Bool {
-        addedCount > 0 || updatedCount > 0
-    }
-
-    var hasAnyDifference: Bool {
-        addedCount > 0 || updatedCount > 0 || conflictingCount > 0 || localOnlyCount > 0
-    }
 }
 
 /// Validated preview of `WallpaperMachineSync.json` before anything is modified on this Mac.
@@ -482,10 +461,6 @@ struct SyncFolderPullPreview: Equatable, Sendable {
                 unchangedCount: 0,
                 localOnlyCount: 0
             )
-    }
-
-    var totalConflicts: Int {
-        categoryDiffs.reduce(0) { $0 + $1.conflictingCount }
     }
 }
 

@@ -524,7 +524,6 @@ pub(crate) fn scaling_mode_property_value(mode: ScalingMode) -> i32 {
 
 pub struct OweScene {
     raw: Option<NonNull<sys::owe_scene_wallpaper>>,
-    #[allow(dead_code)]
     render_initialized: bool,
     /// Registry entry to withdraw before this scene is destroyed.
     ///
@@ -1494,7 +1493,6 @@ fn call_status(operation: &'static str, call: impl FnOnce() -> c_int) -> Result<
     }
 }
 
-#[allow(dead_code)]
 unsafe extern "C-unwind" fn owe_log_callback(
     level: c_int,
     file: *const c_char,
@@ -1519,14 +1517,12 @@ unsafe extern "C-unwind" fn owe_log_callback(
     }));
 }
 
-#[allow(dead_code)]
 unsafe extern "C-unwind" fn owe_first_frame_callback(user_data: *mut c_void) {
     if let Some(callback) = unsafe { user_data.cast::<FirstFrameCallback>().as_ref() } {
         let _ = catch_unwind(AssertUnwindSafe(|| callback()));
     }
 }
 
-#[allow(dead_code)]
 unsafe extern "C-unwind" fn owe_first_frame_callback_drop(user_data: *mut c_void) {
     release_callback::<FirstFrameCallback>(user_data);
 }

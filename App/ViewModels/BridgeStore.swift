@@ -1099,11 +1099,6 @@ final class BridgeStore {
         }
     }
 
-    func setFilterAsync(kind: BridgeWallpaperKind, enabled: Bool) async throws {
-        let bundle = try await bridge.setFilter(kind: kind, enabled: enabled)
-        apply(bundle)
-    }
-
     /// `keepingOpenOptions` is for an edit made outside the inspector (the menu bar panel): the
     /// options the inspector has open stay when they are another wallpaper's, instead of giving way
     /// to the edited one's (see `apply(_:keepingOpenOptions:)`).

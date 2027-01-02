@@ -104,9 +104,7 @@ pub struct BridgeActor<E: EngineFacade> {
     /// A scan succeeded but the displays did not take its new inputs. Retry
     /// on a later scan, only for projects that are still assigned.
     pending_project_refresh: Vec<String>,
-    #[allow(dead_code)]
     pub engine: E,
-    #[allow(dead_code)]
     pub config_store: Option<ConfigStore>,
     launch_at_login: LaunchAtLoginController,
     paths: BridgePaths,

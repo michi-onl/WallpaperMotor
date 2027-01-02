@@ -110,7 +110,6 @@ pub struct WallpaperEngine {
     /// system-wide pointer event reaches this process for scenes that ignore it.
     #[allow(dead_code)]
     mouse_event_monitor: Arc<Mutex<Option<crate::window::MouseEventMonitor>>>,
-    #[allow(dead_code)]
     actor: EngineActorHandle,
     #[allow(dead_code)]
     lifecycle: Arc<EngineLifecycle>,

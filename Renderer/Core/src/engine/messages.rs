@@ -1,5 +1,3 @@
-#![allow(dead_code)]
-
 use crate::{
     DisplayDesc, DisplaySelector, WallpaperAssignment,
     engine::surface_recovery::{RecoveryReason, RecoveryStep},

@@ -43,12 +43,6 @@ final class SwitchHoldVeil {
     /// Whether the veil is on a layer at all.
     var isAttached: Bool { layer.superlayer != nil }
 
-    /// Whether a dismissal transition has started.
-    var isTransitioning: Bool { layer.animation(forKey: Self.transitionAnimationKey) != nil }
-
-    /// Whether a fade-out (or other switch transition) has started.
-    var isFading: Bool { isTransitioning }
-
     /// Puts the veil over `parent`, taking it off any layer it was on. `flush` commits the
     /// change to the render server at once, for a host window that is about to be ordered in:
     /// without it the window can reach the screen a frame before its veil. The renderer's
@@ -161,11 +155,6 @@ final class SwitchHoldVeil {
             group.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
             layer.add(group, forKey: Self.transitionAnimationKey)
         }
-    }
-
-    /// Starts fading the veil out; convenience wrapper for `.fade`.
-    func beginFade(duration: TimeInterval) {
-        beginTransition(.fade, duration: duration)
     }
 
     /// Takes the veil off its layer for good.

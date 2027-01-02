@@ -155,11 +155,6 @@ enum PixivListing: Hashable, Sendable {
     case bookmarks(visibility: PixivBookmarkVisibility)
     case following
 
-    var isSearch: Bool {
-        if case .search = self { return true }
-        return false
-    }
-
     var isDirectLookup: Bool {
         if case .illust = self { return true }
         return false

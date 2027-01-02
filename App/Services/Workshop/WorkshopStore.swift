@@ -238,11 +238,6 @@ final class WorkshopStore {
   static let sceneAssetsRequestID = "scene-assets"
 
   var hasDownloadActivity: Bool { !downloader.downloads.isEmpty || !downloadRequests.isEmpty }
-  var selectedDownload: WorkshopDownload? {
-    downloader.downloads.first { $0.id == selectedDownloadID }
-      ?? downloader.downloads.first { $0.isPending }
-      ?? downloader.downloads.last
-  }
 
   /// A finished wallpaper download stays valid even when the shared assets job fails, so the
   /// missing scene readiness needs its own standing warning instead of a transient job error.

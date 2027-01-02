@@ -210,11 +210,6 @@ struct SetupPackPreview: Equatable, Sendable {
     /// Best-fit automatic mapping from exported display slot ID to connected target `displayID`.
     var suggestedDisplayMapping: [String: String]
     var notes: [String]
-
-    var hasAnyImportableContent: Bool {
-        !document.presets.isEmpty || !document.widgets.isEmpty || !document.layouts.isEmpty
-            || !missingWorkshopItems.isEmpty
-    }
 }
 
 /// User choices made inside the import preview sheet before applying a setup pack in place.

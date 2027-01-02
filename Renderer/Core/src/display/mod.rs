@@ -475,7 +475,6 @@ impl From<DisplayMetrics> for DisplayDesc {
 /// [`DisplayDesc`]: origin and sizes in points (Quartz space), pixel size,
 /// the primary display's point height and the mode's refresh rate.
 #[derive(Clone, Debug, PartialEq)]
-#[allow(dead_code)]
 struct DisplayMetrics {
     display_id: u32,
     identity: DisplayIdentity,
