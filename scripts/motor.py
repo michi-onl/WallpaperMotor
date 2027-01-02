@@ -167,8 +167,10 @@ def changes(base, names, pulls, root=ROOT):
             title, state = "Own name, bundle IDs and build script, without upstream's update feed", "Stays here"
         else:
             parent = stacked_on(base, name, refs, root=root)
-            own = [f"{base}..{refs[name]}", *([f"^{refs[parent]}"] if parent else [])]
-            title = (git("log", "--reverse", "--no-merges", "--format=%s", *own, root=root).splitlines() or [name])[0]
+            # The first commit of its own: not one of a branch that it starts from or merges.
+            own = [f"{base}..{refs[name]}", *(f"^{ref}" for ref in refs.values()
+                                              if contains(refs[name], ref, root) and not contains(ref, refs[name], root))]
+            title = (git("log", "--reverse", "--first-parent", "--no-merges", "--format=%s", *own, "--", root=root).splitlines() or [name])[0]
             pull = pull_of(name)
             if pull is None:
                 state = "Not proposed yet"

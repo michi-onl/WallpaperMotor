@@ -102,6 +102,23 @@ class MergeTests(unittest.TestCase):
         for name in ("landed", "bottom", "alone"):
             self.assertIn(f"/compare/main...{name}) |", rows[name])
 
+    def test_a_branch_that_merges_others_is_titled_by_its_own_commit(self):
+        self.git("update-ref", "refs/remotes/origin/main", "base")
+        names = [motor.IDENTITY, "one", "two"]
+        for name in names:
+            self.branch(name, name, name.title())
+        self.git("checkout", "--quiet", "-b", "both", "base")
+        for name in names:
+            self.git("merge", "--quiet", "--no-ff", "-m", f"Merge {name}", name)
+        self.commit("both", "Use both")
+        self.git("checkout", "--quiet", "one")
+        self.commit("one", "Later")
+        text = motor.changes("origin/main", [*names, "both"], [], root=self.root)
+        rows = {row.split("`")[1]: row for row in text.splitlines() if "`" in row}
+        self.assertIn("| Use both |", rows["both"])
+        self.assertIn("| One |", rows["one"])
+        self.assertIn("| Two |", rows["two"])
+
     def test_the_readme_lists_the_forks_other_branches_apart(self):
         self.git("update-ref", "refs/remotes/origin/main", "base")
         for name in ("listed", "landed", "draft"):
