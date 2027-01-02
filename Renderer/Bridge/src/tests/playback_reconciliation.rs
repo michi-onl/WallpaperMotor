@@ -11,7 +11,7 @@ use super::{
 };
 use crate::{
     api::{BridgePlaybackState, BridgeScalingMode},
-    config::{AppConfig, SerializedSelector},
+    config::{AppConfig, MonitorCfg, SerializedSelector},
     display::DisplaySnapshotExt,
     engine::{EngineFacade, FakeEngineFacade},
 };
@@ -118,6 +118,42 @@ async fn an_unchanged_configuration_still_corrects_a_retained_pause() {
         "nothing needed rebuilding"
     );
     assert_eq!(engine.display_paused_calls(), vec![(1, false)]);
+}
+
+/// The engine reopens the scene a display ran when it was unplugged. The main
+/// display already running the wanted wallpaper must not hide that.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_replugged_mirror_drops_the_wallpaper_it_was_unplugged_with() {
+    let engine = FakeEngineFacade::default();
+    engine.set_snapshot(vec![main_display(), side_display()]);
+    let mut app = AppConfig::default();
+    app.monitors = vec![
+        showing(SerializedSelector::Primary, SCENIC),
+        MonitorCfg {
+            selector: side_display().connected_selector(),
+            mode: "mirror".into(),
+            mirror_target: Some(SerializedSelector::Primary),
+            ..MonitorCfg::default()
+        },
+    ];
+    let fixture = bridge(&engine, installed(app, vec![(SCENIC, None)]), false);
+    fixture.bridge.refresh_displays().await.expect("first refresh");
+    let opened = engine.calls().pop().expect("a reconcile");
+    assert_eq!(opened.len(), 2);
+    let main_scene = opened
+        .iter()
+        .find(|scene| scene.display.display_id == 1)
+        .expect("main scene");
+    let stale = foreign_scene(&side_display(), "previous");
+    engine.set_snapshot(vec![
+        live(main_display(), 1, main_scene, false),
+        live(side_display(), 2, &stale, false),
+    ]);
+
+    fixture.bridge.refresh_displays().await.expect("replug");
+
+    assert_eq!(engine.reconcile_call_count(), 2, "the stale mirror is rebuilt");
+    assert_eq!(engine.calls().pop().expect("a reconcile"), opened);
 }
 
 #[tokio::test(flavor = "multi_thread")]

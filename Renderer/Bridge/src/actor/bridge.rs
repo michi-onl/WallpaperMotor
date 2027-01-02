@@ -1815,7 +1815,9 @@ impl<E: EngineFacade + Clone> BridgeActor<E> {
         if scenes.iter().all(|scene| {
             let live = overlay.scene(scene.clone());
             snapshot.iter().any(|entry| {
-                entry.handle.is_some()
+                // Another display running the same wallpaper does not count.
+                entry.desc.display_id == scene.display.display_id
+                    && entry.handle.is_some()
                     && entry
                         .assignment
                         .as_ref()
