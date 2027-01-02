@@ -405,9 +405,7 @@ final class SteamCMDSetupTests: XCTestCase {
         defer { fixture.remove() }
         let store = fixture.store(mode: .waitForCancellation)
         store.install()
-        let started = fixture.root.appendingPathComponent("child-started")
-        try await waitUntil { FileManager.default.fileExists(atPath: started.path) }
-        let child = try XCTUnwrap(Int32(String(contentsOf: started, encoding: .utf8).trimmingCharacters(in: .whitespacesAndNewlines)))
+        let child = try await startedChild(in: fixture.root)
         await store.shutdown()
         XCTAssertEqual(store.state, .cancelled)
         try await waitUntil { kill(child, 0) != 0 }
@@ -453,8 +451,7 @@ final class SteamCMDSetupTests: XCTestCase {
                 arguments: ["-c", "(sleep 3; printf late > late-write) & echo $! > child-started; wait"],
                 workingDirectory: root, environment: ["PATH": "/usr/bin:/bin"], onOutput: { _ in })
         }
-        try await waitUntil { FileManager.default.fileExists(atPath: root.appendingPathComponent("child-started").path) }
-        let child = try XCTUnwrap(Int32(String(contentsOf: root.appendingPathComponent("child-started"), encoding: .utf8).trimmingCharacters(in: .whitespacesAndNewlines)))
+        let child = try await startedChild(in: root)
         task.cancel()
         do { _ = try await task.value; XCTFail("Cancelled child must not report success") }
         catch is CancellationError {}
@@ -649,9 +646,7 @@ final class SteamCMDSetupTests: XCTestCase {
         let candidate = try await store.prepareApproval()
         try await provider.approve(candidate)
         store.retryInstallation()
-        let marker = fixture.root.appendingPathComponent("child-started")
-        try await waitUntil { FileManager.default.fileExists(atPath: marker.path) }
-        let child = try XCTUnwrap(Int32(String(contentsOf: marker, encoding: .utf8).trimmingCharacters(in: .whitespacesAndNewlines)))
+        let child = try await startedChild(in: fixture.root)
         store.discardRetainedCandidate()
         store.install()
         await store.shutdown()
@@ -958,6 +953,18 @@ final class SteamCMDSetupTests: XCTestCase {
     }
 
     private func finished(_ store: SteamCMDSetupStore) async throws { try await waitUntil { !store.isBusy } }
+
+    /// The process ID in `child-started`. The shell creates that file empty before it writes the ID.
+    private func startedChild(in root: URL) async throws -> Int32 {
+        let started = root.appendingPathComponent("child-started")
+        var child: Int32?
+        try await waitUntil {
+            child = (try? String(contentsOf: started, encoding: .utf8))
+                .flatMap { Int32($0.trimmingCharacters(in: .whitespacesAndNewlines)) }
+            return child != nil
+        }
+        return try XCTUnwrap(child)
+    }
 
     private func waitUntil(_ condition: () -> Bool) async throws {
         let deadline = ContinuousClock.now.advanced(by: .seconds(15))

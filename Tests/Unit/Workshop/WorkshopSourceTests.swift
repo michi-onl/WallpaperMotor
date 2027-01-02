@@ -1634,6 +1634,9 @@ final class WorkshopSourceTests: XCTestCase {
         _ = try await store.missingSubscriptions(installed: [])
         XCTFail("A refused renewal must ask for a new sign-in")
       } catch is SteamSignInRequired {}
+      // The list read again for the sign-in shares the refusal. Left running, it would end the
+      // next round's session, which has the same credentials.
+      try await finished(store)
       XCTAssertNil(store.steamWebSession)
       XCTAssertNil(fixture.webSessions.session)
     }
