@@ -15,7 +15,7 @@ final class WallpaperMachineUITests: XCTestCase {
 
   override func setUpWithError() throws {
     continueAfterFailure = false
-    app = XCUIApplication(bundleIdentifier: "app.wallpapermachine")
+    app = XCUIApplication(bundleIdentifier: "onl.michi.wallpapermotor")
     let identifier = UUID().uuidString
     let root = FileManager.default.temporaryDirectory.appendingPathComponent("WallpaperMachine-ui-\(identifier)")
     let suite = "app.wallpapermachine.tests.ui.\(identifier)"
@@ -153,7 +153,7 @@ final class WallpaperMachineUITests: XCTestCase {
     // Empty native windows can be absent from the accessibility tree. Ignore
     // the menu bar and desktop wallpaper windows in the WindowServer check.
     let pid = NSRunningApplication.runningApplications(
-      withBundleIdentifier: "app.wallpapermachine"
+      withBundleIdentifier: "onl.michi.wallpapermotor"
     )
     .max { ($0.launchDate ?? .distantPast) < ($1.launchDate ?? .distantPast) }?.processIdentifier
     XCTAssertNotNil(pid)

@@ -1,0 +1,23 @@
+# Branches merged into WallpaperMotor, in order. Each starts from upstream's main and can be its own pull request,
+# or is stacked on another branch in the list.
+# Remove a branch once upstream's main contains it.
+fix/keep-ids-on-sync
+fix/keep-wallpaper-across-restart
+refactor/remove-dead-code
+feat/bulk-subscribe
+feat/focus-all-displays
+feat/mood-playlists
+fix/stale-mirror-on-replug
+test/trim-slow-suites
+fix/settings-locked-while-saving
+feat/tidy-menu-bar-panel
+fix/menu-bar-panel-full-screen
+feat/show-smart-playlist-matches
+fix/settings-names-and-menu-arrow
+fix/keep-unchanged-bindings
+fix/stamp-commit-outside-rust
+test/run-script-tests-beside-the-build
+test/fix-flaky-steam-tests
+# Before the German translation it contains, so that its resolved catalog conflicts are used.
+de/wallpapermotor-strings
+de/german-translation

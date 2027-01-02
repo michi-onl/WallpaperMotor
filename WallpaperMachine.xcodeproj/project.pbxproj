@@ -6811,7 +6811,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				HEADER_SEARCH_PATHS = "$(SRCROOT)/Renderer/Engine/src/Platform/Apple";
 				INFOPLIST_FILE = Extension/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "WallpaperMachine Wallpapers";
+				INFOPLIST_KEY_CFBundleDisplayName = "WallpaperMotor Wallpapers";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
@@ -6854,7 +6854,7 @@
 					"-framework VideoToolbox",
 				);
 				OTHER_SWIFT_FLAGS = "-Xcc -fmodule-map-file=$(SRCROOT)/Renderer/Media/Apple/WallpaperMedia.modulemap";
-				PRODUCT_BUNDLE_IDENTIFIER = "app.wallpapermachine.wallpaper-extension";
+				PRODUCT_BUNDLE_IDENTIFIER = "onl.michi.wallpapermotor.wallpaper-extension";
 				PRODUCT_NAME = WallpaperMachineExtension;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -7014,12 +7014,11 @@
 					"-framework VideoToolbox",
 				);
 				OTHER_SWIFT_FLAGS = "-Xcc -fmodule-map-file=$(SRCROOT)/App/Bridge/Generated/WallpaperBridgeFFI.modulemap -Xcc -fmodule-map-file=$(SRCROOT)/Renderer/Media/Apple/WallpaperMedia.modulemap";
-				PRODUCT_BUNDLE_IDENTIFIER = app.wallpapermachine;
+				PRODUCT_BUNDLE_IDENTIFIER = onl.michi.wallpapermotor;
 				PRODUCT_NAME = WallpaperMachine;
 				SDKROOT = macosx;
 				SWIFT_INCLUDE_PATHS = "$(SRCROOT)/App/Bridge/Generated";
 				SWIFT_OBJC_BRIDGING_HEADER = App/Bridge/WallpaperPreviewBridge.h;
-				WALLPAPER_MACHINE_UPDATE_FEED = "https://www.wallpapermachine.app/updates/appcast";
 			};
 			name = Release;
 		};
@@ -7076,7 +7075,7 @@
 					"-framework VideoToolbox",
 				);
 				OTHER_SWIFT_FLAGS = "-Xcc -fmodule-map-file=$(SRCROOT)/App/Bridge/Generated/WallpaperBridgeFFI.modulemap -Xcc -fmodule-map-file=$(SRCROOT)/Renderer/Media/Apple/WallpaperMedia.modulemap";
-				PRODUCT_BUNDLE_IDENTIFIER = app.wallpapermachine;
+				PRODUCT_BUNDLE_IDENTIFIER = onl.michi.wallpapermotor;
 				PRODUCT_NAME = WallpaperMachine;
 				SDKROOT = macosx;
 				SWIFT_INCLUDE_PATHS = "$(SRCROOT)/App/Bridge/Generated";
@@ -7095,7 +7094,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				HEADER_SEARCH_PATHS = "$(SRCROOT)/Renderer/Engine/src/Platform/Apple";
 				INFOPLIST_FILE = Extension/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "WallpaperMachine Wallpapers";
+				INFOPLIST_KEY_CFBundleDisplayName = "WallpaperMotor Wallpapers";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
@@ -7138,7 +7137,7 @@
 					"-framework VideoToolbox",
 				);
 				OTHER_SWIFT_FLAGS = "-Xcc -fmodule-map-file=$(SRCROOT)/Renderer/Media/Apple/WallpaperMedia.modulemap";
-				PRODUCT_BUNDLE_IDENTIFIER = "app.wallpapermachine.wallpaper-extension";
+				PRODUCT_BUNDLE_IDENTIFIER = "onl.michi.wallpapermotor.wallpaper-extension";
 				PRODUCT_NAME = WallpaperMachineExtension;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
