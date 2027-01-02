@@ -11,7 +11,7 @@
 
 <p align="center">
   Um app gratuito e de código aberto para Mac que reproduz papéis de parede de cena, de vídeo e web do Wallpaper Engine<br>
-  na sua mesa, direto do Workshop da Steam. Para quem sempre quis o Wallpaper Engine num Mac.
+  do Workshop da Steam na sua mesa.
 </p>
 
 <p align="center">
@@ -36,8 +36,8 @@
   <a href="#início-rápido">Início rápido</a>&ensp;·&ensp;
   <a href="#o-app">O app</a>&ensp;·&ensp;
   <a href="#por-que-você-pode-confiar">Por que confiar</a>&ensp;·&ensp;
-  <a href="#bom-saber">Perguntas frequentes</a>&ensp;·&ensp;
-  <a href="#código-aberto-livre-para-compilar">Compile você mesmo</a>&ensp;·&ensp;
+  <a href="#perguntas-frequentes">Perguntas frequentes</a>&ensp;·&ensp;
+  <a href="#compilar-a-partir-do-código-fonte">Compile você mesmo</a>&ensp;·&ensp;
   <a href="https://www.wallpapermachine.app/guides/">Guias (em inglês)</a>&ensp;·&ensp;
   <a href="docs/README.md">Documentação (em inglês)</a>&ensp;·&ensp;
   <a href="SPONSORS.md">Patrocine</a>
@@ -48,131 +48,126 @@
 </p>
 
 <p align="center">
-  <sub>Sua biblioteca no meio, as opções do papel de parede selecionado à direita, o que está tocando embaixo. Clique em Aplicar papel de parede e ele vira a sua mesa.</sub>
+  <sub>Sua biblioteca no meio, as opções do papel de parede selecionado à direita, o que está tocando embaixo. Clique em Aplicar papel de parede para colocá-lo na sua mesa.</sub>
 </p>
 
 <p align="center">
-  Se o WallpaperMachine conquistar um lugar na sua mesa, uma ⭐ ajuda outros usuários de Mac a descobri-lo.
+  Se você gosta do WallpaperMachine, uma ⭐ ajuda outros usuários de Mac a encontrá-lo.
 </p>
 
 ## Início rápido
 
 1. **Baixe** a [imagem de disco gratuita](https://www.wallpapermachine.app/download) da versão mais recente.
 2. **Instale**: abra-a e arraste o WallpaperMachine para Aplicativos.
-3. **Abra o app.** As versões posteriores à 1.8.2 são notarizadas pela Apple e abrem direto.
+3. **Abra** o app. As versões posteriores à 1.8.2 são notarizadas pela Apple e abrem direto.
    A 1.8.2 e as anteriores não são, então o macOS bloqueia a primeira abertura: clique em
    **Abrir Mesmo Assim** em Ajustes do Sistema → Privacidade e Segurança, uma única vez.
 
-Usa o [Homebrew](https://brew.sh)? Um só comando faz os dois primeiros passos:
+Com o [Homebrew](https://brew.sh), um só comando faz os dois primeiros passos:
 
 ```bash
 brew install --cask wallpapermachine
 ```
 
-Usa Nix? O [guia do Nix](docs/nix.md) explica o pacote flake e a configuração
+Para o Nix, o [guia do Nix](docs/nix.md) explica o pacote flake e a configuração
 declarativa com Home Manager ou nix-darwin.
 
-A partir daí, um guia de boas-vindas orienta a configuração. O app procura atualizações e pede confirmação antes de baixar.
+Na primeira abertura, um guia de boas-vindas ajuda você a configurar o app. O app procura atualizações e pede confirmação antes de baixar.
 O [guia de instalação](https://www.wallpapermachine.app/guides/install/) (em inglês) mostra
 cada passo com imagens.
 
-- **Funciona de cara:** o papel de parede de vídeo incluído, Aurora Drift, ilustrações do pixiv,
-  seus próprios vídeos e imagens, e navegar por todo o Workshop sem iniciar sessão.
+- **Sem uma conta Steam:** o papel de parede de vídeo incluído, Aurora Drift, ilustrações do pixiv,
+  seus próprios vídeos e imagens, e navegar por todo o Workshop.
 - **Com uma conta Steam que tenha o Wallpaper Engine:** downloads do Workshop e papéis de parede
   de cena, que usam recursos compartilhados do Wallpaper Engine que você comprou.
 
-Prefere compilar você mesmo? São só dois comandos: veja
-[Código aberto. Livre para compilar.](#código-aberto-livre-para-compilar)
+Alguns papéis de parede podem ter uma aparência diferente da que têm no Wallpaper Engine, e papéis de
+parede do tipo Aplicativo não rodam.
+
+Para compilar você mesmo, veja [Compilar a partir do código-fonte](#compilar-a-partir-do-código-fonte).
 
 ## O app
 
 Uma janela com abas no topo: sua biblioteca (todos os papéis de parede, favoritos e suas
 coleções), o Workshop da Steam e o pixiv para navegar, e os Ajustes, com o que está tocando numa barra
-na parte de baixo. O site tem uma demonstração dele com uma
-biblioteca de exemplo, para você
-[experimentar no navegador](https://www.wallpapermachine.app/#app). Feche a
-janela e o app continua rodando na barra de menus, onde você pode pausar, retomar, silenciar
-ou ir para o papel de parede anterior, o próximo ou um aleatório, em cada monitor separadamente quando tiver mais de um. Quando ele abre ao iniciar sessão, começa ali
+na parte de baixo. Você pode [experimentar no navegador uma demonstração com uma biblioteca de exemplo](https://www.wallpapermachine.app/#app).
+
+Quando você fecha a janela, o app continua rodando na barra de menus. Ali você pode pausar, retomar, silenciar
+ou ir para o papel de parede anterior, o próximo ou um aleatório, em cada monitor separadamente quando tiver mais de um. Quando ele abre ao iniciar sessão, começa na barra de menus,
 sem abrir a janela.
 
 | Recurso | O que faz |
 | --- | --- |
-| [**Aplicar**](docs/features/control-panel.md#selection-versus-apply) | Cena, vídeo ou [web](docs/features/web-wallpapers.md): clique em Aplicar papel de parede e ele vira a sua mesa. Escolher um papel de parede apenas o seleciona. |
+| [**Aplicar**](docs/features/control-panel.md#selection-versus-apply) | Escolher um papel de parede de cena, de vídeo ou [web](docs/features/web-wallpapers.md) apenas o seleciona. Clique em Aplicar papel de parede para colocá-lo na sua mesa. |
 | [**Pré-visualizar**](docs/features/wallpaper-properties.md#live-preview) | Experimente um papel de parede de cena, de vídeo ou web instalado numa janela própria, com as opções atuais e controles de reprodução separados, antes de mudar a mesa. Controles deslizantes, cores e chaves aparecem nela enquanto você os altera. |
-| [**Workshop**](docs/features/workshop-downloads.md) | O Workshop da Steam ao vivo, sem iniciar sessão para navegar, com [coleções e os papéis de parede de cada autor e, depois de iniciar sessão na Steam, suas inscrições e seus favoritos](docs/features/workshop-downloads.md#collections-authors-and-subscriptions); com sessão iniciada, inscreva-se ou cancele a inscrição pelo app e leia os [comentários](docs/features/workshop-downloads.md#comments) mais recentes de um item. Os downloads acontecem no app, vários ao mesmo tempo, com uma conta Steam que tenha o Wallpaper Engine. [Atualizações](docs/features/workshop-downloads.md#updates) dos papéis de parede que você tem são buscadas uma vez por dia e instaladas com um clique. |
-| [**pixiv**](docs/features/pixiv.md) | Os rankings de ilustrações e a busca por etiquetas do pixiv. Salve qualquer página de uma obra como papel de parede estático; inicie sessão no pixiv para ver obras exclusivas para membros e, se a sua conta permitir, R-18. |
-| [**Opções**](docs/features/wallpaper-properties.md#properties) | Todas as opções que o artista criou, mais [os ajustes de cor, filtros de imagem, espelhamento, paralaxe do mouse e velocidade de reprodução do próprio Wallpaper Engine](docs/features/wallpaper-properties.md#wallpaper-engine-options) para cenas e vídeos, salvas quando você aplica suas alterações; [predefinições de propriedades com nome](docs/features/wallpaper-properties.md#property-presets) guardam várias versões e podem ser exportadas ou importadas. Uma chave opcional nos Ajustes [mostra suas edições na mesa](docs/features/wallpaper-properties.md#showing-edits-on-the-desktop) enquanto você as faz. |
-| [**Música**](docs/features/audio-response.md) | Ative Resposta ao áudio e os papéis de parede feitos para som se movem com o que o seu Mac toca. A [Integração de mídia](docs/features/media-integration.md) vem ativada, então os que têm um mostrador de música exibem a canção que está tocando. |
-| [**Playlists**](docs/features/playlists.md) | Deixe cada monitor alternar entre todos os papéis de parede, os favoritos, uma lista própria ou uma [coleção local](docs/features/control-panel.md#local-collections), por tempo ou sempre que o Mac for desbloqueado; Reproduzir ou Ordem aleatória numa coleção começa uma com um clique. Reordene uma lista, salve planos de reprodução com nome ou alterne entre um papel de parede de dia e um de noite. Aplicações que falham são puladas temporariamente. |
+| [**Workshop**](docs/features/workshop-downloads.md) | Navegue pelo Workshop da Steam ao vivo sem iniciar sessão, incluindo [coleções e os papéis de parede de cada autor](docs/features/workshop-downloads.md#collections-authors-and-subscriptions) e os [comentários](docs/features/workshop-downloads.md#comments) mais recentes de um item. Inicie sessão na Steam para ver suas inscrições e seus favoritos e para se inscrever ou cancelar a inscrição. Com uma conta Steam que tenha o Wallpaper Engine, você pode baixar vários papéis de parede ao mesmo tempo no app. Uma vez por dia, ele busca [atualizações](docs/features/workshop-downloads.md#updates) dos que você tem, e você as instala com um clique. |
+| [**pixiv**](docs/features/pixiv.md) | Navegue pelos rankings de ilustrações do pixiv e busque por etiquetas. Salve qualquer página de uma obra como papel de parede estático. Inicie sessão no pixiv para ver obras exclusivas para membros e, se a sua conta permitir, R-18. |
+| [**Opções**](docs/features/wallpaper-properties.md#properties) | Altere todas as opções que o artista criou, mais [os ajustes de cor, filtros de imagem, espelhamento, paralaxe do mouse e velocidade de reprodução do próprio Wallpaper Engine](docs/features/wallpaper-properties.md#wallpaper-engine-options) para cenas e vídeos. As alterações são salvas quando você as aplica. [Predefinições de propriedades com nome](docs/features/wallpaper-properties.md#property-presets) guardam várias versões e podem ser exportadas ou importadas. Uma chave opcional nos Ajustes [mostra suas edições na mesa](docs/features/wallpaper-properties.md#showing-edits-on-the-desktop) enquanto você as faz. |
+| [**Música**](docs/features/audio-response.md) | Ative Resposta ao áudio e os papéis de parede feitos para som reagem ao que o seu Mac toca. A [Integração de mídia](docs/features/media-integration.md) vem ativada, então os papéis de parede com um mostrador de música exibem a música atual. |
+| [**Playlists**](docs/features/playlists.md) | Deixe cada monitor alternar entre todos os papéis de parede, os favoritos, uma lista própria ou uma [coleção local](docs/features/control-panel.md#local-collections), por tempo ou sempre que você desbloquear o Mac. Clique em Reproduzir ou Ordem aleatória numa coleção para começar uma. Você pode reordenar uma lista, salvar planos de reprodução com nome ou alternar entre um papel de parede de dia e um de noite. Se um papel de parede não puder ser aplicado, a playlist o pula temporariamente. |
 | [**Monitores**](docs/features/control-panel.md#target-display) | Cada monitor ganha seu próprio papel de parede, ou espelha outro, com escala, posição, taxa de quadros e volume próprios. [Ajustar com fundo desfocado](docs/features/wallpaper-properties.md#fit-with-blurred-backdrop) mostra o papel de parede inteiro numa tela de outro formato e preenche as bordas com uma cópia desfocada em vez de faixas pretas. [Aplique um papel de parede a todos os monitores, copie ou troque papéis de parede e salve arranjos de vários monitores](docs/features/display-layouts.md) para restaurar suas escolhas pelos Ajustes ou pelos Atalhos. |
-| [**Bateria**](docs/features/performance.md#playback) | Na bateria, continue rodando, reduza para uma escala de renderização e uma taxa de quadros que você escolher, pause, ou pause só enquanto você trabalha em outros apps. O Modo de Pouca Energia, um Mac quente e a bateria fraca podem reduzir a qualidade da mesma forma em vez de pausar. Desativado até você escolher. O restante da reprodução e da qualidade fica em [Desempenho](docs/features/performance.md). |
+| [**Bateria**](docs/features/performance.md#playback) | Na bateria, os papéis de parede podem continuar rodando, reduzir para uma escala de renderização e uma taxa de quadros que você escolher, pausar, ou pausar só enquanto você trabalha em outros apps. O Modo de Pouca Energia, um Mac quente e a bateria fraca podem reduzir a qualidade da mesma forma em vez de pausar. Isso fica desativado até você ativar. [Desempenho](docs/features/performance.md) descreve os outros ajustes de reprodução e qualidade. |
 | [**Energia**](docs/features/performance.md#energy-use) | Ajustes → Desempenho mostra a energia que o app consome e, num notebook, quanto de uma carga completa ele usa por hora. Mude um ajuste ali e ele compara o antes e o depois. Cada papel de parede instalado ganha sua própria classificação depois de medido. |
-| [**Nativo**](docs/features/appearance.md) | Claro, escuro e a sua cor de destaque, como o resto do macOS, em English, [简体中文, 繁體中文, 日本語, 한국어 ou Português](docs/features/control-panel.md#language). |
+| [**Nativo**](docs/features/appearance.md) | Segue a aparência clara ou escura do macOS e a sua cor de destaque. Disponível em English, [简体中文, 繁體中文, 日本語, 한국어 ou Português](docs/features/control-panel.md#language). |
 | [**Importar**](docs/features/control-panel.md#downloads-and-import) | Traga as pastas do Wallpaper Engine que você já tem, ou seus próprios vídeos e imagens. Solte-os na biblioteca ou no ícone do Dock, ou use Importar; o app faz uma cópia e deixa os originais intactos. |
-| [**Pastas vinculadas**](docs/features/linked-folders.md) | Vincule uma vez uma pasta com seus próprios papéis de parede: o que você adicionar aparece na biblioteca e, com **Espelhar exclusões** ativado, o que você apagar sai dela também. |
-| [**Guarde sua configuração**](docs/features/backup-restore.md#local-backup-and-restore) | Exporte os ajustes e os arquivos mantidos, e opcionalmente toda a biblioteca de papéis de parede; veja os conflitos antes de uma restauração reversível na próxima abertura. Suas sessões e senhas ficam neste Mac. |
+| [**Pastas vinculadas**](docs/features/linked-folders.md) | Vincule uma pasta com seus próprios papéis de parede, e o que você adicionar a ela aparece na biblioteca. Ative **Espelhar exclusões** para remover também o que você apagar da pasta. |
+| [**Guarde sua configuração**](docs/features/backup-restore.md#local-backup-and-restore) | Exporte os ajustes e os arquivos mantidos, e opcionalmente toda a biblioteca de papéis de parede. Você pode ver os conflitos antes de restaurar. A restauração acontece na próxima abertura e é reversível. Suas sessões e senhas ficam neste Mac. |
 | [**Disco externo**](docs/features/library-location.md) | Mantenha a biblioteca de papéis de parede e os downloads num disco externo ou em outra pasta, e traga-os de volta para este Mac quando quiser. Os ajustes e as sessões da Steam ficam neste Mac. |
 | [**Posição da imagem**](docs/features/wallpaper-properties.md#image-placement) | Arraste, posicione e amplie imagens importadas e páginas salvas do pixiv separadamente em cada monitor, sem alterar a imagem original. |
-| [**Widgets da mesa**](docs/features/desktop-widgets.md) | Coloque na mesa, sobre qualquer papel de parede, relógios (digitais, analógicos ou de outra cidade), datas (também em outros calendários), o calendário do mês, notas, contagens regressivas, uma saudação, o nível da bateria e o próximo nascer ou pôr do sol, e mantenha-os quando o papel de parede mudar. Comece com um widget pronto (um relógio grande, um relógio sobre a data, relógios mundiais, uma data lunar e mais) ou um em branco; numa tela grande de cada monitor, arraste-os até o lugar e redimensione ou gire-os pelas alças, com os controles do escolhido ao lado da tela; escolha o estilo: qualquer fonte instalada, itálico, espaçamento e maiúsculas, uma cor ou um gradiente, contorno, brilho, uma sombra de qualquer cor e direção, uma placa de fundo e uma inclinação, ou um estilo pronto como Neon ou Vidro; os relógios podem empilhar os números ou omitir AM/PM, e os mostradores podem ter números ou marcas dos minutos. |
-| [**Longe dos olhos, em pausa**](docs/architecture.md#desktop-wallpaper-windows-and-private-api-handling) | Um monitor coberto para o próprio papel de parede, e o repouso ou o bloqueio pausam todos. As [regras de reprodução](docs/features/performance.md#playback) também podem pausá-los ou silenciá-los enquanto outro app toca som, enquanto qualquer outro app ou um que você escolher estiver em primeiro plano, enquanto um app que você escolher estiver aberto, quando a bateria estiver fraca, no Modo de Pouca Energia, quando o Mac esquentar, durante um Foco ou depois de um tempo sem uso do teclado, mouse ou trackpad. Com vários monitores, você também pode manter tocando só aquele que está usando. A pausa que você fizer continua sendo sua. |
-| [**Automação**](docs/features/automation.md) | Agendamentos por dia da semana e horário, cálculos locais de nascer e pôr do sol, escolhas pela aparência clara ou escura, [um papel de parede diferente para cada mesa](docs/features/spaces.md) e papéis de parede ou playlists temporários para o Foco. Atalhos de teclado, o app Atalhos, a Siri, o Spotlight e links podem controlar a reprodução, silenciar todos os papéis de parede, escolher um papel de parede aleatório e aplicar papéis de parede, playlists salvas ou predefinições de propriedades. |
+| [**Widgets da mesa**](docs/features/desktop-widgets.md) | Coloque na mesa, sobre qualquer papel de parede, relógios (digitais, analógicos ou de outra cidade), datas (também em outros calendários), o calendário do mês, notas, contagens regressivas, uma saudação, o nível da bateria e o próximo nascer ou pôr do sol. Eles continuam lá quando o papel de parede muda. Comece com um widget pronto (um relógio grande, um relógio sobre a data, relógios mundiais, uma data lunar e mais) ou um em branco. Numa tela grande de cada monitor, arraste os widgets até o lugar e redimensione ou gire-os pelas alças; os controles do widget selecionado ficam ao lado da tela. Escolha o estilo com qualquer fonte instalada, itálico, espaçamento e maiúsculas, uma cor ou um gradiente, contorno, brilho, uma sombra de qualquer cor e direção, uma placa de fundo e uma inclinação, ou use um estilo pronto como Neon ou Vidro. Os relógios podem empilhar os números ou omitir AM/PM, e os mostradores podem ter números ou marcas dos minutos. |
+| [**Pausa automática**](docs/architecture.md#desktop-wallpaper-windows-and-private-api-handling) | Quando um monitor está coberto, o papel de parede dele para. O repouso ou o bloqueio pausam todos. As [regras de reprodução](docs/features/performance.md#playback) também podem pausá-los ou silenciá-los enquanto outro app toca som, enquanto qualquer outro app ou um que você escolher estiver em primeiro plano, enquanto um app que você escolher estiver aberto, quando a bateria estiver fraca, no Modo de Pouca Energia, quando o Mac esquentar, durante um Foco ou depois de um tempo sem uso do teclado, mouse ou trackpad. Com vários monitores, você também pode manter tocando só aquele que está usando. Essas regras nunca desfazem uma pausa que você mesmo definiu. |
+| [**Automação**](docs/features/automation.md) | Troque de papel de parede por dia da semana e horário, pelo nascer e pôr do sol (calculados localmente) ou pela aparência clara ou escura. Defina [um papel de parede diferente para cada mesa](docs/features/spaces.md), ou um papel de parede ou playlist temporário para um Foco. Atalhos de teclado, o app Atalhos, a Siri, o Spotlight e links podem controlar a reprodução, silenciar todos os papéis de parede, escolher um papel de parede aleatório e aplicar papéis de parede, playlists salvas ou predefinições de propriedades. |
 | [**Tela Bloqueada**](docs/features/lock-screen.md) | Papéis de parede de cena, de vídeo, web e estáticos também podem animar a tela bloqueada. Experimental e desativado por padrão. |
-| [**Protetor de Tela**](docs/features/lock-screen.md#use-wallpaper-as-screen-saver) | Use o papel de parede de cena, de vídeo, web ou estático aplicado a cada monitor como o protetor de tela dele. Independente da animação da tela bloqueada; experimental no macOS 26 ou posterior. |
+| [**Protetor de Tela**](docs/features/lock-screen.md#use-wallpaper-as-screen-saver) | Use o papel de parede de cena, de vídeo, web ou estático aplicado a cada monitor como o protetor de tela dele. Funciona de forma independente da animação da tela bloqueada e é experimental no macOS 26 ou posterior. |
 
 ## Por que você pode confiar
 
-- **Código aberto, por inteiro.** O app, o renderizador e o motor de cenas estão todos
-  neste repositório sob GPL-3.0-only. Não há núcleo fechado nem recursos pagos: o app
-  é o mesmo para todo mundo.
-- **Feito às claras.** Cada versão é compilada e testada pelo
-  [GitHub Actions](docs/release.md#build-buildyml) a partir de um commit com tag, e então
-  publicada com um checksum SHA-256 e um atestado de procedência da compilação (build provenance
-  attestation). Confira se um download veio do workflow deste repositório:
+- **Código aberto.** O app, o renderizador e o motor de cenas estão todos
+  neste repositório sob GPL-3.0-only. Não há núcleo fechado nem recursos pagos.
+- **Compilações verificáveis.** O [GitHub Actions](docs/release.md#build-buildyml) compila e
+  testa cada versão a partir de um commit com tag e a publica com um checksum SHA-256 e um atestado de procedência da compilação (build provenance
+  attestation). Para conferir se um download veio do workflow deste repositório:
   ```sh
   gh attestation verify WallpaperMachine-*-arm64.dmg --repo WallpaperMachine/WallpaperMachine
   ```
-- **Sem rastreamento.** O app só se conecta à internet para o que você pede: a Steam para o
-  Workshop, o pixiv quando você o abre, nosso site (ou o GitHub) para verificar atualizações e, apenas se você
-  ativar [Enviar dados de desempenho](docs/features/telemetry.md), um pequeno relatório por dia
+- **Sem rastreamento.** O app se conecta à Steam para o Workshop, ao pixiv quando você o abre e
+  ao nosso site (ou ao GitHub) para verificar atualizações. Ele também envia uma
+  [contagem diária](docs/features/telemetry.md#daily-active-count) de que foi usado naquele dia, com a
+  versão e sem ID de instalação, para sabermos quantos Macs o usam. Se você ativar
+  [Enviar dados de desempenho](docs/features/telemetry.md), ele envia um pequeno relatório por dia
   com tempos de carregamento, taxas de quadros e o modelo do seu Mac. Esse relatório não tem nomes,
-  arquivos nem dados de conta, e desativá-lo apaga o que já foi enviado. Fora isso,
-  o app envia uma [contagem diária](docs/features/telemetry.md#daily-active-count) de que
-  foi usado naquele dia, com a versão e sem ID de instalação, para sabermos quantos Macs o
-  usam. Suas sessões e senhas ficam no seu Mac.
+  arquivos nem dados de conta, e desativá-lo apaga o que já foi enviado. Suas sessões e senhas ficam no seu Mac.
 - **Atualizações assinadas.** O Sparkle verifica a assinatura da lista de atualizações do
   WallpaperMachine e do arquivo antes de extraí-lo. O download vem do nosso site, com o GitHub como
   alternativa; [você escolhe quando baixar e reiniciar](docs/features/updates.md).
-- **Mantido ativamente.** Novas versões saem com frequência, e cada uma é descrita
-  no [changelog](CHANGELOG.md), em inglês e 简体中文.
-- **Problemas têm um caminho de verdade.** **Não funciona? Relatar no GitHub**, nos detalhes de
+- **Versões frequentes.** O [changelog](CHANGELOG.md) descreve cada versão, em inglês e 简体中文.
+- **Relatos de problemas.** **Não funciona? Relatar no GitHub**, nos detalhes de
   qualquer papel de parede, abre uma
   [issue](https://github.com/WallpaperMachine/WallpaperMachine/issues) já preenchida, e os
   [relatórios de diagnóstico](docs/features/diagnostics.md) removem sua pasta pessoal, seu
   nome de usuário do Mac e os nomes das contas Steam antes de você compartilhá-los.
 
-## Núcleo em Rust · Gráficos Metal
+## Arquitetura
 
 | Camada | O que faz |
 | --- | --- |
 | **Shell em Swift** | O app AppKit. O painel de controle é SwiftUI nativo ([`App/Views/ControlPanel`](App/Views/ControlPanel)), e os [papéis de parede web](docs/features/web-wallpapers.md) rodam em web views próprias. |
 | **Núcleo em Rust** | O renderizador ([`Renderer/`](Renderer)): monitores, janelas de papel de parede, decodificação de vídeo e captura de áudio, ligado ao Swift com uniffi. |
 | **Motor de cenas em C++** | O motor de cenas do projeto ([`Renderer/Engine`](Renderer/Engine)), vinculado estaticamente ao núcleo em Rust, desenha os papéis de parede de cena. |
-| **Metal** | As cenas são renderizadas nativamente em Metal, e uma cena que o renderizador nativo não consegue desenhar não é desenhada: ela mantém a última imagem e explica o motivo em [Ajustes → Desempenho](docs/features/performance.md). Os papéis de parede de vídeo tocam com os players do próprio app (AVFoundation e um player de WebM para arquivos WebM e Matroska). |
+| **Metal** | As cenas são renderizadas nativamente em Metal. Se o renderizador nativo não conseguir desenhar uma cena, ela mantém a última imagem e o app explica o motivo em [Ajustes → Desempenho](docs/features/performance.md). Os papéis de parede de vídeo tocam com os players do próprio app (AVFoundation e um player de WebM para arquivos WebM e Matroska). |
 | **Tela Bloqueada** | Uma extensão ExtensionKit em sandbox ([`Extension/`](Extension)). |
 
 Como as partes conversam entre si: [docs/architecture.md](docs/architecture.md).
 Onde fica cada arquivo: [docs/repository-layout.md](docs/repository-layout.md).
 
-## Bom saber.
-
-Algumas coisas antes de você mudar de paisagem.
+## Perguntas frequentes
 
 <details>
 <summary><b>O que é o WallpaperMachine?</b></summary>
 
 O WallpaperMachine é um cliente nativo do macOS para papéis de parede do Wallpaper Engine. Ele
-leva papéis de parede de cena, de vídeo e web para a sua mesa, com navegação e downloads do
-Workshop da Steam integrados.
+reproduz papéis de parede de cena, de vídeo e web na sua mesa, e você pode navegar pelo Workshop da
+Steam e baixar dele no app.
 
 </details>
 
@@ -180,8 +175,8 @@ Workshop da Steam integrados.
 <summary><b>Dá para usar o Wallpaper Engine num Mac?</b></summary>
 
 O Wallpaper Engine em si é feito para Windows. O WallpaperMachine é um app independente
-para Mac criado para reproduzir os papéis de parede de cena, de vídeo e web dele, com navegação
-no Workshop da Steam integrada; a compatibilidade varia de um papel de parede para outro. Ele não
+para Mac que reproduz os papéis de parede de cena, de vídeo e web dele e permite navegar pelo
+Workshop da Steam. A compatibilidade varia de um papel de parede para outro. Ele não
 tem vínculo com o Wallpaper Engine nem com a Valve. Saiba mais em
 [Wallpaper Engine on a Mac](https://www.wallpapermachine.app/guides/wallpaper-engine-on-mac/) (em inglês).
 
@@ -209,9 +204,9 @@ tela bloqueada animada precisa do macOS 26 Tahoe ou posterior. Macs com Intel n�
 <details>
 <summary><b>Todo papel de parede vai funcionar?</b></summary>
 
-O WallpaperMachine é compatível com renderização de cena, de vídeo e web. A compatibilidade varia
-de um papel de parede para outro; ser compatível com esses formatos não significa que todo item do Workshop
-vai ser renderizado de forma idêntica, e papéis de parede do tipo Aplicativo não rodam. Se algum parecer errado,
+Não. O WallpaperMachine reproduz papéis de parede de cena, de vídeo e web, mas alguns itens do
+Workshop podem ter uma aparência diferente da que têm no Wallpaper Engine, e papéis de parede do tipo
+Aplicativo não rodam. Se algum parecer errado,
 **Não funciona? Relatar no GitHub**, nos detalhes dele, abre uma nova
 [issue no GitHub](https://github.com/WallpaperMachine/WallpaperMachine/issues) com
 as informações daquele papel de parede preenchidas, para você conferir e enviar. Para anexar
@@ -229,7 +224,7 @@ Baixe a versão assinada de graça na
 instale a mesma imagem de disco assinada com o
 [Homebrew](https://formulae.brew.sh/cask/wallpapermachine)
 (`brew install --cask wallpapermachine`) ou
-[compile a partir do código-fonte](#código-aberto-livre-para-compilar). As versões
+[compile a partir do código-fonte](#compilar-a-partir-do-código-fonte). As versões
 posteriores à 1.8.2 são assinadas com um Developer ID e notarizadas pela Apple, então abrem
 direto; a 1.8.2 e as anteriores não são notarizadas, então o macOS bloqueia a primeira abertura
 até você clicar em Abrir Mesmo Assim em Ajustes do Sistema → Privacidade e Segurança. O
@@ -256,7 +251,7 @@ fora do modo global, encaminhe `steamserver.net`, `steamcontent.com`,
 <summary><b>O WallpaperMachine é mesmo gratuito?</b></summary>
 
 Sim. O download assinado é gratuito, e o código-fonte completo está aqui se você
-preferir compilar você mesmo. Nada que você pague muda o app. Para contribuir,
+preferir compilar você mesmo. Para apoiar o projeto,
 patrocine a MMFoundation, que faz o WallpaperMachine, no
 [Open Collective](https://opencollective.com/mmfoundation). O
 [Suporte Prioritário](https://www.wallpapermachine.app/pricing/) é um serviço pago no
@@ -275,13 +270,13 @@ detalhes dele. Problemas de segurança são relatados em particular: veja o [SEC
 
 </details>
 
-## Código aberto. Livre para compilar.
+## Compilar a partir do código-fonte
 
-O código-fonte completo está aqui. Ele compila num Mac com Apple silicon, Xcode 26 (macOS 15.6 ou posterior), um
+O WallpaperMachine compila num Mac com Apple silicon, Xcode 26 (macOS 15.6 ou posterior), um
 Xcode completo selecionado com `xcode-select` e os pacotes do Homebrew listados em
-[Prerequisites](docs/build.md#prerequisites); o renderizador e o motor de cenas ficam em
-[`Renderer/`](Renderer), e o código de terceiros fica incluído em
-[`ThirdParty/`](ThirdParty), não puxado como submódulos.
+[Prerequisites](docs/build.md#prerequisites). O renderizador e o motor de cenas ficam em
+[`Renderer/`](Renderer). O código de terceiros fica incluído em
+[`ThirdParty/`](ThirdParty), então não há submódulos para baixar.
 
 ```sh
 python3 scripts/build.py --configuration Release   # renderer, bindings, Xcode project, app
@@ -317,7 +312,7 @@ Os documentos abaixo estão em inglês.
 | [SPONSORS.md](SPONSORS.md) | Patrocínio no Open Collective, Suporte Prioritário e outras formas de ajudar |
 | [AGENTS.md](AGENTS.md) | Regras para agentes que trabalham neste repositório |
 
-## Também da MMFoundation.
+## Também da MMFoundation
 
 <!-- MMFoundation's other Mac app. The icon is the one on MMFoundation's GitHub profile
      (MMFoundation/.github, profile/assets) and the sentence follows OhMyShot's README and
@@ -348,13 +343,12 @@ Os documentos abaixo estão em inglês.
   <sub>macOS 26 Tahoe ou posterior&ensp;·&ensp;Apple silicon&ensp;·&ensp;<a href="https://www.ohmyshot.org">Site</a>&ensp;·&ensp;<a href="https://github.com/MMFoundation/OhMyShot">Código-fonte no GitHub</a></sub>
 </p>
 
-## Patrocinadores. No Open Collective.
+## Patrocinadores
 
 O WallpaperMachine é um projeto da [MMFoundation](https://mmfoundation.dev/), que recebe
 patrocínios no [Open Collective](https://opencollective.com/mmfoundation), onde cada
 contribuição e cada despesa são públicas. Os patrocinadores aparecem aqui: uma empresa com
-seu logotipo e um link, uma pessoa com seu avatar. Patrocinar não desbloqueia nada; o app é
-o mesmo para todos. O [SPONSORS.md](SPONSORS.md) (em inglês) explica como contribuir.
+seu logotipo e um link, uma pessoa com seu avatar. Patrocinar não desbloqueia nenhum recurso. O [SPONSORS.md](SPONSORS.md) (em inglês) explica como contribuir.
 
 <!-- MMFoundation's sponsors, drawn by Open Collective and kept current there (its images are
      cached for up to a day): each company's logo links to its website, and people's avatars to the
@@ -378,9 +372,9 @@ o mesmo para todos. O [SPONSORS.md](SPONSORS.md) (em inglês) explica como contr
   <a href="https://opencollective.com/mmfoundation"><img src="https://opencollective.com/mmfoundation/individuals.svg?width=890&avatarHeight=48&button=false" alt="Pessoas que patrocinam a MMFoundation no Open Collective"></a>
 </p>
 
-## Obrigado. A cada membro do Suporte Prioritário.
+## Membros do Suporte Prioritário
 
-Os membros do Suporte Prioritário que escolhem aparecer estão listados aqui e no
+Obrigado a cada membro do Suporte Prioritário. Os que escolhem aparecer estão listados aqui e no
 [mural de agradecimentos](https://www.wallpapermachine.app/#sponsors). Quem comprou como
 Apoiador mantém o lugar que lhe foi prometido. Novos compradores podem escolher aparecer no
 mural de agradecimentos; isso vem desativado por padrão e não faz parte do que compram. O
@@ -413,7 +407,7 @@ Engine que você tenha; o app não inclui nenhum dos dois.
 
 ## Link amigo
 
-- [linux.do](https://linux.do) —— Onde o possível começa
+- [linux.do](https://linux.do): Onde o possível começa
 
 ## Histórico de estrelas
 
@@ -432,13 +426,7 @@ Engine que você tenha; o app não inclui nenhum dos dois.
 </p>
 
 <p align="center">
-  <b>Uma nova paisagem.</b><br>
-  Agora no seu Mac.
-</p>
-
-<p align="center">
   <sub>
-    Feito para um Mac mais a sua cara.<br>
     Um projeto da <a href="https://mmfoundation.dev/">MMFoundation</a>. Sem vínculo com o Wallpaper Engine nem com a Valve.<br>
     Papéis de parede exibidos: <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3632513108">千咲 · 不散的春之花</a> e <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3276911872">流萤 · 仲夏萤火之约</a>, de 夜莺Night, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3521337568">Cyberpunk: Edgerunner-Lucy</a>, de 凉粥, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3648679058">RedBull F1 2026</a>, de a bad driver, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3288938880">绝区零 · 艾莲乔</a>, de BIGDEECK, e <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3626305963">Into The Abyss</a>, de Blloopy. Todos os direitos das obras pertencem aos seus donos.
   </sub>

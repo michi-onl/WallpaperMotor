@@ -76,7 +76,7 @@ brew install --cask wallpapermachine
 For Nix, the [Nix guide](docs/nix.md) covers the flake package and declarative
 configuration with Home Manager or nix-darwin.
 
-On first launch, a guide helps you set up the app. It checks for updates and asks before downloading.
+On first launch, a guide helps you set up the app. The app checks for updates and asks before downloading.
 The [install guide](https://www.wallpapermachine.app/guides/install/) walks through
 every step with pictures.
 
@@ -84,6 +84,8 @@ every step with pictures.
   your own videos and pictures, and browsing the whole Workshop.
 - **With a Steam account that owns Wallpaper Engine:** Workshop downloads, and scene
   wallpapers, which use shared resources from the Wallpaper Engine you own.
+
+Some wallpapers may look different than in Wallpaper Engine, and Application wallpapers don't run.
 
 To build it yourself, see [Build from source](#build-from-source).
 
