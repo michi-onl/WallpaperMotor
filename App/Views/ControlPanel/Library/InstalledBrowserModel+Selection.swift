@@ -252,6 +252,55 @@ extension InstalledBrowserModel {
     }
   }
 
+  /// The ticked Workshop wallpapers not marked as subscribed on Steam.
+  var unsubscribedSelection: [String] {
+    selectedIDs.filter {
+      controller.hasWorkshopInstallation($0) && !controller.workshop.subscribedIDs.contains($0)
+    }
+  }
+
+  /// Subscribes the signed-in Steam account to the ticked Workshop wallpapers it does not subscribe
+  /// to yet, one after another. An item Steam refuses is skipped and counted; any other failure, or
+  /// a change of account, ends the batch. The selection stays, so a second press tries the rest.
+  @discardableResult
+  func subscribeSelection() -> Task<Void, Never>? {
+    let ids = unsubscribedSelection
+    let workshop = controller.workshop
+    guard !ids.isEmpty, let account = workshop.steamWebSession?.steamID else { return nil }
+    let signOut = workshop.webSignOutGeneration
+    return controller.launch(PanelActionCoordinator.key("subscribeMany")) { [controller] in
+      defer { self.subscribeProgress = nil }
+      if !workshop.subscriptionsKnown { try await controller.refreshWorkshopSubscriptions() }
+      let missing = ids.filter { !workshop.subscribedIDs.contains($0) }
+      var done = 0
+      var refused = 0
+      for (index, id) in missing.enumerated() {
+        self.subscribeProgress = (index + 1, missing.count)
+        // Paced, so a long selection does not reach Steam as a burst of requests.
+        if index > 0 { try await self.sleep(.seconds(2)) }
+        guard signOut == workshop.webSignOutGeneration, account == workshop.steamWebSession?.steamID
+        else { throw CancellationError() }
+        // Moved to the Trash, or subscribed from its own menu, while the batch ran.
+        guard controller.hasWorkshopInstallation(id), !workshop.subscribedIDs.contains(id) else { continue }
+        do {
+          try await controller.setInstalledWorkshopSubscribed(true, id: id)
+          done += 1
+        } catch let failure as WorkshopFailure where failure.isRefusal {
+          refused += 1
+        }
+      }
+      if refused > 0 {
+        throw WorkshopFailure(
+          message: L("Subscribed to \(done) of \(done + refused) wallpapers. Steam refused the rest. Try again later."))
+      }
+      switch done {
+      case 0: self.say(L("Subscribed on Steam"))
+      case 1: self.say(L("Subscribed to 1 wallpaper on Steam."))
+      default: self.say(L("Subscribed to \(done) wallpapers on Steam."))
+      }
+    }
+  }
+
   /// Whether Move to Trash can run now: not while the renderer is busy applying something, and not
   /// twice at once.
   var canTrash: Bool {

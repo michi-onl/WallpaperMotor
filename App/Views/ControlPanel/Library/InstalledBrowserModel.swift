@@ -89,6 +89,8 @@ final class InstalledBrowserModel {
   /// The last result worth saying (a batch, a refresh), shown in the bar under the grid for five
   /// seconds.
   var notice: String?
+  /// Which wallpaper of how many `subscribeSelection` is at; nil when it is not running.
+  var subscribeProgress: (current: Int, total: Int)?
   /// How a sentence reaches VoiceOver. A seam: tests record it.
   @ObservationIgnored var announce: @MainActor (String) -> Void = {
     AccessibilityNotification.Announcement($0).post()

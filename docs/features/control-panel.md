@@ -1054,7 +1054,9 @@ load that assignment again.
   ticks every tile the current search and filters show. Outside selection mode the
   check appears on hover and `Command`-click (or `Control`-click) toggles it. The
   footer shows the count with **Select all**, **Clear**, **Add to playlist**, the
-  favorite tool, **Move N to Trash** and **Add to collection…**. **Add to playlist** is
+  favorite tool, **Add to collection…**, **Subscribe on Steam** (signed in to Steam
+  Community; see [Subscriptions](workshop-downloads.md#subscriptions)) and
+  **Move N to Trash**. **Add to playlist** is
   a menu of [playlists](playlists.md#the-playlists-tab). The favorite tool reads **Add to
   favorites** and makes every ticked wallpaper a favorite, or **Remove from favorites**
   when they all are. A batch takes at most 4,096 wallpapers and says so when more are

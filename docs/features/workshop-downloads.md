@@ -503,6 +503,14 @@ download, and SteamCMD is not involved. This has not been tried against live Ste
 the development machine, which cannot reach steamcommunity.com; the requests and answers
 are pinned against fixtures (`WorkshopSourceTests`).
 
+**Subscribe on Steam** in the Installed page's selection footer does the same for every
+ticked Workshop wallpaper (`InstalledBrowserModel.subscribeSelection`). It reads the
+subscriptions first if they are not known yet, leaves out local wallpapers and what is
+already subscribed, and sends one request at a time with two seconds between them, showing
+which one it is at. An item Steam refuses does not stop the others, and the banner says how
+many went through; a connection failure, an ended session or a change of account ends the
+batch. The selection stays, so pressing it again tries only what is left.
+
 ### Favorites
 
 **Your favorites** lists the wallpapers the signed-in account marked as favorites on the
