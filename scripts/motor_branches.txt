@@ -16,3 +16,4 @@ fix/settings-names-and-menu-arrow
 fix/keep-unchanged-bindings
 fix/stamp-commit-outside-rust
 test/run-script-tests-beside-the-build
+test/fix-flaky-steam-tests
