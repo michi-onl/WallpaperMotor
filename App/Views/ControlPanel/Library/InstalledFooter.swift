@@ -2,8 +2,8 @@ import SwiftUI
 
 /// The bar under the grid. It says how many wallpapers a search or filter leaves and offers the
 /// Workshop's updates; while some are ticked it becomes the tools for them: Add to playlist, the
-/// favorite tool, the collection tools and Move to Trash. What the last action did is said here
-/// too. With nothing to say it is not there: the window's subtitle already counts the view on
+/// favorite tool, the collection tools, Subscribe on Steam and Move to Trash. What the last action
+/// did is said here too. With nothing to say it is not there: the window's subtitle already counts the view on
 /// show, and the grid's own empty state says when the library is being read.
 struct InstalledFooter: View {
   @Environment(PanelController.self) private var controller
@@ -202,6 +202,28 @@ private struct SelectionBar: View {
         .help(unfavorites ? L("Remove from favorites") : L("Add to favorites"))
         .accessibilityIdentifier("installed-favorite-selection")
         CollectionTools(count: count, isCompact: isCompact)
+        if controller.workshop.steamWebSession != nil {
+          Button {
+            model.subscribeSelection()
+          } label: {
+            Label {
+              if let progress = model.subscribeProgress {
+                Text("Subscribing \(progress.current) of \(progress.total)…")
+              } else {
+                Text("Subscribe on Steam")
+              }
+            } icon: {
+              Image(systemName: "bookmark")
+            }
+          }
+          .modifier(ToolLabel(isCompact: isCompact))
+          .buttonStyle(.panelCapsule)
+          .disabled(
+            model.unsubscribedSelection.isEmpty
+              || controller.isBusy(PanelActionCoordinator.key("subscribeMany")))
+          .help(L("Subscribe on Steam"))
+          .accessibilityIdentifier("installed-subscribe-selection")
+        }
         Button(role: .destructive) {
           model.trashSelection()
         } label: {

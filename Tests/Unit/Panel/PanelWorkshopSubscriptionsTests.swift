@@ -20,6 +20,8 @@ final class PanelWorkshopSubscriptionsTests: MediaPanelTestCase {
       SubscriptionsProtocol.tags = [:]
       SubscriptionsProtocol.unknownSizes = []
       SubscriptionsProtocol.unavailable = []
+      SubscriptionsProtocol.refused = []
+      SubscriptionsProtocol.subscribeRequests = []
       SubscriptionsProtocol.holdDetails = false
       SubscriptionsProtocol.finishHeldRead()
       SubscriptionsProtocol.unreachable = false
@@ -113,6 +115,57 @@ final class PanelWorkshopSubscriptionsTests: MediaPanelTestCase {
     panel.controller.workshopBrowser.pageAppeared()
     try await Task.sleep(for: .milliseconds(30))
     XCTAssertNil(panel.controller.errors.actionError, "the forgotten session is not asked about again")
+  }
+
+  /// A library of Workshop videos `ids` and the local wallpaper `local`, all ticked, signed in.
+  private func tickedLibrary(_ ids: [String], subscribed: [String: String]) async throws -> BrowsingPanel {
+    let panel = try makePanel(subscribed: subscribed)
+    try await signIn(panel)
+    panel.store.librarySnapshot = installed(ids + ["local"])
+    for id in ids {
+      _ = try await makeWorkshopVideo(id, in: panel.root.appendingPathComponent("Library"), store: panel.store)
+    }
+    let model = panel.controller.library
+    model.sleep = { _ in }
+    (ids + ["local"]).forEach { model.toggleChecked($0) }
+    return panel
+  }
+
+  func testTheSelectionSubscribesOnlyWhatIsMissingAndGoesOnPastARefusedItem() async throws {
+    let panel = try await tickedLibrary(["111", "222", "333", "444"], subscribed: ["111": "Video"])
+    let model = panel.controller.library
+    XCTAssertEqual(model.unsubscribedSelection, ["222", "333", "444"], "neither subscribed nor local ones")
+
+    SubscriptionsProtocol.refused = ["222"]
+    await model.subscribeSelection()?.value
+    XCTAssertEqual(SubscriptionsProtocol.subscribeRequests, ["222", "333", "444"])
+    XCTAssertEqual(panel.workshop.subscribedIDs, ["111", "333", "444"])
+    XCTAssertEqual(
+      panel.controller.errors.actionError,
+      "Subscribed to 2 of 3 wallpapers. Steam refused the rest. Try again later.")
+    XCTAssertNil(model.subscribeProgress)
+
+    SubscriptionsProtocol.refused = []
+    await model.subscribeSelection()?.value
+    XCTAssertEqual(SubscriptionsProtocol.subscribeRequests, ["222", "333", "444", "222"], "only what was left")
+    XCTAssertNil(panel.controller.errors.actionError)
+    XCTAssertNil(model.subscribeSelection(), "everything ticked is subscribed")
+  }
+
+  func testSubscribingTheSelectionStopsWhenSteamIsUnreachableOrTheAccountSignsOut() async throws {
+    let panel = try await tickedLibrary(["111", "222"], subscribed: [:])
+    let model = panel.controller.library
+    SubscriptionsProtocol.unreachable = true
+    await model.subscribeSelection()?.value
+    XCTAssertNotNil(panel.controller.errors.actionError)
+    XCTAssertEqual(panel.workshop.subscribedIDs, [])
+
+    SubscriptionsProtocol.unreachable = false
+    let workshop = panel.workshop
+    model.sleep = { _ in try await MainActor.run { try workshop.signOutOfSteamWeb() } }
+    await model.subscribeSelection()?.value
+    XCTAssertEqual(SubscriptionsProtocol.subscribeRequests, ["111"], "nothing is sent after the sign-out")
+    XCTAssertNil(model.subscribeSelection(), "signed out")
   }
 
   private func confirmReview(_ panel: BrowsingPanel) async throws {
@@ -517,6 +570,9 @@ private final class SubscriptionsProtocol: URLProtocol, @unchecked Sendable {
   nonisolated(unsafe) static var unknownSizes = Set<String>()
   nonisolated(unsafe) static var unavailable = Set<String>()
   nonisolated(unsafe) static var holdDetails = false
+  /// Items Steam declines to subscribe to, and every subscribe request it was sent.
+  nonisolated(unsafe) static var refused = Set<String>()
+  nonisolated(unsafe) static var subscribeRequests: [String] = []
   private static let lock = NSLock()
   nonisolated(unsafe) private static var subscriptionPages = 0
   static var pageCount: Int { lock.withLock { subscriptionPages } }
@@ -576,6 +632,13 @@ private final class SubscriptionsProtocol: URLProtocol, @unchecked Sendable {
   }
 
   private static func body(for url: URL, request: URLRequest) -> Data? {
+    if url.host == "steamcommunity.com", url.path == "/sharedfiles/subscribe" {
+      if unreachable { return nil }
+      let form = String(decoding: readBody(of: request), as: UTF8.self)
+      let id = String(form.split(separator: "&").first { $0.hasPrefix("id=") }?.dropFirst(3) ?? "")
+      lock.withLock { subscribeRequests.append(id) }
+      return Data((refused.contains(id) ? #"{"success":2}"# : #"{"success":1}"#).utf8)
+    }
     if url.host == "steamcommunity.com", url.path == "/sharedfiles/unsubscribe" {
       return Data(#"{"success":1}"#.utf8)
     }

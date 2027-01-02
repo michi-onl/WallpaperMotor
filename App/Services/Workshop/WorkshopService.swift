@@ -126,6 +126,8 @@ enum WorkshopApp {
 
 struct WorkshopFailure: LocalizedError, Sendable {
     let message: String
+    /// Steam answered and declined this one item, so a batch can go on to the next.
+    var isRefusal = false
     var errorDescription: String? { message }
 }
 
@@ -761,7 +763,8 @@ actor WorkshopService {
             guard success == 1 else {
                 throw WorkshopFailure(message: subscribed
                     ? String(localized: "Steam did not subscribe you to this item. Try again, or subscribe on its Steam page.")
-                    : String(localized: "Steam did not unsubscribe you from this item. Try again, or unsubscribe on its Steam page."))
+                    : String(localized: "Steam did not unsubscribe you from this item. Try again, or unsubscribe on its Steam page."),
+                    isRefusal: true)
             }
             return
         }
