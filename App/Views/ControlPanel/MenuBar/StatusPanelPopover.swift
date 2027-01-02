@@ -86,7 +86,8 @@ final class StatusPanelPopover: NSObject, NSPopoverDelegate {
     anchor.isRestorable = false
     anchor.setAccessibilityElement(false)
     anchor.level = .statusBar
-    anchor.collectionBehavior = [.transient, .ignoresCycle, .fullScreenAuxiliary]
+    // Without `.canJoinAllSpaces` the panel opens on the desktop behind another app's full-screen Space.
+    anchor.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .transient, .ignoresCycle]
     anchor.animationBehavior = .none
     anchor.orderFrontRegardless()
     anchorWindow = anchor
