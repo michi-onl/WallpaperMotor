@@ -23,6 +23,7 @@ import plistlib
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 
 from lib.glyphs import markers
@@ -72,15 +73,17 @@ def repository_commit(root=ROOT):
     return subprocess.check_output(["git", "-C", str(root), "rev-parse", "--short", "HEAD"], text=True).strip()
 
 
-def normalize_generated_bindings():
-    """Trim trailing whitespace left by the binding templates."""
-    for path in GENERATED_BRIDGE.iterdir():
-        if path.suffix not in (".swift", ".h", ".modulemap"):
-            continue
-        text = path.read_text()
-        normalized = "\n".join(line.rstrip(" \t") for line in text.split("\n"))
-        if normalized != text:
-            path.write_text(normalized)
+def install_generated_bindings(generated, destination=GENERATED_BRIDGE):
+    """Copy the bindings without the templates' trailing whitespace, leaving identical files untouched.
+
+    Every Swift file depends on the header and the module map, so a new modification time
+    alone makes Xcode recompile the whole app and its tests.
+    """
+    for path in generated.iterdir():
+        text = "\n".join(line.rstrip(" \t") for line in path.read_text().split("\n"))
+        target = destination / path.name
+        if not target.exists() or target.read_text() != text:
+            target.write_text(text)
 
 
 def build_environment():
@@ -217,8 +220,9 @@ def main():
     env = build_environment()
     if not args.swift_only:
         run(["cargo", "build", "--workspace", "--release"], RENDERER, cargo_environment(), stage="cargo")
-        run([RENDERER / "target/release/uniffi-bindgen", "generate", "--library", RENDERER / "target/release/libwallpaper_bridge.a", "--language", "swift", "--no-format", "--out-dir", GENERATED_BRIDGE], cwd=RENDERER, env=env, stage="bindgen")
-        normalize_generated_bindings()
+        with tempfile.TemporaryDirectory() as directory:
+            run([RENDERER / "target/release/uniffi-bindgen", "generate", "--library", RENDERER / "target/release/libwallpaper_bridge.a", "--language", "swift", "--no-format", "--out-dir", directory], cwd=RENDERER, env=env, stage="bindgen")
+            install_generated_bindings(Path(directory))
     if args.renderer_only:
         if args.swift_only:
             print(f"{MARK.warn} Renderer build skipped by --swift-only")

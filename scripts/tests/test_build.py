@@ -40,6 +40,24 @@ class RepositoryCommitTests(unittest.TestCase):
             self.assertEqual(build.repository_commit(root), application)
 
 
+class GeneratedBindingsTests(unittest.TestCase):
+    def test_identical_bindings_keep_their_modification_time(self):
+        with tempfile.TemporaryDirectory() as directory:
+            generated, destination = Path(directory, "generated"), Path(directory, "destination")
+            generated.mkdir()
+            destination.mkdir()
+            (generated / "same.h").write_text("int same; \n")
+            (generated / "changed.h").write_text("int new;\t\n")
+            (generated / "added.swift").write_text("let added = 1\n")
+            (destination / "same.h").write_text("int same;\n")
+            (destination / "changed.h").write_text("int old;\n")
+            os.utime(destination / "same.h", (1, 1))
+            build.install_generated_bindings(generated, destination)
+            self.assertEqual((destination / "same.h").stat().st_mtime, 1)
+            self.assertEqual((destination / "changed.h").read_text(), "int new;\n")
+            self.assertEqual((destination / "added.swift").read_text(), "let added = 1\n")
+
+
 class CcacheTests(unittest.TestCase):
     def environment(self, installed=True, **environment):
         with mock.patch.object(build.shutil, "which", return_value="/brew/bin/ccache" if installed else None):
