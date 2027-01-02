@@ -4,11 +4,15 @@
      wallpaper credits at the end. -->
 <p><sub><b>English</b>&ensp;·&ensp;<a href="README.zh-CN.md">简体中文</a>&ensp;·&ensp;<a href="README.ko.md">한국어</a>&ensp;·&ensp;<a href="README.pt-BR.md">Português</a></sub></p>
 
-<a href="https://www.wallpapermachine.app">
-  <img src="https://github.com/user-attachments/assets/df92d34d-b718-4d58-b8e9-b002c4915516" width="100%" alt="A Mac desktop cycling through six live wallpapers played by WallpaperMachine: Chisaki over rippling water, Lucy on the Moon, a Red Bull F1 car in the snow, Firefly at dusk, Ellen at a rainy bus stop and Into The Abyss, under the macOS menu bar and Dock.">
-</a>
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="App/Resources/Assets.xcassets/AppIconNight.imageset/night.png">
+    <img src="App/Resources/Assets.xcassets/AppIconDay.imageset/day.png" width="48" align="absmiddle" alt="WallpaperMachine app icon">
+  </picture>
+  WallpaperMachine
+</h1>
 
-<h3>Wallpaper Engine wallpapers, now on macOS.</h3>
+<p><b>Wallpaper Engine wallpapers, now on macOS.</b></p>
 
 <p>
   A free, open-source Mac app that plays Wallpaper Engine scene, video and web wallpapers
@@ -16,47 +20,27 @@
 </p>
 
 <p>
-  <a href="https://github.com/WallpaperMachine/WallpaperMachine/releases/latest"><img src="https://img.shields.io/github/v/release/WallpaperMachine/WallpaperMachine?label=version&color=0a84ff" alt="Latest version"></a>
-  <a href="https://github.com/WallpaperMachine/WallpaperMachine/actions/workflows/version.yml"><img src="https://img.shields.io/github/actions/workflow/status/WallpaperMachine/WallpaperMachine/version.yml?branch=main&label=build" alt="Build and release status"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/WallpaperMachine/WallpaperMachine?color=blue" alt="License: GPL-3.0"></a>
-  <img src="https://img.shields.io/badge/macOS_15%2B-Apple_silicon-111111?logo=apple&logoColor=white" alt="macOS 15 or later on Apple silicon">
-  <a href="https://github.com/WallpaperMachine/WallpaperMachine/stargazers"><img src="https://img.shields.io/github/stars/WallpaperMachine/WallpaperMachine" alt="GitHub stars"></a>
+  <a href="https://www.wallpapermachine.app"><img src="https://github.com/user-attachments/assets/df92d34d-b718-4d58-b8e9-b002c4915516" width="100%" alt="A Mac desktop cycling through six live wallpapers played by WallpaperMachine: Chisaki over rippling water, Lucy on the Moon, a Red Bull F1 car in the snow, Firefly at dusk, Ellen at a rainy bus stop and Into The Abyss, under the macOS menu bar and Dock."></a>
 </p>
 
 <p>
-  <a href="https://www.wallpapermachine.app/download"><img src="https://img.shields.io/badge/Download_for_Mac-free-0a84ff?style=for-the-badge&logo=apple&logoColor=white" height="36" alt="Download for Mac, free"></a>
+  <a href="https://www.wallpapermachine.app/download"><img src="https://img.shields.io/badge/Download_for_Mac-0a84ff?style=for-the-badge&logo=apple&logoColor=white" height="36" alt="Download for Mac, free"></a>
   &ensp;
-  <a href="https://www.wallpapermachine.app/#app"><img src="https://img.shields.io/badge/Try_it_in_your_browser-live_demo-34c759?style=for-the-badge&logo=safari&logoColor=white" height="36" alt="Try the live demo in your browser"></a>
+  <a href="https://www.wallpapermachine.app/#app"><img src="https://img.shields.io/badge/Try_it_in_your_browser-30363d?style=for-the-badge&logo=safari&logoColor=white" height="36" alt="Try the live demo in your browser"></a>
 </p>
 
 <p>
-  <sub>macOS 15 Sequoia or later&ensp;·&ensp;Apple silicon (M1 or later)&ensp;·&ensp;<a href="https://github.com/WallpaperMachine/WallpaperMachine/releases/latest">Release notes and checksums</a></sub>
-</p>
-
-<p>
-  <a href="#quick-start">Quick start</a>&nbsp;·
-  <a href="#the-app">The app</a>&nbsp;·
-  <a href="#privacy-and-security">Privacy</a>&nbsp;·
-  <a href="#faq">FAQ</a>&nbsp;·
-  <a href="#build-from-source">Build it</a>&nbsp;·
-  <a href="https://www.wallpapermachine.app/guides/">Guides</a>&nbsp;·
-  <a href="docs/README.md">Documentation</a>&nbsp;·
-  <a href="SPONSORS.md">Sponsor</a>
+  <img src="https://img.shields.io/badge/macOS_15%2B-30363d?logo=apple&logoColor=white" alt="macOS 15 Sequoia or later">
+  <img src="https://img.shields.io/badge/Apple_silicon-30363d" alt="Apple silicon (M1 or later)">
+  <a href="https://github.com/WallpaperMachine/WallpaperMachine/releases/latest"><img src="https://img.shields.io/github/v/release/WallpaperMachine/WallpaperMachine?label=version&labelColor=30363d&color=30363d" alt="Latest version, with release notes and checksums"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/GPL--3.0-30363d" alt="License: GPL-3.0"></a>
 </p>
 
 <!-- The screenshot is a GitHub attachment, hosted by issue #37 ("README app screenshot"). When it
-     changes, upload the new one there and update the alt text and caption below, here, in
+     changes, upload the new one there and update the alt text below, here, in
      README.zh-CN.md, in README.ko.md and in README.pt-BR.md. -->
 <p>
   <img src="https://github.com/user-attachments/assets/9526d41a-4764-4df9-a678-22d75982a7fd" width="100%" alt="WallpaperMachine’s window in the dark appearance: the Library, Steam Workshop, pixiv and Settings tabs across the top, a grid of installed wallpapers with the active one marked, the active wallpaper’s preview, compatibility check and options in the inspector on the right, and what is playing along the bottom.">
-</p>
-
-<p>
-  <sub>Your library in the middle, the selected wallpaper’s options on the right, what is playing along the bottom. Click Apply wallpaper to put it on your desktop.</sub>
-</p>
-
-<p>
-  If you like WallpaperMachine, a ⭐ helps other Mac users find it.
 </p>
 
 ## Quick start
@@ -102,14 +86,14 @@ the window.
 
 | Feature | What it does |
 | :--- | :--- |
-| [**Workshop**](docs/features/workshop-downloads.md) | Browse without signing in, download several wallpapers at once and update them in one click. |
-| [**Wallpaper options**](docs/features/wallpaper-properties.md) | Change the options the artist made, preview them live and save them as presets. |
-| [**Playlists**](docs/features/playlists.md) | Rotate wallpapers on a timer or at each unlock, or switch between day and night. |
-| [**Displays**](docs/features/display-layouts.md) | Give each display its own wallpaper, mirror another display, or save the wallpapers of several displays as a set. |
-| [**Battery and pausing**](docs/features/performance.md#playback) | Covered displays pause on their own. On battery, you can lower the quality or pause. |
-| [**Desktop widgets**](docs/features/desktop-widgets.md) | Put clocks, dates, notes, countdowns and more on top of any wallpaper. |
-| [**Automation**](docs/features/automation.md) | Change wallpapers by time, sunrise and sunset, appearance or Focus, or control them from Shortcuts and Siri. |
-| [**Your own files**](docs/features/control-panel.md#downloads-and-import) | Import videos, pictures and Wallpaper Engine folders, or [link a folder](docs/features/linked-folders.md) so that new files in it show up in the library. |
+| [Workshop](docs/features/workshop-downloads.md) | Browse without signing in, download several wallpapers at once and update them in one click. |
+| [Wallpaper options](docs/features/wallpaper-properties.md) | Change the options the artist made, preview them live and save them as presets. |
+| [Playlists](docs/features/playlists.md) | Rotate wallpapers on a timer or at each unlock, or switch between day and night. |
+| [Displays](docs/features/display-layouts.md) | Give each display its own wallpaper, mirror another display, or save the wallpapers of several displays as a set. |
+| [Battery and pausing](docs/features/performance.md#playback) | Covered displays pause on their own. On battery, you can lower the quality or pause. |
+| [Desktop widgets](docs/features/desktop-widgets.md) | Put clocks, dates, notes, countdowns and more on top of any wallpaper. |
+| [Automation](docs/features/automation.md) | Change wallpapers by time, sunrise and sunset, appearance or Focus, or control them from Shortcuts and Siri. |
+| [Your own files](docs/features/control-panel.md#downloads-and-import) | Import videos, pictures and Wallpaper Engine folders, or [link a folder](docs/features/linked-folders.md) so that new files in it show up in the library. |
 
 The app can also save [pixiv](docs/features/pixiv.md) illustrations as wallpapers, make wallpapers [react to music](docs/features/audio-response.md)
 and [back up your setup](docs/features/backup-restore.md). The animated [lock screen and screen saver](docs/features/lock-screen.md) are experimental.
@@ -141,16 +125,10 @@ The [documentation](docs/README.md) covers every feature.
 
 ## Architecture
 
-| Layer | What it does |
-| :--- | :--- |
-| **Swift shell** | The AppKit app. Its control panel is native SwiftUI ([`App/Views/ControlPanel`](App/Views/ControlPanel)), and [web wallpapers](docs/features/web-wallpapers.md) run in web views of their own. |
-| **Rust core** | The renderer ([`Renderer/`](Renderer)): displays, wallpaper windows, video decode and audio capture, bridged to Swift with uniffi. |
-| **C++ scene engine** | The project's scene engine ([`Renderer/Engine`](Renderer/Engine)), statically linked into the Rust core, draws scene wallpapers. |
-| **Metal** | Scenes render natively on Metal. If the native renderer cannot draw a scene, the scene keeps its last picture and the app says why in [Settings → Performance](docs/features/performance.md). Video wallpapers play with the app's own players (AVFoundation, and a WebM player for WebM and Matroska files). |
-| **Lock screen** | A sandboxed ExtensionKit extension ([`Extension/`](Extension)). |
+The app is written in Swift with AppKit and SwiftUI. Its renderer is written in Rust, with a C++ scene engine, and draws scenes on Metal.
 
-How the parts communicate: [docs/architecture.md](docs/architecture.md).
-Where each file lives: [docs/repository-layout.md](docs/repository-layout.md).
+See [docs/architecture.md](docs/architecture.md) for how the parts work together and
+[docs/repository-layout.md](docs/repository-layout.md) for where each file is.
 
 ## FAQ
 
@@ -226,6 +204,7 @@ no code needed ([how it reaches the app](docs/localization.md#contributing-trans
 ## Documentation
 
 [docs/README.md](docs/README.md) lists every document, and the [changelog](CHANGELOG.md) covers each version.
+The website has step-by-step [guides](https://www.wallpapermachine.app/guides/).
 
 Ask questions in [Discussions](https://github.com/WallpaperMachine/WallpaperMachine/discussions/categories/q-a)
 or on MMFoundation's [Discord](https://mmfoundation.dev/discord), and suggest ideas with a [feature request](https://github.com/WallpaperMachine/WallpaperMachine/issues/new?template=feature_request.yml).
@@ -233,19 +212,9 @@ Report security problems privately, as [SECURITY.md](SECURITY.md) explains.
 
 ## Also from MMFoundation
 
-<!-- MMFoundation's other Mac app. The icon is the one on MMFoundation's GitHub profile
-     (MMFoundation/.github, profile/assets) and the sentence follows OhMyShot's README and
+<!-- MMFoundation's other Mac app. The sentence follows OhMyShot's README and
      repository description: change them together. README.md, README.zh-CN.md, README.ko.md and
      README.pt-BR.md carry the same block; the website link goes to its Chinese pages from Chinese. -->
-<p>
-  <a href="https://www.ohmyshot.org">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MMFoundation/.github/main/profile/assets/ohmyshot-dark.png">
-      <img src="https://raw.githubusercontent.com/MMFoundation/.github/main/profile/assets/ohmyshot-light.png" width="72" height="72" alt="OhMyShot app icon">
-    </picture>
-  </a>
-</p>
-
 <h3><a href="https://www.ohmyshot.org">OhMyShot</a></h3>
 
 <p>
@@ -255,11 +224,10 @@ Report security problems privately, as [SECURITY.md](SECURITY.md) explains.
 </p>
 
 <p>
-  <a href="https://github.com/MMFoundation/OhMyShot/releases/latest"><img src="https://img.shields.io/badge/Download_OhMyShot-free-3D7FEA?style=for-the-badge&logo=apple&logoColor=white" height="28" alt="Download OhMyShot, free"></a>
-</p>
-
-<p>
-  <sub>macOS 26 Tahoe or later&ensp;·&ensp;Apple silicon&ensp;·&ensp;<a href="https://www.ohmyshot.org">Website</a>&ensp;·&ensp;<a href="https://github.com/MMFoundation/OhMyShot">Source on GitHub</a></sub>
+  <img src="https://img.shields.io/badge/macOS_26%2B-30363d?logo=apple&logoColor=white" alt="macOS 26 Tahoe or later">
+  <img src="https://img.shields.io/badge/Apple_silicon-30363d" alt="Apple silicon">
+  <a href="https://www.ohmyshot.org"><img src="https://img.shields.io/badge/Website-30363d" alt="Website"></a>
+  <a href="https://github.com/MMFoundation/OhMyShot"><img src="https://img.shields.io/badge/Source_on_GitHub-30363d?logo=github&logoColor=white" alt="Source on GitHub"></a>
 </p>
 
 ## Sponsors
@@ -323,29 +291,12 @@ on 2026-10-17 under the earlier GPL-2.0-only policy and are GPLv3-compatible. Wo
 wallpapers belong to their creators, and scene resources come from a Wallpaper
 Engine you own; the app bundles neither.
 
-## Friend Link
-
-- [linux.do](https://linux.do): Where possible begins
-
-## Star History
-
-<a href="https://www.star-history.com/?repos=wallpapermachine%2Fwallpapermachine&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=wallpapermachine/wallpapermachine&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=wallpapermachine/wallpapermachine&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=wallpapermachine/wallpapermachine&type=date&legend=top-left" />
- </picture>
-</a>
-
-<br>
-
-<p>
-  <img src="App/Resources/Assets.xcassets/AppIconDay.imageset/day.png" width="72" alt="WallpaperMachine app icon">
-</p>
+---
 
 <p>
   <sub>
     A project of <a href="https://mmfoundation.dev/">MMFoundation</a>. Not affiliated with Wallpaper Engine or Valve.<br>
-    Wallpapers shown: <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3632513108">千咲 · 不散的春之花</a> and <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3276911872">流萤 · 仲夏萤火之约</a> by 夜莺Night, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3521337568">Cyberpunk: Edgerunner-Lucy</a> by 凉粥, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3648679058">RedBull F1 2026</a> by a bad driver, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3288938880">绝区零 · 艾莲乔</a> by BIGDEECK and <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3626305963">Into The Abyss</a> by Blloopy. All artwork rights remain with their owners.
+    Wallpapers shown: <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3632513108">千咲 · 不散的春之花</a> and <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3276911872">流萤 · 仲夏萤火之约</a> by 夜莺Night, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3521337568">Cyberpunk: Edgerunner-Lucy</a> by 凉粥, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3648679058">RedBull F1 2026</a> by a bad driver, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3288938880">绝区零 · 艾莲乔</a> by BIGDEECK and <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3626305963">Into The Abyss</a> by Blloopy. All artwork rights remain with their owners.<br>
+    Friend link: <a href="https://linux.do">linux.do</a> (Where possible begins)
   </sub>
 </p>

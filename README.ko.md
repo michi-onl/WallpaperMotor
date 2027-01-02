@@ -3,11 +3,15 @@
      The Supporter list between the markers is written by scripts/update_sponsors.py, as in README.md. -->
 <p><sub><a href="README.md">English</a>&ensp;·&ensp;<a href="README.zh-CN.md">简体中文</a>&ensp;·&ensp;<b>한국어</b>&ensp;·&ensp;<a href="README.pt-BR.md">Português</a></sub></p>
 
-<a href="https://www.wallpapermachine.app">
-  <img src="https://github.com/user-attachments/assets/df92d34d-b718-4d58-b8e9-b002c4915516" width="100%" alt="WallpaperMachine이 재생하는 여섯 가지 라이브 배경화면이 차례로 바뀌는 Mac 데스크탑: 물결 위의 치사키, 달 위의 루시, 눈 속의 레드불 F1 머신, 해 질 녘의 반디, 비 내리는 버스 정류장의 엘렌, Into The Abyss. 위에는 macOS 메뉴 막대, 아래에는 Dock이 있습니다.">
-</a>
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="App/Resources/Assets.xcassets/AppIconNight.imageset/night.png">
+    <img src="App/Resources/Assets.xcassets/AppIconDay.imageset/day.png" width="48" align="absmiddle" alt="WallpaperMachine 앱 아이콘">
+  </picture>
+  WallpaperMachine
+</h1>
 
-<h3>Wallpaper Engine 배경화면, 이제 macOS에서.</h3>
+<p><b>Wallpaper Engine 배경화면, 이제 macOS에서.</b></p>
 
 <p>
   Wallpaper Engine의 장면, 동영상, 웹 배경화면을 Steam 창작마당에서 받아
@@ -15,44 +19,24 @@
 </p>
 
 <p>
-  <a href="https://github.com/WallpaperMachine/WallpaperMachine/releases/latest"><img src="https://img.shields.io/github/v/release/WallpaperMachine/WallpaperMachine?label=version&color=0a84ff" alt="최신 버전"></a>
-  <a href="https://github.com/WallpaperMachine/WallpaperMachine/actions/workflows/version.yml"><img src="https://img.shields.io/github/actions/workflow/status/WallpaperMachine/WallpaperMachine/version.yml?branch=main&label=build" alt="빌드 및 릴리스 상태"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/WallpaperMachine/WallpaperMachine?color=blue" alt="라이선스: GPL-3.0"></a>
-  <img src="https://img.shields.io/badge/macOS_15%2B-Apple_silicon-111111?logo=apple&logoColor=white" alt="Apple 실리콘 탑재 macOS 15 이상">
-  <a href="https://github.com/WallpaperMachine/WallpaperMachine/stargazers"><img src="https://img.shields.io/github/stars/WallpaperMachine/WallpaperMachine" alt="GitHub 스타"></a>
+  <a href="https://www.wallpapermachine.app"><img src="https://github.com/user-attachments/assets/df92d34d-b718-4d58-b8e9-b002c4915516" width="100%" alt="WallpaperMachine이 재생하는 여섯 가지 라이브 배경화면이 차례로 바뀌는 Mac 데스크탑: 물결 위의 치사키, 달 위의 루시, 눈 속의 레드불 F1 머신, 해 질 녘의 반디, 비 내리는 버스 정류장의 엘렌, Into The Abyss. 위에는 macOS 메뉴 막대, 아래에는 Dock이 있습니다."></a>
 </p>
 
 <p>
-  <a href="https://www.wallpapermachine.app/download"><img src="https://img.shields.io/badge/Mac%EC%9A%A9-%EB%AC%B4%EB%A3%8C_%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-0a84ff?style=for-the-badge&logo=apple&logoColor=white" height="36" alt="Mac용 무료 다운로드"></a>
+  <a href="https://www.wallpapermachine.app/download"><img src="https://img.shields.io/badge/Mac%EC%9A%A9_%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-0a84ff?style=for-the-badge&logo=apple&logoColor=white" height="36" alt="Mac용 무료 다운로드"></a>
   &ensp;
-  <a href="https://www.wallpapermachine.app/#app"><img src="https://img.shields.io/badge/%EB%B8%8C%EB%9D%BC%EC%9A%B0%EC%A0%80%EC%97%90%EC%84%9C-%EC%B2%B4%ED%97%98%ED%95%98%EA%B8%B0-34c759?style=for-the-badge&logo=safari&logoColor=white" height="36" alt="브라우저에서 라이브 데모 체험하기"></a>
+  <a href="https://www.wallpapermachine.app/#app"><img src="https://img.shields.io/badge/%EB%B8%8C%EB%9D%BC%EC%9A%B0%EC%A0%80%EC%97%90%EC%84%9C_%EC%B2%B4%ED%97%98%ED%95%98%EA%B8%B0-30363d?style=for-the-badge&logo=safari&logoColor=white" height="36" alt="브라우저에서 라이브 데모 체험하기"></a>
 </p>
 
 <p>
-  <sub>macOS 15 Sequoia 이상&ensp;·&ensp;Apple 실리콘(M1 이상)&ensp;·&ensp;<a href="https://github.com/WallpaperMachine/WallpaperMachine/releases/latest">릴리스 노트 및 체크섬</a></sub>
-</p>
-
-<p>
-  <a href="#빠른-시작">빠른 시작</a>&nbsp;·
-  <a href="#앱-소개">앱 소개</a>&nbsp;·
-  <a href="#개인정보-보호와-보안">개인정보 보호와 보안</a>&nbsp;·
-  <a href="#자주-묻는-질문">자주 묻는 질문</a>&nbsp;·
-  <a href="#오픈-소스와-직접-빌드">직접 빌드하기</a>&nbsp;·
-  <a href="https://www.wallpapermachine.app/guides/">가이드(영문)</a>&nbsp;·
-  <a href="docs/README.md">문서(영문)</a>&nbsp;·
-  <a href="SPONSORS.md">후원하기</a>
+  <img src="https://img.shields.io/badge/macOS_15%2B-30363d?logo=apple&logoColor=white" alt="macOS 15 Sequoia 이상">
+  <img src="https://img.shields.io/badge/Apple_%EC%8B%A4%EB%A6%AC%EC%BD%98-30363d" alt="Apple 실리콘(M1 이상)">
+  <a href="https://github.com/WallpaperMachine/WallpaperMachine/releases/latest"><img src="https://img.shields.io/github/v/release/WallpaperMachine/WallpaperMachine?label=version&labelColor=30363d&color=30363d" alt="최신 버전, 릴리스 노트 및 체크섬"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/GPL--3.0-30363d" alt="라이선스: GPL-3.0"></a>
 </p>
 
 <p>
   <img src="https://github.com/user-attachments/assets/9526d41a-4764-4df9-a678-22d75982a7fd" width="100%" alt="다크 모드의 WallpaperMachine 창: 위쪽에 보관함, Steam 창작마당, pixiv, 설정 탭이 있고, 가운데에는 설치된 배경화면 격자와 현재 적용된 배경화면 표시, 오른쪽 인스펙터에는 선택한 배경화면의 미리보기, 호환성 검사, 옵션이, 아래쪽에는 지금 재생 중인 항목이 있습니다.">
-</p>
-
-<p>
-  <sub>가운데에 보관함, 오른쪽에 선택한 배경화면의 옵션, 아래쪽에 재생 중인 항목이 있습니다. <b>배경화면 적용</b>을 누르면 데스크탑이 바뀝니다.</sub>
-</p>
-
-<p>
-  이 프로젝트가 도움이 됐다면 ⭐를 눌러 주세요.
 </p>
 
 ## 빠른 시작
@@ -96,14 +80,14 @@ nix-darwin을 통한 선언적 설정 방법을 확인할 수 있습니다.
 
 | 기능 | 설명 |
 | :--- | :--- |
-| [**창작마당**](docs/features/workshop-downloads.md) | 로그인 없이 둘러보고, 여러 배경화면을 동시에 다운로드하고, 클릭 한 번으로 업데이트합니다. |
-| [**배경화면 옵션**](docs/features/wallpaper-properties.md) | 제작자가 만든 옵션을 바꾸고, 바로 미리 보고, 프리셋으로 저장합니다. |
-| [**재생목록**](docs/features/playlists.md) | 정해진 시간마다 또는 잠금을 해제할 때마다 배경화면을 바꾸거나, 낮과 밤 배경화면을 전환합니다. |
-| [**디스플레이**](docs/features/display-layouts.md) | 디스플레이마다 다른 배경화면을 쓰거나, 다른 디스플레이를 미러링하거나, 여러 디스플레이의 배경화면을 한 세트로 저장합니다. |
-| [**배터리와 일시 정지**](docs/features/performance.md#playback) | 가려진 디스플레이의 배경화면은 자동으로 일시 정지합니다. 배터리 사용 중에는 화질을 낮추거나 일시 정지할 수 있습니다. |
-| [**데스크탑 위젯**](docs/features/desktop-widgets.md) | 어떤 배경화면 위에도 시계, 날짜, 메모, 카운트다운 등을 표시합니다. |
-| [**자동화**](docs/features/automation.md) | 시간, 일출과 일몰, 화면 모드, 집중 모드에 따라 배경화면을 바꾸거나 단축어와 Siri로 제어합니다. |
-| [**내 파일**](docs/features/control-panel.md#downloads-and-import) | 동영상, 사진, Wallpaper Engine 폴더를 가져오거나 [폴더를 연결](docs/features/linked-folders.md)해 새 파일이 보관함에 나타나게 합니다. |
+| [창작마당](docs/features/workshop-downloads.md) | 로그인 없이 둘러보고, 여러 배경화면을 동시에 다운로드하고, 클릭 한 번으로 업데이트합니다. |
+| [배경화면 옵션](docs/features/wallpaper-properties.md) | 제작자가 만든 옵션을 바꾸고, 바로 미리 보고, 프리셋으로 저장합니다. |
+| [재생목록](docs/features/playlists.md) | 정해진 시간마다 또는 잠금을 해제할 때마다 배경화면을 바꾸거나, 낮과 밤 배경화면을 전환합니다. |
+| [디스플레이](docs/features/display-layouts.md) | 디스플레이마다 다른 배경화면을 쓰거나, 다른 디스플레이를 미러링하거나, 여러 디스플레이의 배경화면을 한 세트로 저장합니다. |
+| [배터리와 일시 정지](docs/features/performance.md#playback) | 가려진 디스플레이의 배경화면은 자동으로 일시 정지합니다. 배터리 사용 중에는 화질을 낮추거나 일시 정지할 수 있습니다. |
+| [데스크탑 위젯](docs/features/desktop-widgets.md) | 어떤 배경화면 위에도 시계, 날짜, 메모, 카운트다운 등을 표시합니다. |
+| [자동화](docs/features/automation.md) | 시간, 일출과 일몰, 화면 모드, 집중 모드에 따라 배경화면을 바꾸거나 단축어와 Siri로 제어합니다. |
+| [내 파일](docs/features/control-panel.md#downloads-and-import) | 동영상, 사진, Wallpaper Engine 폴더를 가져오거나 [폴더를 연결](docs/features/linked-folders.md)해 새 파일이 보관함에 나타나게 합니다. |
 
 [pixiv](docs/features/pixiv.md) 일러스트를 배경화면으로 저장하고, 배경화면이 [음악에 반응](docs/features/audio-response.md)하게 하고,
 [설정을 백업](docs/features/backup-restore.md)할 수도 있습니다. 움직이는 [잠금 화면과 화면 보호기](docs/features/lock-screen.md)는 실험적 기능입니다.
@@ -133,16 +117,10 @@ nix-darwin을 통한 선언적 설정 방법을 확인할 수 있습니다.
 
 ## 아키텍처
 
-| 계층 | 역할 |
-| :--- | :--- |
-| **Swift 셸** | AppKit 앱입니다. 컨트롤 패널은 네이티브 SwiftUI([`App/Views/ControlPanel`](App/Views/ControlPanel))이고, [웹 배경화면](docs/features/web-wallpapers.md)은 별도의 웹 뷰에서 실행됩니다. |
-| **Rust 코어** | 렌더러([`Renderer/`](Renderer))입니다. 디스플레이, 배경화면 창, 동영상 디코딩, 오디오 캡처를 맡으며 uniffi로 Swift와 연결됩니다. |
-| **C++ 장면 엔진** | 프로젝트 자체 장면 엔진([`Renderer/Engine`](Renderer/Engine))으로, Rust 코어에 정적으로 링크되어 장면 배경화면을 그립니다. |
-| **Metal** | 장면은 Metal에서 네이티브로 렌더링됩니다. 네이티브 렌더러가 장면을 그릴 수 없으면 마지막 화면을 유지하고 [설정 → 성능](docs/features/performance.md)에 이유를 표시합니다. 동영상 배경화면은 앱 자체 플레이어(AVFoundation, 그리고 WebM과 Matroska 파일용 WebM 플레이어)로 재생합니다. |
-| **잠금 화면** | 샌드박스에서 실행되는 ExtensionKit 확장 프로그램([`Extension/`](Extension))입니다. |
+앱은 Swift로 작성했으며 AppKit과 SwiftUI를 사용합니다. 렌더러는 Rust로 작성했고, C++ 장면 엔진을 포함하며 Metal로 장면을 그립니다.
 
-- 각 부분이 어떻게 연결되는지: [docs/architecture.md](docs/architecture.md)(영문)
-- 각 파일의 위치: [docs/repository-layout.md](docs/repository-layout.md)(영문)
+각 부분이 어떻게 연결되는지는 [docs/architecture.md](docs/architecture.md)(영문)에서,
+각 파일의 위치는 [docs/repository-layout.md](docs/repository-layout.md)(영문)에서 볼 수 있습니다.
 
 ## 자주 묻는 질문
 
@@ -218,6 +196,7 @@ python3 scripts/build.py --configuration Release   # 렌더러, 바인딩, Xcode
 ## 문서
 
 전체 문서 목록은 [docs/README.md](docs/README.md)(영문)에, 버전별 변경 사항은 [변경 내역](CHANGELOG.md)에 있습니다.
+웹사이트에는 단계별 [가이드](https://www.wallpapermachine.app/guides/)(영문)가 있습니다.
 
 질문은 [Discussions](https://github.com/WallpaperMachine/WallpaperMachine/discussions/categories/q-a)나
 MMFoundation의 [Discord](https://mmfoundation.dev/discord)에, 기능 제안은 [기능 요청](https://github.com/WallpaperMachine/WallpaperMachine/issues/new?template=feature_request.yml)에 남겨 주세요.
@@ -225,19 +204,9 @@ MMFoundation의 [Discord](https://mmfoundation.dev/discord)에, 기능 제안은
 
 ## MMFoundation의 다른 앱
 
-<!-- MMFoundation's other Mac app. The icon is the one on MMFoundation's GitHub profile
-     (MMFoundation/.github, profile/assets) and the sentence follows OhMyShot's README and
+<!-- MMFoundation's other Mac app. The sentence follows OhMyShot's README and
      repository description: change them together. README.md, README.zh-CN.md, README.ko.md and
      README.pt-BR.md carry the same block; the website link goes to its Chinese pages from Chinese. -->
-<p>
-  <a href="https://www.ohmyshot.org">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MMFoundation/.github/main/profile/assets/ohmyshot-dark.png">
-      <img src="https://raw.githubusercontent.com/MMFoundation/.github/main/profile/assets/ohmyshot-light.png" width="72" height="72" alt="OhMyShot 앱 아이콘">
-    </picture>
-  </a>
-</p>
-
 <h3><a href="https://www.ohmyshot.org">OhMyShot</a></h3>
 
 <p>
@@ -247,11 +216,10 @@ MMFoundation의 [Discord](https://mmfoundation.dev/discord)에, 기능 제안은
 </p>
 
 <p>
-  <a href="https://github.com/MMFoundation/OhMyShot/releases/latest"><img src="https://img.shields.io/badge/OhMyShot-%EB%AC%B4%EB%A3%8C_%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-3D7FEA?style=for-the-badge&logo=apple&logoColor=white" height="28" alt="OhMyShot 무료 다운로드"></a>
-</p>
-
-<p>
-  <sub>macOS 26 Tahoe 이상&ensp;·&ensp;Apple 실리콘&ensp;·&ensp;<a href="https://www.ohmyshot.org">웹사이트</a>&ensp;·&ensp;<a href="https://github.com/MMFoundation/OhMyShot">GitHub 소스 코드</a></sub>
+  <img src="https://img.shields.io/badge/macOS_26%2B-30363d?logo=apple&logoColor=white" alt="macOS 26 Tahoe 이상">
+  <img src="https://img.shields.io/badge/Apple_%EC%8B%A4%EB%A6%AC%EC%BD%98-30363d" alt="Apple 실리콘">
+  <a href="https://www.ohmyshot.org"><img src="https://img.shields.io/badge/%EC%9B%B9%EC%82%AC%EC%9D%B4%ED%8A%B8-30363d" alt="웹사이트"></a>
+  <a href="https://github.com/MMFoundation/OhMyShot"><img src="https://img.shields.io/badge/GitHub_%EC%86%8C%EC%8A%A4_%EC%BD%94%EB%93%9C-30363d?logo=github&logoColor=white" alt="GitHub 소스 코드"></a>
 </p>
 
 ## Open Collective 후원
@@ -318,29 +286,12 @@ GPL-2.0-only 정책에 따라 2026-10-17에 제거되었습니다. 이 구성 �
 창작마당 배경화면은 각 제작자의 저작물이고, 장면 리소스는 내 Wallpaper Engine에서
 가져옵니다. 앱은 이 둘을 포함하지 않습니다.
 
-## 추천 링크
-
-- [linux.do](https://linux.do): 가능성이 시작되는 곳
-
-## 스타 히스토리
-
-<a href="https://www.star-history.com/?repos=wallpapermachine%2Fwallpapermachine&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=wallpapermachine/wallpapermachine&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=wallpapermachine/wallpapermachine&type=date&legend=top-left" />
-   <img alt="스타 히스토리 차트" src="https://api.star-history.com/chart?repos=wallpapermachine/wallpapermachine&type=date&legend=top-left" />
- </picture>
-</a>
-
-<br>
-
-<p>
-  <img src="App/Resources/Assets.xcassets/AppIconDay.imageset/day.png" width="72" alt="WallpaperMachine 앱 아이콘">
-</p>
+---
 
 <p>
   <sub>
     <a href="https://mmfoundation.dev/">MMFoundation</a>의 프로젝트입니다. Wallpaper Engine 및 Valve와 관련이 없습니다.<br>
-    표시된 배경화면: 夜莺Night의 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3632513108">千咲 · 不散的春之花</a>와 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3276911872">流萤 · 仲夏萤火之约</a>, 凉粥의 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3521337568">Cyberpunk: Edgerunner-Lucy</a>, a bad driver의 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3648679058">RedBull F1 2026</a>, BIGDEECK의 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3288938880">绝区零 · 艾莲乔</a>, Blloopy의 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3626305963">Into The Abyss</a>. 모든 작품의 권리는 각 소유자에게 있습니다.
+    표시된 배경화면: 夜莺Night의 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3632513108">千咲 · 不散的春之花</a>와 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3276911872">流萤 · 仲夏萤火之约</a>, 凉粥의 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3521337568">Cyberpunk: Edgerunner-Lucy</a>, a bad driver의 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3648679058">RedBull F1 2026</a>, BIGDEECK의 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3288938880">绝区零 · 艾莲乔</a>, Blloopy의 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3626305963">Into The Abyss</a>. 모든 작품의 권리는 각 소유자에게 있습니다.<br>
+    추천 링크: <a href="https://linux.do">linux.do</a> (가능성이 시작되는 곳)
   </sub>
 </p>

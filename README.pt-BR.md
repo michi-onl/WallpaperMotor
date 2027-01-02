@@ -3,11 +3,15 @@
      The Supporter list between the markers is written by scripts/update_sponsors.py, as in README.md. -->
 <p><sub><a href="README.md">English</a>&ensp;·&ensp;<a href="README.zh-CN.md">简体中文</a>&ensp;·&ensp;<a href="README.ko.md">한국어</a>&ensp;·&ensp;<b>Português</b></sub></p>
 
-<a href="https://www.wallpapermachine.app">
-  <img src="https://github.com/user-attachments/assets/df92d34d-b718-4d58-b8e9-b002c4915516" width="100%" alt="A mesa de um Mac alternando entre seis papéis de parede animados reproduzidos pelo WallpaperMachine: Chisaki sobre a água ondulante, Lucy na Lua, um carro de F1 da Red Bull na neve, Firefly ao entardecer, Ellen num ponto de ônibus na chuva e Into The Abyss, sob a barra de menus e o Dock do macOS.">
-</a>
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="App/Resources/Assets.xcassets/AppIconNight.imageset/night.png">
+    <img src="App/Resources/Assets.xcassets/AppIconDay.imageset/day.png" width="48" align="absmiddle" alt="Ícone do app WallpaperMachine">
+  </picture>
+  WallpaperMachine
+</h1>
 
-<h3>Papéis de parede do Wallpaper Engine, agora no macOS.</h3>
+<p><b>Papéis de parede do Wallpaper Engine, agora no macOS.</b></p>
 
 <p>
   Um app gratuito e de código aberto para Mac que reproduz na sua mesa papéis de parede de cena, de vídeo e web
@@ -15,44 +19,24 @@
 </p>
 
 <p>
-  <a href="https://github.com/WallpaperMachine/WallpaperMachine/releases/latest"><img src="https://img.shields.io/github/v/release/WallpaperMachine/WallpaperMachine?label=version&color=0a84ff" alt="Versão mais recente"></a>
-  <a href="https://github.com/WallpaperMachine/WallpaperMachine/actions/workflows/version.yml"><img src="https://img.shields.io/github/actions/workflow/status/WallpaperMachine/WallpaperMachine/version.yml?branch=main&label=build" alt="Status da compilação e do lançamento"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/WallpaperMachine/WallpaperMachine?color=blue" alt="Licença: GPL-3.0"></a>
-  <img src="https://img.shields.io/badge/macOS_15%2B-Apple_silicon-111111?logo=apple&logoColor=white" alt="macOS 15 ou posterior em Apple silicon">
-  <a href="https://github.com/WallpaperMachine/WallpaperMachine/stargazers"><img src="https://img.shields.io/github/stars/WallpaperMachine/WallpaperMachine" alt="Estrelas no GitHub"></a>
+  <a href="https://www.wallpapermachine.app"><img src="https://github.com/user-attachments/assets/df92d34d-b718-4d58-b8e9-b002c4915516" width="100%" alt="A mesa de um Mac alternando entre seis papéis de parede animados reproduzidos pelo WallpaperMachine: Chisaki sobre a água ondulante, Lucy na Lua, um carro de F1 da Red Bull na neve, Firefly ao entardecer, Ellen num ponto de ônibus na chuva e Into The Abyss, sob a barra de menus e o Dock do macOS."></a>
 </p>
 
 <p>
-  <a href="https://www.wallpapermachine.app/download"><img src="https://img.shields.io/badge/Download_for_Mac-free-0a84ff?style=for-the-badge&logo=apple&logoColor=white" height="36" alt="Baixar para Mac, grátis"></a>
+  <a href="https://www.wallpapermachine.app/download"><img src="https://img.shields.io/badge/Baixar_para_Mac-0a84ff?style=for-the-badge&logo=apple&logoColor=white" height="36" alt="Baixar para Mac, grátis"></a>
   &ensp;
-  <a href="https://www.wallpapermachine.app/#app"><img src="https://img.shields.io/badge/Try_it_in_your_browser-live_demo-34c759?style=for-the-badge&logo=safari&logoColor=white" height="36" alt="Experimente a demonstração ao vivo no seu navegador"></a>
+  <a href="https://www.wallpapermachine.app/#app"><img src="https://img.shields.io/badge/Experimentar_no_navegador-30363d?style=for-the-badge&logo=safari&logoColor=white" height="36" alt="Experimente a demonstração ao vivo no seu navegador"></a>
 </p>
 
 <p>
-  <sub>macOS 15 Sequoia ou posterior&ensp;·&ensp;Apple silicon (M1 ou posterior)&ensp;·&ensp;<a href="https://github.com/WallpaperMachine/WallpaperMachine/releases/latest">Notas da versão e checksums</a></sub>
-</p>
-
-<p>
-  <a href="#início-rápido">Início rápido</a>&nbsp;·
-  <a href="#o-app">O app</a>&nbsp;·
-  <a href="#privacidade-e-segurança">Privacidade</a>&nbsp;·
-  <a href="#perguntas-frequentes">Perguntas frequentes</a>&nbsp;·
-  <a href="#compilar-a-partir-do-código-fonte">Compile você mesmo</a>&nbsp;·
-  <a href="https://www.wallpapermachine.app/guides/">Guias (em inglês)</a>&nbsp;·
-  <a href="docs/README.md">Documentação (em inglês)</a>&nbsp;·
-  <a href="SPONSORS.md">Patrocine</a>
+  <img src="https://img.shields.io/badge/macOS_15%2B-30363d?logo=apple&logoColor=white" alt="macOS 15 Sequoia ou posterior">
+  <img src="https://img.shields.io/badge/Apple_silicon-30363d" alt="Apple silicon (M1 ou posterior)">
+  <a href="https://github.com/WallpaperMachine/WallpaperMachine/releases/latest"><img src="https://img.shields.io/github/v/release/WallpaperMachine/WallpaperMachine?label=version&labelColor=30363d&color=30363d" alt="Versão mais recente, com notas da versão e checksums"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/GPL--3.0-30363d" alt="Licença: GPL-3.0"></a>
 </p>
 
 <p>
   <img src="https://github.com/user-attachments/assets/9526d41a-4764-4df9-a678-22d75982a7fd" width="100%" alt="A janela do WallpaperMachine na aparência escura: as abas Biblioteca, Workshop da Steam, pixiv e Ajustes no topo, uma grade de papéis de parede instalados com o ativo marcado, a pré-visualização, a verificação de compatibilidade e as opções do papel de parede ativo no inspetor à direita, e o que está tocando na parte de baixo.">
-</p>
-
-<p>
-  <sub>Sua biblioteca no meio, as opções do papel de parede selecionado à direita, o que está tocando embaixo. Clique em Aplicar papel de parede para colocá-lo na sua mesa.</sub>
-</p>
-
-<p>
-  Se você gosta do WallpaperMachine, uma ⭐ ajuda outros usuários de Mac a encontrá-lo.
 </p>
 
 ## Início rápido
@@ -98,14 +82,14 @@ sem abrir a janela.
 
 | Recurso | O que faz |
 | :--- | :--- |
-| [**Workshop**](docs/features/workshop-downloads.md) | Navegue sem iniciar sessão, baixe vários papéis de parede ao mesmo tempo e atualize-os com um clique. |
-| [**Opções do papel de parede**](docs/features/wallpaper-properties.md) | Altere as opções que o artista criou, veja o resultado ao vivo e salve-as como predefinições. |
-| [**Playlists**](docs/features/playlists.md) | Alterne papéis de parede por tempo ou a cada desbloqueio, ou entre o dia e a noite. |
-| [**Monitores**](docs/features/display-layouts.md) | Use um papel de parede em cada monitor, espelhe outro monitor ou salve os papéis de parede de vários monitores como um conjunto. |
-| [**Bateria e pausa**](docs/features/performance.md#playback) | Monitores cobertos pausam sozinhos. Na bateria, você pode reduzir a qualidade ou pausar. |
-| [**Widgets da mesa**](docs/features/desktop-widgets.md) | Coloque relógios, datas, notas, contagens regressivas e mais sobre qualquer papel de parede. |
-| [**Automação**](docs/features/automation.md) | Troque de papel de parede por horário, nascer e pôr do sol, aparência ou Foco, ou controle-os pelos Atalhos e pela Siri. |
-| [**Seus arquivos**](docs/features/control-panel.md#downloads-and-import) | Importe vídeos, imagens e pastas do Wallpaper Engine, ou [vincule uma pasta](docs/features/linked-folders.md) para que os novos arquivos dela apareçam na biblioteca. |
+| [Workshop](docs/features/workshop-downloads.md) | Navegue sem iniciar sessão, baixe vários papéis de parede ao mesmo tempo e atualize-os com um clique. |
+| [Opções do papel de parede](docs/features/wallpaper-properties.md) | Altere as opções que o artista criou, veja o resultado ao vivo e salve-as como predefinições. |
+| [Playlists](docs/features/playlists.md) | Alterne papéis de parede por tempo ou a cada desbloqueio, ou entre o dia e a noite. |
+| [Monitores](docs/features/display-layouts.md) | Use um papel de parede em cada monitor, espelhe outro monitor ou salve os papéis de parede de vários monitores como um conjunto. |
+| [Bateria e pausa](docs/features/performance.md#playback) | Monitores cobertos pausam sozinhos. Na bateria, você pode reduzir a qualidade ou pausar. |
+| [Widgets da mesa](docs/features/desktop-widgets.md) | Coloque relógios, datas, notas, contagens regressivas e mais sobre qualquer papel de parede. |
+| [Automação](docs/features/automation.md) | Troque de papel de parede por horário, nascer e pôr do sol, aparência ou Foco, ou controle-os pelos Atalhos e pela Siri. |
+| [Seus arquivos](docs/features/control-panel.md#downloads-and-import) | Importe vídeos, imagens e pastas do Wallpaper Engine, ou [vincule uma pasta](docs/features/linked-folders.md) para que os novos arquivos dela apareçam na biblioteca. |
 
 O app também pode salvar ilustrações do [pixiv](docs/features/pixiv.md) como papéis de parede, fazer papéis de parede [reagirem à música](docs/features/audio-response.md)
 e [fazer backup da sua configuração](docs/features/backup-restore.md). A [tela bloqueada animada e o protetor de tela](docs/features/lock-screen.md) são experimentais.
@@ -135,16 +119,10 @@ A [documentação](docs/README.md) (em inglês) descreve todos os recursos.
 
 ## Arquitetura
 
-| Camada | O que faz |
-| :--- | :--- |
-| **Shell em Swift** | O app AppKit. O painel de controle é SwiftUI nativo ([`App/Views/ControlPanel`](App/Views/ControlPanel)), e os [papéis de parede web](docs/features/web-wallpapers.md) rodam em web views próprias. |
-| **Núcleo em Rust** | O renderizador ([`Renderer/`](Renderer)): monitores, janelas de papel de parede, decodificação de vídeo e captura de áudio, ligado ao Swift com uniffi. |
-| **Motor de cenas em C++** | O motor de cenas do projeto ([`Renderer/Engine`](Renderer/Engine)), vinculado estaticamente ao núcleo em Rust, desenha os papéis de parede de cena. |
-| **Metal** | As cenas são renderizadas nativamente em Metal. Se o renderizador nativo não conseguir desenhar uma cena, ela mantém a última imagem e o app explica o motivo em [Ajustes → Desempenho](docs/features/performance.md). Os papéis de parede de vídeo tocam com os players do próprio app (AVFoundation e um player de WebM para arquivos WebM e Matroska). |
-| **Tela Bloqueada** | Uma extensão ExtensionKit em sandbox ([`Extension/`](Extension)). |
+O app é escrito em Swift, com AppKit e SwiftUI. O renderizador é escrito em Rust, com um motor de cenas em C++, e desenha as cenas em Metal.
 
-Como as partes conversam entre si: [docs/architecture.md](docs/architecture.md).
-Onde fica cada arquivo: [docs/repository-layout.md](docs/repository-layout.md).
+Veja em [docs/architecture.md](docs/architecture.md) como as partes funcionam juntas e em
+[docs/repository-layout.md](docs/repository-layout.md) onde fica cada arquivo (ambos em inglês).
 
 ## Perguntas frequentes
 
@@ -220,6 +198,7 @@ sem precisar de código ([como a tradução chega ao app](docs/localization.md#c
 ## Documentação
 
 [docs/README.md](docs/README.md) (em inglês) lista todos os documentos, e o [changelog](CHANGELOG.md) descreve cada versão.
+O site tem [guias](https://www.wallpapermachine.app/guides/) passo a passo (em inglês).
 
 Faça perguntas nas [Discussions](https://github.com/WallpaperMachine/WallpaperMachine/discussions/categories/q-a)
 ou no [Discord](https://mmfoundation.dev/discord) da MMFoundation, e sugira ideias com um [pedido de recurso](https://github.com/WallpaperMachine/WallpaperMachine/issues/new?template=feature_request.yml).
@@ -227,19 +206,9 @@ Relate problemas de segurança em particular, como explica o [SECURITY.md](SECUR
 
 ## Também da MMFoundation
 
-<!-- MMFoundation's other Mac app. The icon is the one on MMFoundation's GitHub profile
-     (MMFoundation/.github, profile/assets) and the sentence follows OhMyShot's README and
+<!-- MMFoundation's other Mac app. The sentence follows OhMyShot's README and
      repository description: change them together. README.md, README.zh-CN.md, README.ko.md and
      README.pt-BR.md carry the same block; the website link goes to its Chinese pages from Chinese. -->
-<p>
-  <a href="https://www.ohmyshot.org">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MMFoundation/.github/main/profile/assets/ohmyshot-dark.png">
-      <img src="https://raw.githubusercontent.com/MMFoundation/.github/main/profile/assets/ohmyshot-light.png" width="72" height="72" alt="Ícone do app OhMyShot">
-    </picture>
-  </a>
-</p>
-
 <h3><a href="https://www.ohmyshot.org">OhMyShot</a></h3>
 
 <p>
@@ -249,11 +218,10 @@ Relate problemas de segurança em particular, como explica o [SECURITY.md](SECUR
 </p>
 
 <p>
-  <a href="https://github.com/MMFoundation/OhMyShot/releases/latest"><img src="https://img.shields.io/badge/Download_OhMyShot-free-3D7FEA?style=for-the-badge&logo=apple&logoColor=white" height="28" alt="Baixar o OhMyShot, grátis"></a>
-</p>
-
-<p>
-  <sub>macOS 26 Tahoe ou posterior&ensp;·&ensp;Apple silicon&ensp;·&ensp;<a href="https://www.ohmyshot.org">Site</a>&ensp;·&ensp;<a href="https://github.com/MMFoundation/OhMyShot">Código-fonte no GitHub</a></sub>
+  <img src="https://img.shields.io/badge/macOS_26%2B-30363d?logo=apple&logoColor=white" alt="macOS 26 Tahoe ou posterior">
+  <img src="https://img.shields.io/badge/Apple_silicon-30363d" alt="Apple silicon">
+  <a href="https://www.ohmyshot.org"><img src="https://img.shields.io/badge/Site-30363d" alt="Site"></a>
+  <a href="https://github.com/MMFoundation/OhMyShot"><img src="https://img.shields.io/badge/C%C3%B3digo--fonte_no_GitHub-30363d?logo=github&logoColor=white" alt="Código-fonte no GitHub"></a>
 </p>
 
 ## Patrocinadores
@@ -318,29 +286,12 @@ em 2026-10-17 sob a política anterior GPL-2.0-only e são compatíveis com a GP
 do Workshop pertencem aos seus criadores, e os recursos de cena vêm de um Wallpaper
 Engine que você tenha; o app não inclui nenhum dos dois.
 
-## Link amigo
-
-- [linux.do](https://linux.do): Onde o possível começa
-
-## Histórico de estrelas
-
-<a href="https://www.star-history.com/?repos=wallpapermachine%2Fwallpapermachine&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=wallpapermachine/wallpapermachine&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=wallpapermachine/wallpapermachine&type=date&legend=top-left" />
-   <img alt="Gráfico do histórico de estrelas" src="https://api.star-history.com/chart?repos=wallpapermachine/wallpapermachine&type=date&legend=top-left" />
- </picture>
-</a>
-
-<br>
-
-<p>
-  <img src="App/Resources/Assets.xcassets/AppIconDay.imageset/day.png" width="72" alt="Ícone do app WallpaperMachine">
-</p>
+---
 
 <p>
   <sub>
     Um projeto da <a href="https://mmfoundation.dev/">MMFoundation</a>. Sem vínculo com o Wallpaper Engine nem com a Valve.<br>
-    Papéis de parede exibidos: <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3632513108">千咲 · 不散的春之花</a> e <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3276911872">流萤 · 仲夏萤火之约</a>, de 夜莺Night, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3521337568">Cyberpunk: Edgerunner-Lucy</a>, de 凉粥, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3648679058">RedBull F1 2026</a>, de a bad driver, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3288938880">绝区零 · 艾莲乔</a>, de BIGDEECK, e <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3626305963">Into The Abyss</a>, de Blloopy. Todos os direitos das obras pertencem aos seus donos.
+    Papéis de parede exibidos: <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3632513108">千咲 · 不散的春之花</a> e <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3276911872">流萤 · 仲夏萤火之约</a>, de 夜莺Night, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3521337568">Cyberpunk: Edgerunner-Lucy</a>, de 凉粥, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3648679058">RedBull F1 2026</a>, de a bad driver, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3288938880">绝区零 · 艾莲乔</a>, de BIGDEECK, e <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3626305963">Into The Abyss</a>, de Blloopy. Todos os direitos das obras pertencem aos seus donos.<br>
+    Link amigo: <a href="https://linux.do">linux.do</a> (Onde o possível começa)
   </sub>
 </p>
