@@ -150,6 +150,17 @@ class ScriptTests(unittest.TestCase):
         tools.assert_not_called()
         xcodebuild.assert_not_called()
 
+    def test_a_failed_script_test_fails_a_run_whose_native_tests_passed(self):
+        with (
+            patch.object(sys, "argv", ["test.py"]),
+            patch.object(runner, "run_script_tests", return_value=4),
+            patch.object(runner.subprocess, "run"),
+            patch.object(runner, "run_native_tests", return_value=(None, None)),
+            patch.object(runner, "report_native_outcome", return_value=0),
+            patch.object(runner, "prune_result_bundles"),
+        ):
+            self.assertEqual(runner.main(), 4)
+
     def test_modules_are_reported_in_the_order_given_whichever_finishes_first(self):
         report = io.StringIO()
         with redirect_stdout(report):

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Run non-interactive native tests; desktop automation requires --ui.
 
-Order: the Python script tests in `scripts/tests/`, then `xcodegen generate`, then
-the Swift test bundle. Result bundles and the full xcodebuild log land in
+Order: `xcodegen generate`, then the Swift test bundle, with the Python script tests in
+`scripts/tests/` beside its build. Result bundles and the full xcodebuild log land in
 `artifacts/tests/` and are disposable; `scripts/clean.py` removes them. The terminal
 only gets compile errors, failing tests and a one-line verdict; pass `--verbose` for
 the raw stream. See docs/testing/README.md.
@@ -251,21 +251,20 @@ def main():
             parser.error("--python-only runs no native tests; drop --ui and --only")
         return run_script_tests(verbose=args.verbose)
     print_native_notices(args)
-    if not args.only:
-        failed = run_script_tests(verbose=args.verbose)
-        if failed:
-            return failed
     subprocess.run(["xcodegen", "generate", "--use-cache", "--quiet"], cwd=ROOT, check=True)
     TEST_ARTIFACTS.mkdir(parents=True, exist_ok=True)
     scheme = "WallpaperMachineUI" if args.ui else "WallpaperMachine"
     target = UI_TARGET if args.ui else NATIVE_TARGET
     prefix = "UI-" if args.ui else "Tests-"
     result = TEST_ARTIFACTS / (prefix + datetime.now().strftime("%Y%m%d-%H%M%S-%f") + ".xcresult")
-    completed, log = run_native_tests(
-        scheme, target, result, args.only, parallel=not (args.serial or args.ui), verbose=args.verbose)
+    # The script tests finish while Xcode still builds the app and the test bundle.
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        script_tests = None if args.only else pool.submit(run_script_tests, verbose=args.verbose)
+        completed, log = run_native_tests(
+            scheme, target, result, args.only, parallel=not (args.serial or args.ui), verbose=args.verbose)
     status = report_native_outcome(result, completed, log)
     prune_result_bundles()
-    return status
+    return status or (script_tests.result() if script_tests else 0)
 
 
 if __name__ == "__main__":
