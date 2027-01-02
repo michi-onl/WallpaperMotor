@@ -19,7 +19,7 @@
 </p>
 
 <p>
-  <a href="https://www.wallpapermachine.app"><img src="https://raw.githubusercontent.com/MMFoundation/WallpaperMachine/readme-assets/hero.webp" width="100%" alt="A janela do WallpaperMachine na mesa de um Mac, sobre o papel de parede animado Aurora Drift: Biblioteca, Listas de reprodução, Workshop da Steam, pixiv e Ajustes na barra lateral, uma grade de papéis de parede de exemplo com o ativo marcado, a pré-visualização e as opções dele no inspetor à direita, e o que está tocando na parte de baixo."></a>
+  <a href="https://www.wallpapermachine.app"><img src="https://raw.githubusercontent.com/MMFoundation/WallpaperMachine/readme-assets/hero.avif" width="100%" alt="A janela do WallpaperMachine na mesa de um Mac cujo papel de parede animado muda a cada poucos segundos, entre seis do Workshop da Steam: Firefly ao entardecer, Lucy na Lua, Into The Abyss, um carro de F1 da Red Bull na neve, Chisaki sobre a água ondulante e Ellen em um ponto de ônibus na chuva. A biblioteca na janela marca o que está tocando, e o inspetor à direita mostra a pré-visualização e as opções dele."></a>
 </p>
 
 <p>
@@ -288,6 +288,20 @@ do Workshop pertencem aos seus criadores, e os recursos de cena vêm de um Wallp
 Engine que você tenha; o app não inclui nenhum dos dois.
 
 ---
+
+<details>
+<summary><sub>Papéis de parede exibidos no topo</sub></summary>
+
+- [流萤 · 仲夏萤火之约](https://steamcommunity.com/sharedfiles/filedetails/?id=3276911872), de 夜莺Night
+- [Cyberpunk: Edgerunner-Lucy](https://steamcommunity.com/sharedfiles/filedetails/?id=3521337568), de 凉粥
+- [Into The Abyss](https://steamcommunity.com/sharedfiles/filedetails/?id=3626305963), de Blloopy
+- [RedBull F1 2026](https://steamcommunity.com/sharedfiles/filedetails/?id=3648679058), de a bad driver
+- [千咲 · 不散的春之花](https://steamcommunity.com/sharedfiles/filedetails/?id=3632513108), de 夜莺Night
+- [绝区零 · 艾莲乔](https://steamcommunity.com/sharedfiles/filedetails/?id=3288938880), de BIGDEECK
+
+Todos os direitos das obras pertencem aos seus donos.
+
+</details>
 
 <p>
   <sub>

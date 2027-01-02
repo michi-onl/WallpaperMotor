@@ -105,6 +105,9 @@ def xcodebuild_command(scheme, target, result, only=None, parallel=True):
     # staging tree. Most of the wall clock is spent waiting on debounce intervals and
     # child-process reaping, which overlaps well.
     command += ["-parallel-testing-enabled", "YES" if parallel else "NO"]
+    if os.environ.get("WALLPAPER_MACHINE_README_SHOT"):
+        # The picture is the same on every Mac, whatever its region.
+        command += ["-testLanguage", "en", "-testRegion", "US"]
     allowance = execution_allowance(os.environ)
     command += ["-maximum-test-execution-time-allowance", allowance, "-test-timeouts-enabled", "YES", "test"]
     return command

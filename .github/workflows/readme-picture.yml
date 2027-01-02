@@ -4,8 +4,9 @@
 # fails, the READMEs keep the previous picture. Run it by hand (Actions -> README picture -> Run
 # workflow) to draw the picture of a branch or tag.
 #
-# `readme-assets` holds one commit with only the picture, replaced on every run: the READMEs link to
-# a fixed address, and no copy of the picture gathers in main's history.
+# `readme-assets` holds one commit with the picture and the Workshop wallpapers it shows
+# (`wallpapers/`, see scripts/readme_shot.py), replaced on every run: the READMEs link to a fixed
+# address, and no copy of either gathers in main's history.
 name: README picture
 
 on:
@@ -41,10 +42,18 @@ jobs:
       - name: Build the renderer and bridge
         run: python3 scripts/build.py --renderer-only
 
+      - name: Get the wallpapers
+        run: |
+          set -euo pipefail
+          git fetch --depth 1 origin readme-assets
+          git update-ref refs/readme-assets FETCH_HEAD
+          mkdir -p artifacts/readme
+          git archive refs/readme-assets wallpapers | tar -x -C artifacts/readme
+
       - name: Draw the picture
         run: |
           set -euo pipefail
-          brew install --quiet webp
+          brew install --quiet ffmpeg
           python3 scripts/readme_shot.py
 
       - name: Publish it on readme-assets
@@ -52,8 +61,9 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          blob=$(git hash-object -w artifacts/readme/hero.webp)
-          tree=$(printf '100644 blob %s\thero.webp\n' "$blob" | git mktree)
+          blob=$(git hash-object -w artifacts/readme/hero.avif)
+          wallpapers=$(git rev-parse refs/readme-assets:wallpapers)
+          tree=$(printf '100644 blob %s\thero.avif\n040000 tree %s\twallpapers\n' "$blob" "$wallpapers" | git mktree)
           commit=$(git commit-tree "$tree" -m "README picture of $(git rev-parse --short HEAD)")
           git push --force origin "$commit:refs/heads/readme-assets"
 

@@ -61,10 +61,11 @@ class TestXcodebuildCommand(unittest.TestCase):
         with patch.dict(runner.os.environ, {"WALLPAPER_MACHINE_WEB_REFERENCE": "/tmp/jobs.json"}):
             self.assertEqual(self.flag("-maximum-test-execution-time-allowance"), "3600")
 
-    def test_the_readme_picture_gets_time_for_its_frames(self):
+    def test_the_readme_picture_gets_time_for_its_frames_and_us_formats(self):
         with patch.dict(runner.os.environ, {
             "WALLPAPER_MACHINE_WEB_REFERENCE": "", "WALLPAPER_MACHINE_README_SHOT": "/tmp/frames"}):
             self.assertEqual(self.flag("-maximum-test-execution-time-allowance"), "600")
+            self.assertEqual(self.flag("-testRegion"), "US")
 
     def test_parallel_testing_is_on_by_default_and_can_be_turned_off(self):
         self.assertEqual(self.flag("-parallel-testing-enabled"), "YES")

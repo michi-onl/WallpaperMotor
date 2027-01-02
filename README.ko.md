@@ -19,7 +19,7 @@
 </p>
 
 <p>
-  <a href="https://www.wallpapermachine.app"><img src="https://raw.githubusercontent.com/MMFoundation/WallpaperMachine/readme-assets/hero.webp" width="100%" alt="라이브 배경화면 Aurora Drift가 재생되는 Mac 데스크탑 위의 WallpaperMachine 창: 사이드바에는 보관함, 재생목록, Steam 창작마당, pixiv, 설정이 있고, 가운데에는 예시 배경화면 격자와 현재 적용된 배경화면 표시, 오른쪽 인스펙터에는 그 배경화면의 미리보기와 옵션이, 아래쪽에는 지금 재생 중인 항목이 있습니다."></a>
+  <a href="https://www.wallpapermachine.app"><img src="https://raw.githubusercontent.com/MMFoundation/WallpaperMachine/readme-assets/hero.avif" width="100%" alt="몇 초마다 라이브 배경화면이 바뀌는 Mac 데스크탑 위의 WallpaperMachine 창. Steam 창작마당의 배경화면 여섯 개가 차례로 나옵니다: 해 질 녘의 반디, 달 위의 Lucy, Into The Abyss, 눈 속의 레드불 F1 자동차, 물결 위의 치사키, 비 오는 버스 정류장의 엘렌. 창의 보관함에는 재생 중인 배경화면이 표시되고, 오른쪽 인스펙터에는 그 미리보기와 옵션이 나옵니다."></a>
 </p>
 
 <p>
@@ -286,6 +286,20 @@ GPL-2.0-only 정책에 따라 2026-10-17에 제거되었습니다. 이 구성 �
 가져옵니다. 앱은 이 둘을 포함하지 않습니다.
 
 ---
+
+<details>
+<summary><sub>맨 위에 표시된 배경화면</sub></summary>
+
+- 夜莺Night의 [流萤 · 仲夏萤火之约](https://steamcommunity.com/sharedfiles/filedetails/?id=3276911872)
+- 凉粥의 [Cyberpunk: Edgerunner-Lucy](https://steamcommunity.com/sharedfiles/filedetails/?id=3521337568)
+- Blloopy의 [Into The Abyss](https://steamcommunity.com/sharedfiles/filedetails/?id=3626305963)
+- a bad driver의 [RedBull F1 2026](https://steamcommunity.com/sharedfiles/filedetails/?id=3648679058)
+- 夜莺Night의 [千咲 · 不散的春之花](https://steamcommunity.com/sharedfiles/filedetails/?id=3632513108)
+- BIGDEECK의 [绝区零 · 艾莲乔](https://steamcommunity.com/sharedfiles/filedetails/?id=3288938880)
+
+모든 작품의 권리는 각 소유자에게 있습니다.
+
+</details>
 
 <p>
   <sub>

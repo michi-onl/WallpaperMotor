@@ -51,8 +51,10 @@ Xcode 26), then publishes the release and updates the Nix pin on `ubuntu-latest`
 ### README picture (`readme-picture.yml`)
 
 Once a release is published, `version.yml` and `release.yml` call this workflow. On `macos-26` it
-draws the released app's window over the bundled wallpaper (`scripts/readme_shot.py`) and replaces
-the single commit on the `readme-assets` branch, which the READMEs link to. A failure turns the run
+draws the released app's window on a Mac desktop that moves between Workshop wallpapers
+(`scripts/readme_shot.py`) and replaces the single commit on the `readme-assets` branch, which the
+READMEs link to. The wallpapers' recordings are in `wallpapers/` on that branch and are carried over;
+the script's `--help` says how to change them. A failure turns the run
 red, but the release is already out and the READMEs keep the previous picture. Run **README picture**
 by hand to draw it again.
 

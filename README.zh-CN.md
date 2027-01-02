@@ -17,7 +17,7 @@
 </p>
 
 <p>
-  <a href="https://www.wallpapermachine.app/zh/"><img src="https://raw.githubusercontent.com/MMFoundation/WallpaperMachine/readme-assets/hero.webp" width="100%" alt="Mac 桌面上的 WallpaperMachine 窗口，背后是正在播放的动态壁纸 Aurora Drift：侧边栏有“壁纸库”“播放列表”“Steam 创意工坊”“pixiv”和“设置”，中间是示例壁纸的网格并标出了正在使用的那张，右侧检查器显示它的预览和选项，底部是正在播放的内容。"></a>
+  <a href="https://www.wallpapermachine.app/zh/"><img src="https://raw.githubusercontent.com/MMFoundation/WallpaperMachine/readme-assets/hero.avif" width="100%" alt="Mac 桌面上的 WallpaperMachine 窗口，桌面每隔几秒切换一张 Steam 创意工坊的动态壁纸，共六张：黄昏中的流萤、月球上的 Lucy、Into The Abyss、雪中的红牛 F1 赛车、水波之上的千咲，以及雨中公交站的艾莲。窗口里的壁纸库标出正在播放的那张，右侧检查器显示它的预览和选项。"></a>
 </p>
 
 <p>
@@ -207,6 +207,20 @@ WallpaperMachine 是 [MMFoundation](https://mmfoundation.dev/zh/) 的项目。MM
 [LICENSING.md](LICENSING.md) 说明了代码的来源、每个第三方组件的许可证、优先支持，以及每个下载对应的源代码在哪里。构建过去所链接的 Apache-2.0 与 GPL-3.0 组件（MoltenVK、Vulkan loader、SPIRV-Tools、glslang、内置的 spirv_reflect，以及 spirv Rust crate）已于 2026-10-17 在早先的 GPL-2.0-only 政策下移除，这些组件与 GPLv3 兼容。创意工坊壁纸归其创作者所有，场景资源来自你所拥有的 Wallpaper Engine；应用两者都不附带。
 
 ---
+
+<details>
+<summary><sub>顶部图中的壁纸</sub></summary>
+
+- 夜莺Night 的 [流萤 · 仲夏萤火之约](https://steamcommunity.com/sharedfiles/filedetails/?id=3276911872)
+- 凉粥 的 [Cyberpunk: Edgerunner-Lucy](https://steamcommunity.com/sharedfiles/filedetails/?id=3521337568)
+- Blloopy 的 [Into The Abyss](https://steamcommunity.com/sharedfiles/filedetails/?id=3626305963)
+- a bad driver 的 [RedBull F1 2026](https://steamcommunity.com/sharedfiles/filedetails/?id=3648679058)
+- 夜莺Night 的 [千咲 · 不散的春之花](https://steamcommunity.com/sharedfiles/filedetails/?id=3632513108)
+- BIGDEECK 的 [绝区零 · 艾莲乔](https://steamcommunity.com/sharedfiles/filedetails/?id=3288938880)
+
+所有作品的版权归其所有者。
+
+</details>
 
 <p>
   <sub>

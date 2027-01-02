@@ -1,7 +1,8 @@
 <!-- README.zh-CN.md is this page in 简体中文, README.ko.md in 한국어 and README.pt-BR.md in Português: change them together.
      The picture at the top is drawn by scripts/readme_shot.py and published on the `readme-assets`
-     branch after every release (.github/workflows/readme-picture.yml). Update its alt text in all four
-     files when the window changes. -->
+     branch after every release (.github/workflows/readme-picture.yml), which also holds its wallpapers.
+     When the window or the wallpapers change, update the alt text and the credits at the end in all
+     four files. -->
 <p><sub><b>English</b>&ensp;·&ensp;<a href="README.zh-CN.md">简体中文</a>&ensp;·&ensp;<a href="README.ko.md">한국어</a>&ensp;·&ensp;<a href="README.pt-BR.md">Português</a></sub></p>
 
 <h1>
@@ -20,7 +21,7 @@
 </p>
 
 <p>
-  <a href="https://www.wallpapermachine.app"><img src="https://raw.githubusercontent.com/MMFoundation/WallpaperMachine/readme-assets/hero.webp" width="100%" alt="WallpaperMachine’s window on a Mac desktop, over the live wallpaper Aurora Drift: Library, Playlists, Steam Workshop, pixiv and Settings in the sidebar, a grid of sample wallpapers with the active one marked, its preview and options in the inspector on the right, and what is playing along the bottom."></a>
+  <a href="https://www.wallpapermachine.app"><img src="https://raw.githubusercontent.com/MMFoundation/WallpaperMachine/readme-assets/hero.avif" width="100%" alt="WallpaperMachine’s window on a Mac desktop whose live wallpaper changes every few seconds, between six from the Steam Workshop: Firefly at dusk, Lucy on the Moon, Into The Abyss, a Red Bull F1 car in the snow, Chisaki over rippling water and Ellen at a rainy bus stop. The library in the window marks the one that is playing, and the inspector on the right shows its preview and options."></a>
 </p>
 
 <p>
@@ -294,6 +295,20 @@ Workshop wallpapers belong to their creators, and scene resources come from a Wa
 Engine you own. The app bundles neither.
 
 ---
+
+<details>
+<summary><sub>Wallpapers shown at the top</sub></summary>
+
+- [流萤 · 仲夏萤火之约](https://steamcommunity.com/sharedfiles/filedetails/?id=3276911872) by 夜莺Night
+- [Cyberpunk: Edgerunner-Lucy](https://steamcommunity.com/sharedfiles/filedetails/?id=3521337568) by 凉粥
+- [Into The Abyss](https://steamcommunity.com/sharedfiles/filedetails/?id=3626305963) by Blloopy
+- [RedBull F1 2026](https://steamcommunity.com/sharedfiles/filedetails/?id=3648679058) by a bad driver
+- [千咲 · 不散的春之花](https://steamcommunity.com/sharedfiles/filedetails/?id=3632513108) by 夜莺Night
+- [绝区零 · 艾莲乔](https://steamcommunity.com/sharedfiles/filedetails/?id=3288938880) by BIGDEECK
+
+All artwork rights remain with their owners.
+
+</details>
 
 <p>
   <sub>
