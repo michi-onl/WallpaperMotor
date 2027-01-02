@@ -197,7 +197,10 @@ final class PanelRootRenderTests: PanelTestCase {
         continue
       }
       for ((name, text), (_, englishText)) in zip(words.all, english.all) {
-        XCTAssertNotEqual(text, englishText, "\(language): the \(name) is not translated")
+        // German keeps the name Steam Workshop.
+        if language != "de" || englishText != "Steam Workshop" {
+          XCTAssertNotEqual(text, englishText, "\(language): the \(name) is not translated")
+        }
         XCTAssertTrue(Self.isInScript(text, of: language), "\(language): the \(name) “\(text)” is not in its script")
         XCTAssertFalse(text.contains("%"), "\(language): the \(name) “\(text)” keeps a placeholder")
       }
@@ -281,7 +284,7 @@ final class PanelRootRenderTests: PanelTestCase {
   /// Whether the text is in the language's script: Latin-script languages must not fall back to
   /// CJK text; the others must show their own script.
   private static func isInScript(_ text: String, of language: String) -> Bool {
-    let latin: Set<String> = ["pt-BR"]
+    let latin: Set<String> = ["de", "pt-BR"]
     return latin.contains(language) ? !isCJK(text) && text.contains { $0.isLetter } : isCJK(text)
   }
 

@@ -8,7 +8,7 @@ import XCTest
 /// never shown: their words fit the window in every language.
 @MainActor
 final class FeatureIntroWindowTests: XCTestCase {
-  private static let languages = ["en", "zh-Hans", "zh-Hant", "ja", "ko", "pt-BR"]
+  private static let languages = ["en", "zh-Hans", "zh-Hant", "ja", "ko", "pt-BR", "de"]
 
   private static let introductions: [FeatureIntroduction] = [.desktopWidgets, .wallpaperCarousel]
 
