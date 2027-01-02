@@ -108,6 +108,7 @@ private struct SegmentButton: View {
             isSelected || isChoosable ? theme.surface.text.color : theme.surface.muted.color
           )
           .lineLimit(1)
+          .minimumScaleFactor(0.9)
       }
       .padding(.horizontal, 10)
       .frame(maxWidth: fillsWidth ? .infinity : nil, minHeight: 24)

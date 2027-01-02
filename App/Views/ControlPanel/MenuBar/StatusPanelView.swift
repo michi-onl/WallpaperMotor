@@ -18,8 +18,9 @@ struct StatusPanelRoot: View {
 }
 
 /// The panel a click on the menu bar icon opens: the chosen display's wallpaper with its state,
-/// favorite heart and transport, its own volume, a quick switcher of eight wallpapers, the ones
-/// used there recently, what the app draws now, and the way to the control panel, Settings and Quit.
+/// favorite heart and transport, its own volume and Mute all wallpapers, a quick switcher of eight wallpapers,
+/// and the way to the control panel, Settings and Quit. Scaling and the energy use are under More
+/// options.
 ///
 /// Covers start with stamped stills. While the popover is visible, eligible local previews can
 /// play over those stills without running the wallpaper renderer.
@@ -78,23 +79,9 @@ struct StatusPanelView: View {
       } else if let display = panel.playbackTarget {
         StatusPanelNowPlaying()
         StatusPanelTransport(display: display)
-        let showsSound = panel.wallpaper != nil || panel.wallpapersMuted || panel.canTogglePlayback
-        let scaled = panel.offersScaling ? panel.wallpaper.map(\.id) : nil
-        if showsSound || scaled != nil {
-          // The wallpaper's own settings on this display, as one group.
-          VStack(alignment: .leading, spacing: 8) {
-            if showsSound { StatusPanelSound() }
-            if let scaled {
-              // A new identity for each wallpaper and display, so a choice still on its way for one
-              // never shows on another.
-              StatusPanelScaling(wallpaperID: scaled, display: display)
-                .id(scaled).id(display)
-            }
-          }
-        }
+        StatusPanelSound()
         StatusPanelSwitcher(display: display)
-        if !panel.recent.isEmpty { StatusPanelRecent(display: display) }
-        if controller.hasEnergy { StatusPanelEnergy() }
+        if panel.offersScaling || controller.hasEnergy { StatusPanelOptions(display: display) }
       }
       if let update = panel.update {
         Button { controller.openUpdates() } label: {
@@ -222,125 +209,136 @@ private struct StatusPanelDisplayPicker: View {
   }
 }
 
-/// A section's caption, as the Now Playing details caption theirs.
-private struct StatusPanelCaption: View {
-  let text: Text
-
-  @Environment(\.panelTheme) private var theme
-
-  var body: some View {
-    text
-      .panelFont(.eyebrow)
-      .foregroundStyle(theme.surface.onGlass.color)
-      .accessibilityAddTraits(.isHeader)
-  }
-}
-
-/// The wallpaper at 16:9, its title, state and active playlist badge, and the heart. Clicking the
-/// artwork or title opens the Control Panel with this wallpaper selected in the inspector.
+/// The wallpaper at 16:9 with its title and state on it, the playlist menu and the heart in its top
+/// corners. Clicking it opens the Control Panel with this wallpaper selected in the inspector. What
+/// went wrong, and what an empty display needs, is under it.
 private struct StatusPanelNowPlaying: View {
   @Environment(StatusPanelController.self) private var controller
   @Environment(\.panelTheme) private var theme
-  @State private var isHoveringCover = false
-  @State private var isHoveringTitle = false
+  @State private var isHovering = false
+
+  private let width = StatusPanelView.coverPointSize
+  private let coverShape = RoundedRectangle(cornerRadius: TileGridLayout.pictureCornerRadius, style: .continuous)
 
   var body: some View {
     let panel = controller.panel
-    let width = StatusPanelView.coverPointSize
-    let coverHeight = (width * 9 / 16).rounded()
-    let coverShape = RoundedRectangle(cornerRadius: TileGridLayout.pictureCornerRadius, style: .continuous)
-    let cover = NowPlayingCover(
-      source: panel.wallpaper.flatMap(controller.cover(for:)), width: width,
-      height: coverHeight, cornerRadius: TileGridLayout.pictureCornerRadius
-    ) {
-      StatusPanelPreview(wallpaper: panel.wallpaper, isHovering: isHoveringCover)
-    }
-      // Clipping an aspect-filled image leaves its inner hit area outside the visible cover; keep
-      // hit testing off the image itself and confine clicks to the clipped 16:9 frame below.
-      .allowsHitTesting(false)
     VStack(alignment: .leading, spacing: 10) {
       if let wallpaper = panel.wallpaper {
-        Button {
-          controller.openWallpaperInInspector()
-        } label: {
-          cover
-            .overlay {
-              coverShape.strokeBorder(
-                isHoveringCover ? theme.accent.accent.color : .clear,
-                lineWidth: 1.5)
-            }
-            .frame(width: width, height: coverHeight)
-            .clipped()
-            .contentShape(coverShape)
-        }
-        .buttonStyle(.plain)
-        .onHover { isHoveringCover = $0 }
-        .help(L("Open in Control Panel"))
-        .accessibilityLabel(Text(verbatim: wallpaper.title))
-        .accessibilityHint(Text("Open in Control Panel"))
-        .accessibilityIdentifier("status-panel-artwork")
+        artwork(wallpaper)
+          .overlay(alignment: .topLeading) { playlist.padding(8).padding(.trailing, 40) }
+          .overlay(alignment: .topTrailing) { heart(wallpaper).padding(8) }
       } else {
         cover
-          .frame(width: width, height: coverHeight)
-          .clipped()
-      }
-      HStack(alignment: .top, spacing: 8) {
         VStack(alignment: .leading, spacing: 3) {
-          if let wallpaper = panel.wallpaper {
-            Button {
-              controller.openWallpaperInInspector()
-            } label: {
-              Text(verbatim: wallpaper.title)
-                .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(isHoveringTitle ? theme.accent.accent.color : theme.surface.text.color)
-                .lineLimit(2)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .onHover { isHoveringTitle = $0 }
-            .help(L("Open in Control Panel"))
-            .accessibilityLabel(Text(verbatim: wallpaper.title))
-            .accessibilityHint(Text("Open in Control Panel"))
-            .accessibilityIdentifier("status-panel-title")
-          } else {
-            Text(verbatim: panel.emptyTitle)
-              .font(.system(size: 14, weight: .semibold))
-              .foregroundStyle(theme.surface.text.color)
-              .lineLimit(2)
-              .fixedSize(horizontal: false, vertical: true)
-          }
+          Text(verbatim: panel.emptyTitle)
+            .font(.panel(.headline))
+            .foregroundStyle(theme.surface.text.color)
+            .lineLimit(2)
           Text(verbatim: panel.stateLine)
-            .font(.system(size: 11.5))
+            .font(.panel(.footnote))
             .foregroundStyle(theme.surface.onGlass.color)
             .lineLimit(3)
-            .fixedSize(horizontal: false, vertical: true)
             .help(panel.statusExplanation)
             .accessibilityValue(Text(verbatim: panel.statusExplanation))
-          if let playback = panel.playback {
-            StatusPanelRecovery(playback: playback, change: panel.change)
-          }
-          if let display = panel.playbackTarget, panel.playlist != nil || !panel.savedPlaylists.isEmpty {
-            StatusPanelPlaylistBadge(display: display, badge: panel.playlist, plans: panel.savedPlaylists)
-          }
+          playlist
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        if let wallpaper = panel.wallpaper {
-          let key = controller.key("favorite", id: wallpaper.id)
-          NowPlayingControl(
-            systemImage: panel.isFavorite ? "heart.fill" : "heart",
-            label: panel.isFavorite ? L("Remove from favorites") : L("Add to favorites"),
-            isEnabled: !controller.isBusy(key),
-            tint: panel.isFavorite ? theme.surface.heart.color : nil, identifier: "status-panel-favorite"
-          ) {
-            controller.launch(key) { try await controller.toggleFavorite(wallpaper.id) }
-          }
-          .frame(width: 32)
-          .accessibilityAddTraits(panel.isFavorite ? .isSelected : [])
-        }
+        .fixedSize(horizontal: false, vertical: true)
+      }
+      if let playback = panel.playback {
+        StatusPanelRecovery(playback: playback, change: panel.change)
       }
     }
+  }
+
+  private var cover: some View {
+    let height = (width * 9 / 16).rounded()
+    return NowPlayingCover(
+      source: controller.panel.wallpaper.flatMap(controller.cover(for:)), width: width,
+      height: height, cornerRadius: TileGridLayout.pictureCornerRadius
+    ) {
+      StatusPanelPreview(wallpaper: controller.panel.wallpaper, isHovering: isHovering)
+    }
+    // Clipping an aspect-filled image leaves its inner hit area outside the visible cover; keep
+    // hit testing off the image itself and confine clicks to the clipped 16:9 frame below.
+    .allowsHitTesting(false)
+    .frame(width: width, height: height)
+  }
+
+  private func artwork(_ wallpaper: StatusPanelModel.Wallpaper) -> some View {
+    let panel = controller.panel
+    return Button {
+      controller.openWallpaperInInspector()
+    } label: {
+      cover
+        .overlay(alignment: .bottom) { caption(wallpaper) }
+        .clipShape(coverShape)
+        .overlay { coverShape.strokeBorder(isHovering ? theme.accent.accent.color : .clear, lineWidth: 1.5) }
+        .contentShape(coverShape)
+    }
+    .buttonStyle(.plain)
+    .onHover { isHovering = $0 }
+    .help(L("Open in Control Panel"))
+    .accessibilityLabel(Text(verbatim: wallpaper.title))
+    .accessibilityValue(Text(verbatim: panel.statusExplanation))
+    .accessibilityHint(Text("Open in Control Panel"))
+    .accessibilityIdentifier("status-panel-artwork")
+  }
+
+  /// White on a scrim that is already at full strength where the first line starts, so the words
+  /// stay readable on a bright picture.
+  private func caption(_ wallpaper: StatusPanelModel.Wallpaper) -> some View {
+    VStack(alignment: .leading, spacing: 2) {
+      Text(verbatim: wallpaper.title)
+        .font(.panel(.headline))
+        .lineLimit(2)
+      Text(verbatim: controller.panel.stateLine)
+        .font(.panel(.footnote))
+        .lineLimit(2)
+        .help(controller.panel.statusExplanation)
+    }
+    .multilineTextAlignment(.leading)
+    .foregroundStyle(theme.surface.markGlyph.color)
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .padding(.horizontal, 12)
+    .padding(.top, 24)
+    .padding(.bottom, 10)
+    .background {
+      VStack(spacing: 0) {
+        LinearGradient(colors: [.clear, theme.surface.scrimStrong.color], startPoint: .top, endPoint: .bottom)
+          .frame(height: 24)
+        theme.surface.scrimStrong.color
+      }
+    }
+  }
+
+  @ViewBuilder
+  private var playlist: some View {
+    let panel = controller.panel
+    if let display = panel.playbackTarget, panel.playlist != nil || !panel.savedPlaylists.isEmpty {
+      StatusPanelPlaylistBadge(display: display, badge: panel.playlist, plans: panel.savedPlaylists)
+    }
+  }
+
+  private func heart(_ wallpaper: StatusPanelModel.Wallpaper) -> some View {
+    let isFavorite = controller.panel.isFavorite
+    let key = controller.key("favorite", id: wallpaper.id)
+    let label = isFavorite ? L("Remove from favorites") : L("Add to favorites")
+    return Button {
+      controller.launch(key) { try await controller.toggleFavorite(wallpaper.id) }
+    } label: {
+      Image(systemName: isFavorite ? "heart.fill" : "heart")
+        .font(.panel(.control))
+        .foregroundStyle(isFavorite ? theme.surface.markHeart.color : theme.surface.markGlyph.color)
+        .frame(width: 30, height: 30)
+        .background(theme.surface.markFill.color, in: Circle())
+        .contentShape(Circle())
+    }
+    .buttonStyle(.plain)
+    .disabled(controller.isBusy(key))
+    .help(label)
+    .accessibilityLabel(Text(verbatim: label))
+    .accessibilityIdentifier("status-panel-favorite")
+    .accessibilityAddTraits(isFavorite ? .isSelected : [])
   }
 }
 
@@ -408,148 +406,125 @@ struct StatusPanelPlaylistBadge: View {
   }
 }
 
-/// Previous, play or pause, next and a random wallpaper: the menu's commands for the display.
+/// Previous, play or pause, next and a random wallpaper: the menu's commands for the display. Play
+/// and pause act on every display, which the button says while there are several.
 private struct StatusPanelTransport: View {
   let display: WallpaperDisplayTarget
   @Environment(StatusPanelController.self) private var controller
 
   var body: some View {
     let panel = controller.panel
+    let plays = panel.isPaused || !panel.canTogglePlayback
     HStack(spacing: 4) {
-      NowPlayingControl(
-        systemImage: "backward.fill", label: L("Previous wallpaper"),
-        isEnabled: panel.canPrevious && !busy("previous"), identifier: "status-panel-previous"
-      ) {
-        controller.launch(controller.key("previous")) { try await controller.previous(on: display) }
-      }
-      NowPlayingControl(
-        systemImage: panel.isPaused || !panel.canTogglePlayback ? "play.fill" : "pause.fill",
-        label: !panel.canTogglePlayback
+      button(
+        "previous", "backward.fill", L("Previous"), help: L("Previous wallpaper"), isEnabled: panel.canPrevious
+      ) { try await controller.previous(on: display) }
+      button(
+        "playback", plays ? "play.fill" : "pause.fill",
+        panel.showsDisplayPicker
+          ? plays ? L("Resume all") : L("Pause all")
+          : plays ? L("Resume") : L("Pause"),
+        help: !panel.canTogglePlayback
           ? L("No wallpaper playing")
           : panel.isPaused ? L("Resume wallpaper playback") : L("Pause wallpaper playback"),
-        isEnabled: panel.canTogglePlayback && !busy("playback"), isProminent: true,
-        identifier: "status-panel-toggle"
-      ) {
-        controller.launch(controller.key("playback")) { try await controller.togglePlayback() }
-      }
-      NowPlayingControl(
-        systemImage: "forward.fill", label: L("Next wallpaper"),
-        isEnabled: panel.canNext && !busy("next"), identifier: "status-panel-next"
-      ) {
-        controller.launch(controller.key("next")) { try await controller.next(on: display) }
-      }
-      NowPlayingControl(
-        systemImage: "dice", label: L("Random wallpaper"),
-        isEnabled: panel.canRandom && !busy("random"), identifier: "status-panel-random"
-      ) {
-        controller.launch(controller.key("random")) { try await controller.randomWallpaper(on: display) }
-      }
+        isEnabled: panel.canTogglePlayback, identifier: "toggle"
+      ) { try await controller.togglePlayback() }
+      button(
+        "next", "forward.fill", L("Next"), help: L("Next wallpaper"), isEnabled: panel.canNext
+      ) { try await controller.next(on: display) }
+      button(
+        "random", "dice", L("Random"), help: L("Random wallpaper"), isEnabled: panel.canRandom
+      ) { try await controller.randomWallpaper(on: display) }
     }
   }
 
-  private func busy(_ action: String) -> Bool { controller.isBusy(controller.key(action)) }
+  private func button(
+    _ action: String, _ systemImage: String, _ title: String, help: String, isEnabled: Bool,
+    identifier: String? = nil, run: @escaping @MainActor () async throws -> Void
+  ) -> some View {
+    let key = controller.key(action)
+    return Button {
+      controller.launch(key, operation: run)
+    } label: {
+      VStack(spacing: 4) {
+        Image(systemName: systemImage)
+          .font(.panel(.headline))
+          .frame(height: 18)
+        Text(verbatim: title)
+          .font(.panel(.caption))
+          .lineLimit(1)
+          .minimumScaleFactor(0.8)
+      }
+      .padding(.horizontal, 2)
+      .padding(.vertical, 6)
+    }
+    .buttonStyle(NowPlayingControlStyle())
+    .disabled(!isEnabled || controller.isBusy(key))
+    .help(help)
+    .accessibilityLabel(Text(verbatim: help))
+    .accessibilityIdentifier("status-panel-\(identifier ?? action)")
+  }
 }
 
-/// The wallpaper's own mute and volume, as the inspector sets them, and the global Mute All toggle.
-/// While Mute All is on, the wallpaper's own controls are locked and the note says why.
+/// The wallpaper's own mute and volume, as the inspector sets them, locked while all are muted. That
+/// switch is always under them, so nothing below moves when it is used or More options opens.
 private struct StatusPanelSound: View {
   @Environment(StatusPanelController.self) private var controller
   @Environment(\.panelTheme) private var theme
 
   var body: some View {
     let panel = controller.panel
-    let volume = controller.volume
-    let ownMute = volume?.muted ?? false
-    let silent = panel.wallpapersMuted || ownMute
     VStack(alignment: .leading, spacing: 8) {
       if let wallpaper = panel.wallpaper, let display = panel.playbackTarget {
-        HStack(alignment: .bottom, spacing: 8) {
-          NowPlayingControl(
-            systemImage: silent ? "speaker.slash.fill" : "speaker.wave.2.fill",
-            label: ownMute ? L("Unmute") : L("Mute this wallpaper"),
-            isEnabled: volume != nil && !panel.wallpapersMuted && !busy("mute"),
-            identifier: "status-panel-mute"
-          ) {
-            controller.launch(controller.key("mute"), policy: .latestWins) {
-              try await controller.setMuted(!ownMute, for: wallpaper.id, on: display)
-            }
-          }
-          .frame(width: 32)
-          if let volume {
-            DraggableSlider(
-              value: volume.volume * 100, range: 0...100, step: 1,
-              format: { InspectorWording.percent($0 / 100) }, accessibilityLabel: L("Volume"),
-              onRelease: { setVolume($0 / 100, for: wallpaper.id, on: display) },
-              onStep: { setVolume($0 / 100, for: wallpaper.id, on: display) }
-            ) { output in
-              volumeHeader(output: output)
-            }
-            .id(volume.wallpaperID).id(display)
-            .disabled(silent)
-          } else {
-            // Keep the Volume label and row height steady while the first read is still on its way,
-            // without flashing the slider thumb at 0%.
-            VStack(alignment: .leading, spacing: 4) {
-              volumeHeader(output: "")
-              PanelSlider(
-                value: 0, range: 0...100, step: 1, accessibilityLabel: L("Volume"),
-                accessibilityValue: "", events: PanelSliderEvents()
-              )
-              .opacity(0)
-              .accessibilityHidden(true)
-              .disabled(true)
-            }
-          }
-        }
-        .help(L("Default sound settings for this wallpaper. Settings → Displays can set volume and mute separately for each display."))
+        volumeRow(wallpaper.id, on: display)
       }
-      HStack(alignment: .center, spacing: 8) {
-        VStack(alignment: .leading, spacing: 2) {
-          Text("Mute All")
-            .font(.panel(.callout))
-            .foregroundStyle(theme.surface.text.color)
-          if panel.wallpapersMuted {
-            Text("Mute All is on, so every wallpaper is silent.")
-              .font(.panel(.footnote))
-              .foregroundStyle(theme.surface.onGlass.color)
-              .fixedSize(horizontal: false, vertical: true)
-          }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        Toggle(isOn: Binding(
-          get: { panel.wallpapersMuted },
-          set: { muted in
-            controller.launch(controller.key("muteAll"), policy: .latestWins) {
-              try await controller.setWallpapersMuted(muted)
-            }
-          }
-        )) {
-          Text("Mute All")
-        }
-        .toggleStyle(.switch)
-        .labelsHidden()
-        .controlSize(.small)
-        .disabled(busy("muteAll"))
-        .accessibilityLabel(Text("Mute All"))
-        .accessibilityIdentifier("status-panel-mute-all")
-      }
+      StatusPanelMuteAll()
     }
   }
 
-  private func volumeHeader(output: String) -> some View {
-    HStack(spacing: 8) {
-      Text("Volume")
-        .font(.system(size: 12))
-        .foregroundStyle(theme.surface.text.color)
-        .frame(maxWidth: .infinity, alignment: .leading)
-      Text(verbatim: output)
-        .font(.system(size: 11.5).monospacedDigit())
-        .foregroundStyle(theme.surface.onGlass.color)
-        .accessibilityHidden(true)
+  private func volumeRow(_ wallpaperID: String, on display: WallpaperDisplayTarget) -> some View {
+    let volume = controller.volume
+    let ownMute = volume?.muted ?? false
+    let mutesAll = controller.panel.wallpapersMuted
+    let silent = mutesAll || ownMute
+    let key = controller.key("mute")
+    return HStack(spacing: 8) {
+      NowPlayingControl(
+        systemImage: silent ? "speaker.slash.fill" : "speaker.wave.2.fill",
+        label: ownMute ? L("Unmute") : L("Mute this wallpaper"),
+        isEnabled: volume != nil && !mutesAll && !controller.isBusy(key),
+        identifier: "status-panel-mute"
+      ) {
+        controller.launch(key, policy: .latestWins) {
+          try await controller.setMuted(!ownMute, for: wallpaperID, on: display)
+        }
+      }
+      .frame(width: 32)
+      if let volume {
+        DraggableSlider(
+          value: volume.volume * 100, range: 0...100, step: 1, isInline: true,
+          format: { InspectorWording.percent($0 / 100) }, accessibilityLabel: L("Volume"),
+          onRelease: { setVolume($0 / 100, for: wallpaperID, on: display) },
+          onStep: { setVolume($0 / 100, for: wallpaperID, on: display) }
+        ) { output in
+          Text(verbatim: output)
+            .font(.panel(.footnote).monospacedDigit())
+            .foregroundStyle(theme.surface.onGlass.color)
+            .frame(width: 36, alignment: .trailing)
+            .accessibilityHidden(true)
+        }
+        .id(volume.wallpaperID).id(display)
+        .disabled(silent)
+      } else {
+        // Keep the row's height while the first read is on its way, without a thumb at 0%.
+        Spacer(minLength: 0)
+      }
     }
+    .help(
+      mutesAll
+        ? L("Mute all wallpapers is on. Turn it off to change the volume.")
+        : L("Default sound settings for this wallpaper. Settings → Displays can set volume and mute separately for each display."))
   }
-
-  private func busy(_ action: String) -> Bool { controller.isBusy(controller.key(action)) }
 
   private func setVolume(
     _ fraction: Double, for wallpaperID: String, on display: WallpaperDisplayTarget
@@ -560,10 +535,97 @@ private struct StatusPanelSound: View {
   }
 }
 
-/// How the shown wallpaper is drawn on the chosen display, in one row shaped like the sound's: a
-/// glyph that opens the inspector's **Scaling mode** menu, saved at once, and the **Scale
-/// percentage** slider under the mode's name, applied when the thumb is released or moved by a key,
-/// as Settings › Displays applies it. A factor above 1 holds the thumb at 100% and the readout says
+/// The switch that silences every wallpaper on every display.
+private struct StatusPanelMuteAll: View {
+  @Environment(StatusPanelController.self) private var controller
+  @Environment(\.panelTheme) private var theme
+
+  var body: some View {
+    let isOn = controller.panel.wallpapersMuted
+    HStack(spacing: 8) {
+      Group {
+        // Circled, so it is not taken for the wallpaper's own speaker right above it.
+        Image(systemName: "speaker.slash.circle.fill")
+          .font(.panel(.headline))
+          .frame(width: 32)
+        Text("Mute all wallpapers")
+          .font(.panel(.callout))
+          .fixedSize(horizontal: false, vertical: true)
+          .frame(maxWidth: .infinity, alignment: .leading)
+      }
+      .foregroundStyle(theme.surface.text.color)
+      .accessibilityHidden(true)
+      Toggle(isOn: Binding(
+        get: { isOn },
+        set: { muted in
+          controller.launch(controller.key("muteAll"), policy: .latestWins) {
+            try await controller.setWallpapersMuted(muted)
+          }
+        }
+      )) {
+        Text("Mute all wallpapers")
+      }
+      .toggleStyle(.switch)
+      .labelsHidden()
+      .controlSize(.small)
+      .disabled(controller.isBusy(controller.key("muteAll")))
+      .accessibilityLabel(Text("Mute all wallpapers"))
+      .accessibilityIdentifier("status-panel-mute-all")
+    }
+  }
+}
+
+/// What is set once and then left alone, folded away: how the wallpaper is scaled and the energy
+/// the app uses, which is measured only while this is open.
+private struct StatusPanelOptions: View {
+  let display: WallpaperDisplayTarget
+  @Environment(StatusPanelController.self) private var controller
+  @Environment(\.panelTheme) private var theme
+  @State private var isHovering = false
+
+  var body: some View {
+    let panel = controller.panel
+    let isOpen = controller.showsOptions
+    VStack(alignment: .leading, spacing: 8) {
+      Button { controller.toggleOptions() } label: {
+        HStack(spacing: 8) {
+          Text("More options").font(.panel(.label))
+          Spacer(minLength: 0)
+          Image(systemName: "chevron.right")
+            .font(.panel(.badge))
+            .rotationEffect(.degrees(isOpen ? 90 : 0))
+        }
+        .foregroundStyle(theme.surface.text.color)
+        .padding(.horizontal, 8)
+        .frame(height: 30)
+        .background(
+          isHovering ? theme.surface.selected.color : .clear, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+        .contentShape(Rectangle())
+      }
+      .buttonStyle(.plain)
+      .onHover { isHovering = $0 }
+      .accessibilityValue(isOpen ? Text("Expanded") : Text("Collapsed"))
+      .accessibilityIdentifier("status-panel-options")
+      if isOpen {
+        VStack(alignment: .leading, spacing: 10) {
+          if panel.offersScaling, let wallpaper = panel.wallpaper?.id {
+            // A new identity for each wallpaper and display, so a choice still on its way for one
+            // never shows on another.
+            StatusPanelScaling(wallpaperID: wallpaper, display: display)
+              .id(wallpaper).id(display)
+          }
+          if controller.hasEnergy { StatusPanelEnergy() }
+        }
+        .padding(12)
+        .background(theme.surface.hover.color, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+      }
+    }
+  }
+}
+
+/// How the shown wallpaper is drawn on the chosen display: the inspector's **Scaling mode** menu,
+/// saved at once, and the **Scale percentage** slider, applied when the thumb is released or moved
+/// by a key, as Settings › Displays applies it. A factor above 1 holds the thumb at 100% and the readout says
 /// the factor's own percentage (`ScaleSlider.readout`); letting the thumb go there changes nothing.
 ///
 /// Both controls show the value last asked for until its save has finished (`RequestedValue`), so a
@@ -581,10 +643,16 @@ private struct StatusPanelScaling: View {
   var body: some View {
     let scaling = controller.scaling
     let shownMode = scaling.map { mode.shown(saved: $0.mode) }
-    let caption = shownMode.map(InspectorWording.scalingModeName) ?? L("Scaling mode")
-    HStack(alignment: .bottom, spacing: 8) {
-      modeMenu(shownMode)
-        .frame(width: 32)
+    VStack(alignment: .leading, spacing: 10) {
+      HStack(spacing: 8) {
+        Text("Scaling mode")
+          .font(.panel(.callout))
+          .foregroundStyle(theme.surface.text.color)
+          .fixedSize()
+          .accessibilityHidden(true)
+        Spacer(minLength: 0)
+        modeMenu(shownMode)
+      }
       if let scaling {
         let shownFactor = factor.shown(saved: scaling.factor)
         DraggableSlider(
@@ -592,14 +660,14 @@ private struct StatusPanelScaling: View {
           format: { InspectorWording.percent(ScaleSlider.readout(thumb: $0, current: shownFactor)) },
           accessibilityLabel: L("Scale percentage"), onRelease: slide, onStep: slide
         ) { output in
-          header(caption, output: output)
+          header(output: output)
         }
         .help(L("Shrinks the wallpaper to a percentage of its size after scaling. It sets Scale factor: 80% is a factor of 0.8."))
       } else {
         // Keep the caption and the row's height while the first read is on its way, without
         // showing the thumb at a value nobody chose.
         VStack(alignment: .leading, spacing: 4) {
-          header(caption, output: "")
+          header(output: "")
           PanelSlider(
             value: ScaleSlider.range.upperBound, range: ScaleSlider.range, step: 1,
             accessibilityLabel: L("Scale percentage"), accessibilityValue: "", events: PanelSliderEvents()
@@ -613,8 +681,7 @@ private struct StatusPanelScaling: View {
     .help(L("How this wallpaper is scaled on this display, applied at once. The Control Panel also sets an exact scale factor and position."))
   }
 
-  /// The glyph, as quiet as the mute button beside the volume, with every mode and a check by the
-  /// one on show.
+  /// Every mode, with a check by the one on show, which the button names.
   private func modeMenu(_ shown: BridgeScalingMode?) -> some View {
     Menu {
       Picker(selection: Binding(get: { shown ?? .fill }, set: choose)) {
@@ -626,28 +693,29 @@ private struct StatusPanelScaling: View {
       }
       .pickerStyle(.inline)
     } label: {
-      Image(systemName: "aspectratio")
-        .font(.panel(.label))
-        .fontWeight(.semibold)
+      HStack(spacing: 4) {
+        Text(verbatim: shown.map(InspectorWording.scalingModeName) ?? "")
+          .lineLimit(1)
+          .truncationMode(.tail)
+        Image(systemName: "chevron.up.chevron.down").font(.panel(.mark))
+      }
     }
     .menuStyle(.button)
     .menuIndicator(.hidden)
-    .buttonStyle(NowPlayingControlStyle())
+    .buttonStyle(ToolbarCapsuleButtonStyle())
     .disabled(shown == nil)
-    .help(L("Scaling mode"))
+    .help(shown.map(InspectorWording.scalingModeName) ?? L("Scaling mode"))
     .accessibilityLabel(Text("Scaling mode"))
     .accessibilityValue(Text(verbatim: shown.map(InspectorWording.scalingModeName) ?? ""))
     .accessibilityIdentifier("status-panel-scaling-mode")
   }
 
-  /// The mode's name over the slider, as Volume names the volume slider, and the readout.
-  private func header(_ caption: String, output: String) -> some View {
+  private func header(output: String) -> some View {
     HStack(spacing: 8) {
-      Text(verbatim: caption)
+      Text("Scale percentage")
         .font(.panel(.callout))
         .foregroundStyle(theme.surface.text.color)
         .lineLimit(1)
-        .truncationMode(.tail)
         .frame(maxWidth: .infinity, alignment: .leading)
       Text(verbatim: output)
         .font(.panel(.footnote).monospacedDigit())
@@ -694,49 +762,67 @@ private struct StatusPanelScaling: View {
   }
 }
 
-/// Eight wallpapers to change to in one click, from the favorites or the whole library, and a
-/// button that draws eight others.
+/// Eight wallpapers to change to in one click, from the favorites, the ones used on the display
+/// recently or the whole library, and a button that draws eight others.
 private struct StatusPanelSwitcher: View {
   let display: WallpaperDisplayTarget
   @Environment(StatusPanelController.self) private var controller
   @Environment(\.panelTheme) private var theme
 
   private let columns = Array(repeating: GridItem(.flexible(), spacing: 6), count: 4)
+  /// Two rows of tiles, so the panel keeps its height when another tab holds fewer.
+  private static let gridHeight = ((StatusPanelView.coverPointSize - 18) / 4 * 10 / 16 * 2 + 6).rounded(.up)
 
   var body: some View {
     let panel = controller.panel
     if panel.isLibraryEmpty {
       Text("Your wallpaper library is empty")
-        .font(.system(size: 12))
+        .font(.panel(.callout))
         .foregroundStyle(theme.surface.onGlass.color)
-    } else if !panel.strip.isEmpty {
-      VStack(alignment: .leading, spacing: 6) {
+    } else {
+      VStack(alignment: .leading, spacing: 8) {
         HStack(spacing: 6) {
-          if panel.stripSource == .favorites {
-            StatusPanelCaption(text: Text("Favorites"))
-          } else {
-            StatusPanelCaption(text: Text("All wallpapers"))
-          }
-          Spacer(minLength: 4)
-          Button {
-            controller.showOtherWallpapers()
-          } label: {
-            Image(systemName: "arrow.triangle.2.circlepath")
-              .font(.system(size: 11, weight: .semibold))
+          SettingsSegmentedControl(
+            segments: [
+              .init(value: StatusPanelModel.StripSource.favorites, title: L("Favorites")),
+              .init(value: .recent, title: L("Recent"), help: L("Recently used")),
+              .init(value: .all, title: L("Library"), help: L("All wallpapers")),
+            ],
+            selection: panel.stripSource
+          ) { controller.chooseStripSource($0) }
+          .accessibilityLabel(Text("Wallpapers"))
+          .accessibilityIdentifier("status-panel-source")
+          NowPlayingControl(
+            systemImage: "arrow.triangle.2.circlepath", label: L("Show other wallpapers"),
+            isEnabled: panel.canShowOthers, identifier: "status-panel-shuffle"
+          ) { controller.showOtherWallpapers() }
+          .frame(width: 32)
+        }
+        Group {
+          if panel.strip.isEmpty {
+            Text(verbatim: emptyText(panel.stripSource))
+              .font(.panel(.callout))
               .foregroundStyle(theme.surface.onGlass.color)
-          }
-          .buttonStyle(.plain)
-          .disabled(!panel.canShowOthers)
-          .help(L("Show other wallpapers"))
-          .accessibilityLabel(Text("Show other wallpapers"))
-          .accessibilityIdentifier("status-panel-shuffle")
-        }
-        LazyVGrid(columns: columns, spacing: 6) {
-          ForEach(panel.strip) { wallpaper in
-            StatusPanelThumbnail(display: display, wallpaper: wallpaper, isShown: wallpaper.id == panel.wallpaper?.id)
+              .fixedSize(horizontal: false, vertical: true)
+          } else {
+            LazyVGrid(columns: columns, spacing: 6) {
+              ForEach(panel.strip) { wallpaper in
+                StatusPanelThumbnail(
+                  display: display, wallpaper: wallpaper, isShown: wallpaper.id == panel.wallpaper?.id)
+              }
+            }
           }
         }
+        .frame(maxWidth: .infinity, minHeight: Self.gridHeight, alignment: .topLeading)
       }
+    }
+  }
+
+  private func emptyText(_ source: StatusPanelModel.StripSource) -> String {
+    switch source {
+    case .favorites: L("Click the heart on a wallpaper to add it to your favorites.")
+    case .recent: L("No recent wallpapers for this display. Apply a wallpaper to start its history.")
+    case .all: L("No wallpaper in your library can play.")
     }
   }
 }
@@ -781,62 +867,8 @@ private struct StatusPanelThumbnail: View {
   }
 }
 
-/// Wallpapers used on the display before, newest first; a click applies one again.
-private struct StatusPanelRecent: View {
-  let display: WallpaperDisplayTarget
-  @Environment(StatusPanelController.self) private var controller
-
-  var body: some View {
-    VStack(alignment: .leading, spacing: 4) {
-      StatusPanelCaption(text: Text("Recently used"))
-      ForEach(controller.panel.recent) { wallpaper in
-        StatusPanelRecentRow(display: display, wallpaper: wallpaper)
-      }
-    }
-  }
-}
-
-private struct StatusPanelRecentRow: View {
-  let display: WallpaperDisplayTarget
-  let wallpaper: StatusPanelModel.Wallpaper
-
-  @Environment(StatusPanelController.self) private var controller
-  @Environment(\.panelTheme) private var theme
-  @State private var isHovering = false
-
-  var body: some View {
-    let key = controller.key("apply", id: wallpaper.id)
-    Button {
-      controller.launch(key) { try await controller.apply(wallpaper.id, on: display) }
-    } label: {
-      HStack(spacing: 8) {
-        NowPlayingCover(source: controller.cover(for: wallpaper), width: 34, height: 22, cornerRadius: 4) {
-          StatusPanelPreview(wallpaper: wallpaper, isHovering: isHovering)
-        }
-        Text(verbatim: wallpaper.title)
-          .font(.system(size: 12))
-          .foregroundStyle(theme.surface.text.color)
-          .lineLimit(1)
-          .truncationMode(.tail)
-        Spacer(minLength: 0)
-      }
-      .padding(.horizontal, 4)
-      .padding(.vertical, 2)
-      .background(
-        isHovering ? theme.surface.selected.color : .clear,
-        in: RoundedRectangle(cornerRadius: 6, style: .continuous)
-      )
-      .contentShape(Rectangle())
-    }
-    .buttonStyle(.plain)
-    .disabled(controller.isBusy(key))
-    .onHover { isHovering = $0 }
-    .accessibilityLabel(Text(verbatim: wallpaper.title))
-  }
-}
-
-/// What this app draws now, as Settings › Performance › Energy use measures it, while the panel is
-/// open. Its own view, so a reading every two seconds redraws only this row.
+/// What this app draws now, as Settings › Performance › Energy use measures it, while More
+/// options is open. Its own view, so a reading every two seconds redraws only this row.
 private struct StatusPanelEnergy: View {
   @Environment(StatusPanelController.self) private var controller
   @Environment(\.panelTheme) private var theme
@@ -845,8 +877,8 @@ private struct StatusPanelEnergy: View {
     VStack(alignment: .leading, spacing: 4) {
       if let energy = controller.energy { StatusPanelEnergyReading(reading: energy) }
       if let rate = controller.frameRate {
-        HStack(alignment: .firstTextBaseline, spacing: 6) {
-          Text("Wallpaper frame rate")
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+          Text("Wallpaper frame rate").font(.panel(.callout)).frame(maxWidth: .infinity, alignment: .leading)
           switch rate {
           case .unavailable: Text("Unavailable")
           case .measuring: Text("Measuring…")
@@ -862,8 +894,8 @@ private struct StatusPanelEnergy: View {
   }
 }
 
-/// The figure and its grade on one line, a caveat in place of the grade, and the battery share
-/// below. CPU and GPU are in the tooltip and what VoiceOver reads; the row is not announced as it
+/// The figure with its grade's colour on one line; the grade and the battery share, or a caveat in
+/// their place, below. CPU and GPU are in the tooltip and what VoiceOver reads; the row is not announced as it
 /// changes, which would speak every two seconds.
 struct StatusPanelEnergyReading: View {
   let reading: EnergyReadout
@@ -871,43 +903,42 @@ struct StatusPanelEnergyReading: View {
   @Environment(\.panelTheme) private var theme
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 4) {
-      StatusPanelCaption(text: Text("Energy use"))
-      switch reading.status {
-      case .unavailable:
-        Text("Unavailable on this Mac").font(.system(size: 12)).foregroundStyle(theme.surface.onGlass.color)
-      case .measuring:
-        Text("Measuring…").font(.system(size: 12)).foregroundStyle(theme.surface.onGlass.color)
-      case .ready:
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
+    VStack(alignment: .leading, spacing: 2) {
+      HStack(alignment: .firstTextBaseline, spacing: 8) {
+        Text("Energy use")
+          .font(.panel(.callout))
+          .foregroundStyle(theme.surface.text.color)
+          .frame(maxWidth: .infinity, alignment: .leading)
+        switch reading.status {
+        case .unavailable: Text("Unavailable on this Mac")
+        case .measuring: Text("Measuring…")
+        case .ready:
+          if reading.caveats.isEmpty, let level = reading.level {
+            Circle().fill(tint(for: level)).frame(width: 7, height: 7)
+          }
           Text(verbatim: EnergyReadout.milliwatts(reading.totalMilliwatts))
-            .font(.system(size: 15, weight: .semibold).monospacedDigit())
-            .foregroundStyle(theme.surface.text.color)
+            .monospacedDigit()
             .lineLimit(1)
             .fixedSize()
-          if let caveat = reading.caveats.first {
-            Text(verbatim: caveat.title)
-              .font(.system(size: 11.5))
-              .foregroundStyle(theme.surface.onGlass.color)
-              .lineLimit(1)
-              .truncationMode(.tail)
-          } else if let level = reading.level, let title = reading.levelTitle {
-            HStack(spacing: 5) {
-              Circle().fill(tint(for: level)).frame(width: 7, height: 7)
-              Text(verbatim: title).font(.system(size: 11.5, weight: .medium)).lineLimit(1)
-            }
-            .foregroundStyle(theme.surface.onGlass.color)
-          }
-          Spacer(minLength: 0)
-        }
-        if reading.caveats.isEmpty, let share = reading.batteryShareNote {
-          Text(verbatim: share)
-            .font(.system(size: 11.5))
-            .foregroundStyle(theme.surface.onGlass.color)
-            .fixedSize(horizontal: false, vertical: true)
         }
       }
+      if reading.status == .ready {
+        let note = reading.caveats.first?.title
+          ?? [reading.levelTitle, reading.batteryShareNote].compactMap { $0 }.joined(separator: " · ")
+        if !note.isEmpty {
+          // Under the figure it explains: on glass both lines share one ink, so on the left it reads as a title.
+          Text(verbatim: note)
+            .multilineTextAlignment(.trailing)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .trailing)
+        }
+      } else if reading.status == .measuring {
+        // Holds the note's line, so the panel does not grow when the first reading arrives.
+        Text(verbatim: " ")
+      }
     }
+    .font(.panel(.footnote))
+    .foregroundStyle(theme.surface.onGlass.color)
     .frame(maxWidth: .infinity, alignment: .leading)
     .help(reading.summary)
     .accessibilityElement(children: .ignore)
@@ -934,16 +965,17 @@ private struct StatusPanelFooter: View {
       Button {
         controller.openControlPanel()
       } label: {
-        Label("Control Panel", systemImage: "macwindow")
+        Text("Open WallpaperMachine").frame(maxWidth: .infinity)
       }
       .accessibilityIdentifier("status-panel-control-panel")
       Button {
         controller.openSettings()
       } label: {
-        Label("Settings", systemImage: "gearshape")
+        Image(systemName: "gearshape")
       }
+      .help(L("Settings"))
+      .accessibilityLabel(Text("Settings"))
       .accessibilityIdentifier("status-panel-settings")
-      Spacer(minLength: 4)
       Button {
         controller.quit()
       } label: {
@@ -1018,7 +1050,7 @@ extension StatusPanelModel.Panel {
 
   /// The line under the title: the wallpaper's kind and what holds it, or what to do with an empty
   /// display: pick from the switcher below, or, with nothing in it to pick, find one in the
-  /// Control Panel, which the footer opens.
+  /// control panel, which the footer opens.
   @MainActor var stateLine: String {
     let status: String =
       switch state {
@@ -1026,7 +1058,7 @@ extension StatusPanelModel.Panel {
       case .switching: L("Changing wallpaper…")
       case .empty:
         strip.isEmpty
-          ? L("Open the Control Panel to find a wallpaper and apply it.")
+          ? L("Open WallpaperMachine to find a wallpaper and apply it.")
           : L("Choose a wallpaper below to show it here.")
       case .paused: L("Playback paused")
       case .held(let hold): hold.text

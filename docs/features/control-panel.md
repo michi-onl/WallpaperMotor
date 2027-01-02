@@ -661,7 +661,7 @@ value that waits. A preset's **Apply** is a plain button.
 The inspector's card titles (**Compatibility check**, **Wallpaper properties**, **Displays**)
 are group headings at the size of a Settings group's title, and an author's property group
 heading matches them; a display's own card inside **Displays** keeps its label size, and a
-page's own title and the menu bar panel's small capitals are other roles and keep their sizes.
+page's own title and Now Playing's small capitals are other roles and keep their sizes.
 
 The Installed, Steam Workshop and pixiv inspectors share one set of plain buttons and links. A
 plain button (**Revert**, a preset's **Apply**, **Cancel**, **Choose…**, pixiv's **Pause
@@ -896,12 +896,12 @@ have separate recovery actions. A button can retry only the display, assignment 
 event it described when it appeared. The panel also shows a warning if a video
 continues without sound. The controls below follow the selected display.
 
-- The display's wallpaper has a 16∶9 preview, title, kind and state line. Hover
-  over the state line or use VoiceOver for the playback explanation, active rule,
+- The display's wallpaper has a 16∶9 preview with its title, kind and state line on a dark
+  scrim. Hover over the state line or use VoiceOver for the playback explanation, active rule,
   playlist hold and next change when available. Clicking the
-  16:9 artwork or title closes the popover, opens the Control Panel with that display targeted,
+  picture closes the popover, opens the Control Panel with that display targeted,
   opens the inspector, and selects the wallpaper. When the display runs a rotating playlist or
-  **Day and night**, a compact badge below the state line names it (`repeat` / `shuffle` /
+  **Day and night**, a compact badge in the picture's top corner names it (`repeat` / `shuffle` /
   `sunrise`, plus **Playlist paused** when held). Click the badge to pause, resume or stop that
   display's playlist, or choose any saved playlist, including smart playlists and schedules.
   When the display has no active playlist, **Saved playlists** opens the same picker if any
@@ -911,65 +911,69 @@ continues without sound. The controls below follow the selected display.
   priority. A [disconnected library drive](library-location.md#a-drive-that-is-not-connected)
   or an active playback rule explains why a screen is unavailable. An
   empty display says **Nothing on this display**, and its line says to choose a wallpaper from
-  the switcher below or, with nothing in the switcher, to open the Control Panel to find one and
-  apply it. The heart adds the wallpaper to the favorites
+  the switcher below or, with nothing in the switcher, to open WallpaperMachine to find one and
+  apply it. The heart in the other top corner adds the wallpaper to the favorites
   or takes it out: the same favorites as Installed's, and an open control panel shows the change
   at once.
-- **Previous wallpaper**, play/pause, **Next wallpaper** and **Random wallpaper**: the commands
-  of that display's items in the menu, run the same way, so they take the display's turn in the
-  command queue, and a failure shows under the panel and at the foot of the menu. Play/pause acts
-  on every display, as the menu's does.
-- The wallpaper's own sound: a mute button and a **Volume** slider, the inspector's **Mute this
-  wallpaper** and **Volume** defaults, saved when the slider is let go or moved by a key.
+- **Previous**, play/pause, **Next** and **Random**, each with its name under the symbol: the
+  commands of that display's items in the menu, run the same way, so they take the display's turn
+  in the command queue, and a failure shows under the panel and at the foot of the menu. Play/pause
+  acts on every display, as the menu's does, so it reads **Pause all** and **Resume all** while
+  there are several.
+- The wallpaper's own sound, in one row: a mute button and a volume slider, the inspector's **Mute
+  this wallpaper** and **Volume** defaults, saved when the slider is let go or moved by a key.
   Displays with their own sound choices keep them; the controls' help points to
-  **Settings → Displays** to adjust those. A **Mute All** switch below the slider turns global
-  mute on or off directly from the popover; while **Mute All** is on, the wallpaper's own mute
-  button and slider lock and the note says why. An open control panel's inspector showing
-  another wallpaper keeps its options, and a drag on them goes on.
-- For a scene or a video, how it is drawn on that display, in a row shaped like the sound's: a
-  glyph button opens the **Scaling mode** menu with the inspector's modes (**Original size**,
-  **Stretch**, **Fit**, **Fit with blurred backdrop**, **Fill**, **Fill with blurred
-  backdrop**), saved at once, and beside it the **Scale percentage** slider from 10% to 100%
-  ([scale factor](wallpaper-properties.md#properties)) under the mode's name, applied when the
-  thumb is let go or moved by a key. Like Settings → Displays, the slider saves only
-  the requested field. Other edits in the inspector stay pending. A conflicting scale
-  draft asks you to Apply or Revert first. A factor above 1 holds the thumb at 100%
-  and its readout says the factor's own percentage; letting the thumb go there changes nothing.
-  Both controls show the value last chosen until it is saved, so a quick second choice is never
-  dropped, and the change goes to that display only, even when another display shows the same
-  wallpaper. If the display shows another wallpaper by the time the change runs, it is refused
-  under the panel. A web page always fills its window, so a web wallpaper has neither control.
-  As with the sound, an open inspector showing another wallpaper keeps its options.
-- A quick switcher of eight wallpapers that can play (supported and not held back after a
-  crash), under **Favorites**, or **All wallpapers** when no favorite other than the shown one
-  can play. The shown wallpaper is always first and ringed; the others are shuffled. **Show
+  **Settings → Displays** to adjust those. The **Mute all wallpapers** switch under
+  them turns global mute on or off; while it is on, both lock and the slider's help says why. An open
+  control panel's inspector showing another wallpaper keeps its options, and a drag on them goes on.
+- A quick switcher of eight wallpapers with three tabs: **Favorites**, **Recent** (the ones used on
+  the display most recently, newest first, other than the one it showed) and **Library**. Favorites
+  and Library hold wallpapers that can play (supported and not held back after a crash). Each
+  opening starts on Favorites, or on Library when no favorite other than the shown one can play; a
+  tab you choose stays until the panel closes, and an empty one says how to fill it. In those two
+  tabs the shown wallpaper is always first and ringed; the others are shuffled. **Show
   other wallpapers** draws eight others, and each opening of the panel draws ones the last did
   not show while there are enough. A click applies the wallpaper to the display; the tiles and
-  their caption stay until the next draw, even when the click changes the pool a draw takes, and
+  the tab stay until the next draw, even when the click changes the pool a draw takes, and
   **Show other wallpapers** then draws from that pool.
-- **Recently used**: the four wallpapers used on the display most recently, other than the one
-  it shows; a click applies one again.
-- **Energy use**: what the app draws now, as Settings → Performance measures it
-  ([Energy use](performance.md#energy-use)): the total, its grade or, for a figure a plain video
-  or a busy GPU qualifies, the caveat's title, and the battery share on a Mac with a battery. CPU,
-  GPU and the caveat's note are in its tooltip and what VoiceOver reads; there is no before-and-after
-  comparison. It reads **Measuring…** for the first few seconds unless the menu bar figure was
-  already measuring, and **Unavailable on this Mac** where the kernel's counters cannot be read.
-  **Wallpaper frame rate** below it updates every two seconds for the selected display’s playing
-  wallpaper. For scenes it counts frames the renderer presents to the surface, not the configured
-  limit or the display’s refresh rate. A still scene can read **0 fps**. For WebM and Matroska
-  it uses the video renderer’s total frames minus drops. The rate starts measuring again when
-  you switch displays or wallpapers. Other videos, web wallpapers and sources without a
-  readable counter show **Unavailable** instead of an estimate.
+- **More options**, folded by default and left as you last had it
+  (`WallpaperMachine.statusPanelShowsOptions`), holds what is set rarely:
+  - For a scene or a video, how it is drawn on that display: the **Scaling mode** menu with the
+    inspector's modes (**Original size**, **Stretch**, **Fit**, **Fit with blurred backdrop**,
+    **Fill**, **Fill with blurred backdrop**), saved at once, and the **Scale percentage** slider
+    from 10% to 100% ([scale factor](wallpaper-properties.md#properties)), applied when the
+    thumb is let go or moved by a key. Like Settings → Displays, the slider saves only
+    the requested field. Other edits in the inspector stay pending. A conflicting scale
+    draft asks you to Apply or Revert first. A factor above 1 holds the thumb at 100%
+    and its readout says the factor's own percentage; letting the thumb go there changes nothing.
+    Both controls show the value last chosen until it is saved, so a quick second choice is never
+    dropped, and the change goes to that display only, even when another display shows the same
+    wallpaper. If the display shows another wallpaper by the time the change runs, it is refused
+    under the panel. A web page always fills its window, so a web wallpaper has neither control.
+    As with the sound, an open inspector showing another wallpaper keeps its options.
+  - **Energy use**: what the app draws now, as Settings → Performance measures it
+    ([Energy use](performance.md#energy-use)): the total with its grade's color, and under it the
+    grade and the battery share on a Mac with a battery or, for a figure a plain video
+    or a busy GPU qualifies, the caveat's title. CPU,
+    GPU and the caveat's note are in its tooltip and what VoiceOver reads; there is no before-and-after
+    comparison. It is measured only while **More options** is open. It reads **Measuring…** for the
+    first few seconds unless the menu bar figure was
+    already measuring, and **Unavailable on this Mac** where the kernel's counters cannot be read.
+    **Wallpaper frame rate** below it updates every two seconds for the selected display’s playing
+    wallpaper. For scenes it counts frames the renderer presents to the surface, not the configured
+    limit or the display’s refresh rate. A still scene can read **0 fps**. For WebM and Matroska
+    it uses the video renderer’s total frames minus drops. The rate starts measuring again when
+    you switch displays or wallpapers. Other videos, web wallpapers and sources without a
+    readable counter show **Unavailable** instead of an estimate.
 - An **update row** when a newer app version is waiting. It dismisses the popover and
   opens Sparkle’s offer. It uses the same discovery state as About, without extra polling.
-- **Control Panel**, which opens the window with this display as its target, **Settings** and
-  **Quit WallpaperMachine**.
+- **Open WallpaperMachine**, which opens the control panel with this display as its target, and the
+  **Settings** and **Quit WallpaperMachine** buttons.
 
 An active control panel can offer a once-a-day reminder. Postponing it keeps the menu
 entry available without following you across panel pages.
 
-The 16:9 artwork, quick switcher and **Recently used** show the Installed cover first. If the
+The 16:9 artwork and the quick switcher show the Installed cover first. If the
 wallpaper has a budget-fitting GIF, WebP or APNG preview, it plays over the still while that
 cover is in view. The menu bar player schedules both its frame deadline and delivery of the
 next decoded frame in the main run loop's common modes: a nested tracking loop need not drain

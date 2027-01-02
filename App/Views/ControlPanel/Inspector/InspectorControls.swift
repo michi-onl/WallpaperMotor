@@ -64,11 +64,13 @@ struct InspectorToggleRow: View {
 
 /// A slider that shows the value under the pointer while it is dragged, hands the owner the drag,
 /// the release and each key or VoiceOver step, and goes back to the model's value once the owner's
-/// save has finished (or failed). `header` draws the line above the slider with the value's text.
+/// save has finished (or failed). `header` draws the line above the slider with the value's text, or
+/// what follows the slider on its own line with `isInline`.
 struct DraggableSlider<Header: View>: View {
   let value: Double
   let range: ClosedRange<Double>
   var step: Double?
+  var isInline = false
   let format: (Double) -> String
   let accessibilityLabel: String
   var onDrag: (Double) -> Void = { _ in }
@@ -81,28 +83,39 @@ struct DraggableSlider<Header: View>: View {
 
   var body: some View {
     let shown = live ?? value
-    VStack(alignment: .leading, spacing: 4) {
-      header(format(shown))
-      PanelSlider(
-        value: shown, range: range, step: step, accessibilityLabel: accessibilityLabel,
-        accessibilityValue: format(shown),
-        events: PanelSliderEvents(
-          onDrag: { new in
-            token += 1
-            live = new
-            onDrag(new)
-          },
-          onRelease: { new in
-            token += 1
-            live = new
-            finish(onRelease(new))
-          },
-          onStep: { new in
-            token += 1
-            live = new
-            finish(onStep(new))
-          }))
+    if isInline {
+      HStack(spacing: 8) {
+        slider(shown)
+        header(format(shown))
+      }
+    } else {
+      VStack(alignment: .leading, spacing: 4) {
+        header(format(shown))
+        slider(shown)
+      }
     }
+  }
+
+  private func slider(_ shown: Double) -> some View {
+    PanelSlider(
+      value: shown, range: range, step: step, accessibilityLabel: accessibilityLabel,
+      accessibilityValue: format(shown),
+      events: PanelSliderEvents(
+        onDrag: { new in
+          token += 1
+          live = new
+          onDrag(new)
+        },
+        onRelease: { new in
+          token += 1
+          live = new
+          finish(onRelease(new))
+        },
+        onStep: { new in
+          token += 1
+          live = new
+          finish(onStep(new))
+        }))
   }
 
   /// The slider returns to the model's value once the save has ended, unless another change began.

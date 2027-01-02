@@ -356,11 +356,16 @@ final class StatusPanelModelTests: XCTestCase {
 
     // MARK: Recently used
 
-    func testRecentlyUsedLeavesOutTheShownWallpaperAndKeepsTheNewestFour() {
+    func testRecentlyUsedLeavesOutTheShownWallpaperAndKeepsTheirOrder() {
         let shown = input(
             displays: [display("primary", shows: "a", recent: ["a", "b", "c", "d", "e", "f"])],
             library: ["a", "b", "c", "d", "e", "f"])
-        XCTAssertEqual(Model.make(shown, display: nil, strip: []).recent.map(\.id), ["b", "c", "d", "e"])
+        var random = Random(state: 7)
+        let batch = Model.drawStrip(shown, display: nil, from: .recent, avoiding: ["b"], using: &random)
+        XCTAssertEqual(batch, Model.Batch(ids: ["b", "c", "d", "e", "f"], source: .recent),
+                       "newest use first, without the shown wallpaper or one that left the library")
+        XCTAssertFalse(Model.make(
+            shown, display: nil, strip: batch.ids, drawnFrom: batch.source, chosen: .recent).canShowOthers)
     }
 
     // MARK: The quick switcher
@@ -418,6 +423,18 @@ final class StatusPanelModelTests: XCTestCase {
 
         let favorites = input(displays: [display("primary", shows: "w1")], library: ids, favorites: ["w2", "w3"])
         XCTAssertEqual(Model.make(favorites, display: nil, strip: []).stripSource, .favorites)
+    }
+
+    func testAChosenPoolIsKeptEvenWhenItHasNothingToOffer() {
+        let shown = input(displays: [display("primary", shows: "w1")], library: ids, favorites: ["w2"])
+        var random = Random(state: 7)
+        let all = Model.drawStrip(shown, display: nil, from: .all, avoiding: [], using: &random)
+        XCTAssertEqual(all.source, .all)
+        XCTAssertEqual(all.ids.count, Model.stripSize)
+
+        let none = input(displays: [display("primary", shows: "w1")], library: ids)
+        XCTAssertEqual(Model.drawStrip(none, display: nil, from: .favorites, avoiding: [], using: &random),
+                       Model.Batch(ids: [], source: .favorites), "the panel then says how to add a favorite")
     }
 
     func testTheCaptionNamesThePoolTheBatchOnShowCameFrom() {

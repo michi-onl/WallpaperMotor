@@ -187,7 +187,7 @@ A web page always fills its window, so a web wallpaper's card has the field but 
 whose playback can be adjusted. Releasing the thumb or pressing an arrow key saves only
 the scale for that display. Each arrow key step changes the scale by one percent.
 For a scene or video, the [menu bar panel](control-panel.md#menu-bar-panel) offers the same
-slider and **Scaling mode** menu. Its readout shows the actual percentage even above 100%.
+slider and **Scaling mode** menu under **More options**. Its readout shows the actual percentage even above 100%.
 
 Changes to sound, scaling or frame rate in these controls leave pending inspector edits
 intact. If the inspector has an unsaved scale for the same wallpaper on the same display,

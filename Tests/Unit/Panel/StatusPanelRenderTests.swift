@@ -31,9 +31,12 @@ final class StatusPanelRenderTests: PanelTestCase {
   }
 
   private func host(
-    _ source: Source, maxHeight: CGFloat? = nil
-  ) -> (NSHostingView<StatusPanelRoot>, StatusPanelController) {
-    let controller = StatusPanelController(source: source, random: PlaylistPlannerTests.SplitMix(state: 1))
+    _ source: Source, maxHeight: CGFloat? = nil, options: Bool = true
+  ) throws -> (NSHostingView<StatusPanelRoot>, StatusPanelController) {
+    let controller = StatusPanelController(
+      source: source, defaults: try TemporaryDefaults.make(for: self).defaults,
+      random: PlaylistPlannerTests.SplitMix(state: 1))
+    if options { controller.toggleOptions() }
     controller.start()
     addTeardownBlock { @MainActor in
       controller.stop()
@@ -70,27 +73,25 @@ final class StatusPanelRenderTests: PanelTestCase {
   func testVoiceOverFindsEveryControlAndTheDisplayPickerOnlyWithTwoDisplays() throws {
     try pinPanelLanguageToEnglish()
     let playlist = StatusPanelModel.PlaylistBadge(kind: .dayNight)
-    let (two, _) = host(source(input(displays: 2, playlists: ["primary": playlist]), energy: true))
+    let (two, _) = try host(source(input(displays: 2, playlists: ["primary": playlist]), energy: true))
     let elements = AccessibilityElement.everything(in: two)
     for identifier in [
-      "status-panel-displays", "status-panel-artwork", "status-panel-title", "status-panel-playlist",
+      "status-panel-displays", "status-panel-artwork", "status-panel-playlist",
       "status-panel-previous", "status-panel-toggle", "status-panel-next",
       "status-panel-random", "status-panel-favorite", "status-panel-mute", "status-panel-mute-all",
-      "status-panel-scaling-mode", "status-panel-shuffle", "status-panel-energy",
+      "status-panel-source", "status-panel-shuffle", "status-panel-options", "status-panel-scaling-mode",
+      "status-panel-energy",
       "status-panel-control-panel", "status-panel-settings", "status-panel-quit",
     ] {
       XCTAssertTrue(elements.contains { $0.identifier == identifier }, "\(identifier) is reachable")
     }
-    XCTAssertTrue(elements.contains { $0.text == Self.title("w10") }, "Recently used names its wallpapers")
+    XCTAssertTrue(elements.contains { $0.text == Self.title("w10") }, "The switcher names its wallpapers")
     XCTAssertTrue(elements.contains { $0.text == "Quit WallpaperMotor" }, "The icon-only Quit is named")
-    XCTAssertTrue(
-      elements.contains { $0.text == "Volume" },
-      "The Volume label stays visible even while the first volume read is still in flight")
     XCTAssertFalse(
       PanelNSSlider.all(in: two).contains { $0.accessibilityLabel() == "Scale percentage" && $0.isEnabled },
       "Until the scaling is read, no thumb shows a value nobody chose")
 
-    let (one, _) = host(Source(input(displays: 1)))
+    let (one, _) = try host(Source(input(displays: 1)))
     let oneElements = AccessibilityElement.everything(in: one)
     XCTAssertFalse(oneElements.contains { $0.identifier == "status-panel-displays" },
                    "One display needs no picker")
@@ -106,7 +107,7 @@ final class StatusPanelRenderTests: PanelTestCase {
       recovery: .release, startupRevision: nil)
     model.changeByDisplay["primary"] = .init(
       failure: String(repeating: "missed automatic change ", count: 8), retryKey: "rule")
-    let (hosting, controller) = host(Source(model))
+    let (hosting, controller) = try host(Source(model))
     let ids = Set(AccessibilityElement.everything(in: hosting).compactMap(\.identifier))
     XCTAssertTrue(ids.contains("status-panel-recover"))
     XCTAssertTrue(ids.contains("status-panel-retry-automation"))
@@ -121,7 +122,7 @@ final class StatusPanelRenderTests: PanelTestCase {
     var fixture = input(displays: 1)
     fixture.menu.displays[0].wallpaperID = nil
     fixture.savedPlaylists = [.init(id: "rain", name: "**Rain**", playlist: DisplayPlaylist())]
-    let (hosting, _) = host(Source(fixture))
+    let (hosting, _) = try host(Source(fixture))
     let elements = AccessibilityElement.everything(in: hosting)
     let pickers = elements.filter { $0.identifier == "status-panel-playlist" }
     XCTAssertTrue(pickers.contains { $0.role == "AXMenuButton" && $0.value == "Saved playlists" },
@@ -161,7 +162,7 @@ final class StatusPanelRenderTests: PanelTestCase {
 
   func testThreeDisplaysSwitchToTheCompactDisplayMenuWithoutGrowingWider() throws {
     try pinPanelLanguageToEnglish()
-    let (three, controller) = host(Source(input(displays: 3)))
+    let (three, controller) = try host(Source(input(displays: 3)))
     XCTAssertTrue(controller.panel.usesCompactDisplayPicker)
     XCTAssertEqual(three.fittingSize.width, StatusPanelView.width, accuracy: 1)
     let elements = AccessibilityElement.everything(in: three)
@@ -175,7 +176,7 @@ final class StatusPanelRenderTests: PanelTestCase {
   func testShortScreenMaxHeightCapsPopoverWithoutCollapsingAndKeepsFooterReachable() throws {
     try pinPanelLanguageToEnglish()
     let shortCap: CGFloat = 420
-    let (capped, _) = host(
+    let (capped, _) = try host(
       source(input(displays: 3, muted: true, playlists: ["primary": .init(kind: .dayNight)]), energy: true),
       maxHeight: shortCap)
     let cappedSize = capped.fittingSize
@@ -199,7 +200,7 @@ final class StatusPanelRenderTests: PanelTestCase {
       menu: .init(playbackIsCurrent: true, hasActiveWallpapers: false, paused: false,
                   wallpapersMuted: false, displays: [emptyDisplay], canLockScreen: true),
       library: [])
-    let (natural, _) = host(Source(shortInput), maxHeight: 1200)
+    let (natural, _) = try host(Source(shortInput), maxHeight: 1200)
     let naturalSize = natural.fittingSize
     XCTAssertEqual(naturalSize.width, StatusPanelView.width, accuracy: 1)
     XCTAssertGreaterThan(naturalSize.height, 180, "A scrollable status panel must never collapse")
@@ -273,7 +274,7 @@ final class StatusPanelRenderTests: PanelTestCase {
   /// there, its readout giving a zoom's own percentage with the thumb held at the top.
   func testTheScalingRowsShowTheChosenDisplaysModeAndFactorOnceRead() async throws {
     try pinPanelLanguageToEnglish()
-    let (hosting, controller) = host(
+    let (hosting, controller) = try host(
       source(input(displays: 2), energy: false, scaling: .init(mode: .matchBlurred, factor: 1.34)))
     await controller.settled()
     hosting.layoutSubtreeIfNeeded()
@@ -288,13 +289,44 @@ final class StatusPanelRenderTests: PanelTestCase {
     XCTAssertEqual(slider.accessibilityValueDescription(), "134%", "and reads the factor's own percentage")
   }
 
+  func testMuteAllKeepsItsOnePlaceWhateverIsMutedOrFolded() throws {
+    func panel(muted: Bool, options: Bool) throws -> (ids: [String], height: CGFloat) {
+      let (hosting, _) = try host(source(input(displays: 1, muted: muted), energy: true), options: options)
+      let ids = AccessibilityElement.everything(in: hosting).compactMap(\.identifier)
+      return (ids, hosting.fittingSize.height)
+    }
+    for options in [false, true] {
+      let (on, off) = (try panel(muted: true, options: options), try panel(muted: false, options: options))
+      XCTAssertEqual(on.height, off.height, "Muting moves nothing")
+      for ids in [on.ids, off.ids] {
+        let mute = try XCTUnwrap(ids.firstIndex(of: "status-panel-mute-all"))
+        XCTAssertLessThan(mute, try XCTUnwrap(ids.firstIndex(of: "status-panel-source")), "above the switcher")
+        XCTAssertEqual(ids.contains("status-panel-scaling-mode"), options)
+        XCTAssertEqual(ids.contains("status-panel-energy"), options)
+      }
+    }
+  }
+
+  func testTheLockedVolumeSaysWhyWhileEverythingIsMuted() async throws {
+    try pinPanelLanguageToEnglish()
+    for muted in [true, false] {
+      let (hosting, controller) = try host(
+        source(input(displays: 1, muted: muted), energy: false, scaling: .init(mode: .fill, factor: 1)))
+      await controller.settled()
+      hosting.layoutSubtreeIfNeeded()
+      let helps = AccessibilityElement.everything(in: hosting).map(\.help)
+      XCTAssertEqual(
+        helps.contains("Mute all wallpapers is on. Turn it off to change the volume."), muted)
+    }
+  }
+
   /// The Scale percentage slider moves a percent per key and sends each step for the display on
   /// show. A step taken back before the first is saved is sent too, not dropped as a repeat of the
   /// factor the display still has.
   func testTheScaleSliderSendsEachKeyStepEvenOneTakenBackAtOnce() async throws {
     try pinPanelLanguageToEnglish()
     let source = source(input(displays: 2), energy: false, scaling: .init(mode: .fill, factor: 1))
-    let (hosting, controller) = host(source)
+    let (hosting, controller) = try host(source)
     await controller.settled()
     hosting.layoutSubtreeIfNeeded()
     let slider = try XCTUnwrap(
@@ -326,7 +358,7 @@ final class StatusPanelRenderTests: PanelTestCase {
     for language in AppLanguage.supported.map(\.tag) {
       try languages.set(language)
       // The longest scaling mode's name in the menu, once the options are read.
-      let (hosting, controller) = host(
+      let (hosting, controller) = try host(
         source(input(displays: 3, muted: true), energy: true, scaling: .init(mode: .matchBlurred, factor: 0.8)))
       await controller.settled()
       hosting.layoutSubtreeIfNeeded()

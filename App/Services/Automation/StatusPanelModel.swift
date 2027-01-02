@@ -12,6 +12,8 @@ import Foundation
 /// held back after a crash): the favorites, or the whole library when no favorite other than the
 /// shown wallpaper can play. The shown wallpaper is always in it, first; the others are shuffled,
 /// and a new batch takes wallpapers the previous one did not show while there are enough of them.
+/// The user can also choose the pool: the favorites, the whole library, or the wallpapers the
+/// display used recently, which keep their order and leave out the one it shows.
 /// The draw takes its random source, so a test can seed it.
 enum StatusPanelModel {
     /// One installed wallpaper, as much of it as the panel shows.
@@ -132,7 +134,7 @@ enum StatusPanelModel {
 
     /// Where the quick switcher drew its batch from.
     enum StripSource: Equatable, Sendable {
-        case favorites, all
+        case favorites, recent, all
     }
 
     /// A quick-switcher batch, in order, and the pool it was drawn from, which its caption names.
@@ -206,8 +208,6 @@ enum StatusPanelModel {
         /// Whether another batch differs from the one on show: the next draw takes another pool than
         /// the batch came from, or the pool holds a wallpaper the batch does not show.
         var canShowOthers = false
-        /// Wallpapers used on the display before, newest use first, without the one it shows.
-        var recent: [Wallpaper] = []
         var isLibraryEmpty = true
         var update: AppUpdateNotice? = nil
 
@@ -225,7 +225,6 @@ enum StatusPanelModel {
     static let scalingModes: [BridgeScalingMode] = [.none, .stretch, .match, .matchBlurred, .fill, .fillBlurred]
 
     static let stripSize = 8
-    static let recentLimit = 4
     static let compactDisplayPickerThreshold = 3
 
     // MARK: The panel
@@ -244,8 +243,10 @@ enum StatusPanelModel {
     /// switcher showing `strip`: ids that left the library are dropped, nothing is added. Its
     /// caption names `drawnFrom`, the pool the batch came from, so a click that changes what the
     /// display shows does not relabel the tiles still on show; nil names the pool a draw takes now.
+    /// `chosen` is the pool the user picked, if any.
     static func make(
-        _ input: Input, display requested: String?, strip: [String], drawnFrom: StripSource? = nil
+        _ input: Input, display requested: String?, strip: [String], drawnFrom: StripSource? = nil,
+        chosen: StripSource? = nil
     ) -> Panel {
         let installed = Dictionary(input.library.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         var panel = Panel()
@@ -257,7 +258,7 @@ enum StatusPanelModel {
         panel.canTogglePlayback = input.menu.playbackIsCurrent && input.menu.hasActiveWallpapers
         panel.strip = strip.compactMap { installed[$0] }
         let display = Self.display(requested, in: input)
-        let pool = stripPool(input, shown: display?.wallpaperID)
+        let pool = stripPool(input, display: display, from: chosen)
         let showing = Set(panel.strip.map(\.id))
         panel.stripSource = drawnFrom ?? pool.source
         panel.canShowOthers = pool.source != panel.stripSource
@@ -280,10 +281,6 @@ enum StatusPanelModel {
         panel.canPrevious = display.canPrevious
         panel.canNext = display.canNext
         panel.canRandom = display.canRandom
-        panel.recent = Array(display.recent.lazy
-            .filter { $0.id != display.wallpaperID }
-            .compactMap { installed[$0.id] }
-            .prefix(recentLimit))
         return panel
     }
 
@@ -367,24 +364,39 @@ enum StatusPanelModel {
 
     // MARK: The quick switcher
 
-    /// What a batch is drawn from: the favorites that can play, in library order, unless none of
-    /// them is other than `shown`; then every wallpaper that can play.
-    static func stripPool(_ input: Input, shown: String?) -> (source: StripSource, ids: [String]) {
+    /// What a batch is drawn from: the pool the user chose, else the favorites that can play, in
+    /// library order, unless none of them is other than the shown wallpaper; then every wallpaper
+    /// that can play. Recently used holds what the display showed before, newest use first.
+    static func stripPool(
+        _ input: Input, display: StatusMenuModel.Display?, from chosen: StripSource? = nil
+    ) -> (source: StripSource, ids: [String]) {
+        let shown = display?.wallpaperID
+        if chosen == .recent {
+            let installed = Set(input.library.map(\.id))
+            let used = (display?.recent ?? []).map(\.id).filter { $0 != shown && installed.contains($0) }
+            return (.recent, Array(used.prefix(stripSize)))
+        }
         let playable = input.library.filter(\.isPlayable).map(\.id)
         let favorites = playable.filter(input.favorites.contains)
-        if favorites.contains(where: { $0 != shown }) { return (.favorites, favorites) }
+        if chosen == .favorites || (chosen == nil && favorites.contains { $0 != shown }) {
+            return (.favorites, favorites)
+        }
         return (.all, playable)
     }
 
     /// A new batch for the display `requested` names, keeping out the ids of `previous` while
-    /// there are enough others.
+    /// there are enough others. Recently used is its pool as it is, and favorites the user chose
+    /// stay empty while none can play, so the panel can say so.
     static func drawStrip(
-        _ input: Input, display requested: String?, avoiding previous: Set<String>,
-        using generator: inout some RandomNumberGenerator
+        _ input: Input, display requested: String?, from chosen: StripSource? = nil,
+        avoiding previous: Set<String>, using generator: inout some RandomNumberGenerator
     ) -> Batch {
-        let shown = display(requested, in: input)?.wallpaperID
-        let current = shown.flatMap { id in input.library.contains { $0.id == id } ? id : nil }
-        let pool = stripPool(input, shown: shown)
+        let display = display(requested, in: input)
+        let current = display?.wallpaperID.flatMap { id in input.library.contains { $0.id == id } ? id : nil }
+        let pool = stripPool(input, display: display, from: chosen)
+        if pool.source == .recent || (chosen == .favorites && pool.ids.isEmpty) {
+            return Batch(ids: pool.ids, source: pool.source)
+        }
         return Batch(
             ids: batch(pool: pool.ids, current: current, avoiding: previous, using: &generator), source: pool.source)
     }
