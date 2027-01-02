@@ -82,7 +82,7 @@ struct PanelFont: Equatable, Sendable {
   static let caption = PanelFont(11)
   /// The words in a capsule badge.
   static let badge = PanelFont(11, .semibold)
-  /// The small capitals over a title: Now Playing, Playlist, the menu bar panel's groups.
+  /// The small capitals over a title: Now Playing, Playlist.
   static let eyebrow = PanelFont(10, .semibold, isUppercase: true, tracking: 0.4)
   /// The glyph of a mark over a tile's picture.
   static let mark = PanelFont(9.5, .bold)

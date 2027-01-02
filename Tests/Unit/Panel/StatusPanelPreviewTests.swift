@@ -163,7 +163,7 @@ final class StatusPanelPreviewTests: PanelTestCase {
     XCTAssertEqual(retried, Data([1, 2]))
   }
 
-  func testArtworkSwitcherAndRecentShowTheirAnimationsWhileSingleFramesKeepTheirCover() async throws {
+  func testArtworkAndSwitcherShowTheirAnimationsWhileSingleFramesKeepTheirCover() async throws {
     try XCTSkipIf(NSWorkspace.shared.accessibilityDisplayShouldReduceMotion, "Reduce Motion is on for this Mac")
     let (controller, source) = try fixture()
     controller.start()
@@ -183,12 +183,12 @@ final class StatusPanelPreviewTests: PanelTestCase {
     let still = try XCTUnwrap(controller.cover(for: source.input.library[2]))
     try await waitUntil {
       host.layoutSubtreeIfNeeded()
-      return players(in: host).map(\.preparedFrameCount).sorted() == [2, 2, 3, 3]
+      return players(in: host).map(\.preparedFrameCount).sorted() == [2, 2, 3]
         && controller.images.cachedImage(for: still, maxPixelSize: 72) != nil
     }
     let active = players(in: host)
     let advances = PreviewTrackingFixture.frameChanges(in: active) { $0.allSatisfy { $0 >= 2 } }
-    XCTAssertTrue(advances.allSatisfy { $0 >= 2 }, "artwork, switcher and history all keep playing during control tracking")
+    XCTAssertTrue(advances.allSatisfy { $0 >= 2 }, "the artwork and the switcher keep playing during control tracking")
     controller.stop()
     try await waitUntil {
       host.layoutSubtreeIfNeeded()

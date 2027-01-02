@@ -4146,8 +4146,29 @@
     "Choose a wallpaper below to show it here." : {
       "localizations" : {"pt-BR" : {"stringUnit" : {"state" : "translated", "value" : "Escolha um papel de parede abaixo para mostrá-lo aqui."}}, "ko" : {"stringUnit" : {"state" : "translated", "value" : "아래에서 배경화면을 선택하면 여기에 표시됩니다."}}, "ja" : {"stringUnit" : {"state" : "translated", "value" : "下で壁紙を選ぶと、ここに表示されます。"}}, "zh-Hans" : {"stringUnit" : {"state" : "translated", "value" : "在下方选择一张壁纸，它就会显示在这里。"}}, "zh-Hant" : {"stringUnit" : {"state" : "translated", "value" : "在下方選擇一張桌布，它就會顯示在這裡。"}}}
     },
-    "Open the Control Panel to find a wallpaper and apply it." : {
-      "localizations" : {"pt-BR" : {"stringUnit" : {"state" : "translated", "value" : "Abra o Painel de Controle para encontrar um papel de parede e aplicá-lo."}}, "ko" : {"stringUnit" : {"state" : "translated", "value" : "제어판을 열어 배경화면을 찾아 적용하세요."}}, "ja" : {"stringUnit" : {"state" : "translated", "value" : "コントロールパネルを開いて、壁紙を探して適用してください。"}}, "zh-Hans" : {"stringUnit" : {"state" : "translated", "value" : "打开控制面板，找到壁纸并应用它。"}}, "zh-Hant" : {"stringUnit" : {"state" : "translated", "value" : "打開控制面板，找到桌布並套用。"}}}
+    "Previous" : {
+      "localizations" : {"pt-BR" : {"stringUnit" : {"state" : "translated", "value" : "Anterior"}}, "ko" : {"stringUnit" : {"state" : "translated", "value" : "이전"}}, "ja" : {"stringUnit" : {"state" : "translated", "value" : "前へ"}}, "zh-Hans" : {"stringUnit" : {"state" : "translated", "value" : "上一张"}}, "zh-Hant" : {"stringUnit" : {"state" : "translated", "value" : "上一張"}}}
+    },
+    "Next" : {
+      "localizations" : {"pt-BR" : {"stringUnit" : {"state" : "translated", "value" : "Próximo"}}, "ko" : {"stringUnit" : {"state" : "translated", "value" : "다음"}}, "ja" : {"stringUnit" : {"state" : "translated", "value" : "次へ"}}, "zh-Hans" : {"stringUnit" : {"state" : "translated", "value" : "下一张"}}, "zh-Hant" : {"stringUnit" : {"state" : "translated", "value" : "下一張"}}}
+    },
+    "Random" : {
+      "localizations" : {"pt-BR" : {"stringUnit" : {"state" : "translated", "value" : "Aleatório"}}, "ko" : {"stringUnit" : {"state" : "translated", "value" : "무작위"}}, "ja" : {"stringUnit" : {"state" : "translated", "value" : "ランダム"}}, "zh-Hans" : {"stringUnit" : {"state" : "translated", "value" : "随机"}}, "zh-Hant" : {"stringUnit" : {"state" : "translated", "value" : "隨機"}}}
+    },
+    "Resume all" : {
+      "localizations" : {"pt-BR" : {"stringUnit" : {"state" : "translated", "value" : "Retomar todos"}}, "ko" : {"stringUnit" : {"state" : "translated", "value" : "모두 재개"}}, "ja" : {"stringUnit" : {"state" : "translated", "value" : "すべて再開"}}, "zh-Hans" : {"stringUnit" : {"state" : "translated", "value" : "全部继续"}}, "zh-Hant" : {"stringUnit" : {"state" : "translated", "value" : "全部繼續"}}}
+    },
+    "Recent" : {
+      "localizations" : {"pt-BR" : {"stringUnit" : {"state" : "translated", "value" : "Recentes"}}, "ko" : {"stringUnit" : {"state" : "translated", "value" : "최근"}}, "ja" : {"stringUnit" : {"state" : "translated", "value" : "最近"}}, "zh-Hans" : {"stringUnit" : {"state" : "translated", "value" : "最近"}}, "zh-Hant" : {"stringUnit" : {"state" : "translated", "value" : "最近"}}}
+    },
+    "More options" : {
+      "localizations" : {"pt-BR" : {"stringUnit" : {"state" : "translated", "value" : "Mais opções"}}, "ko" : {"stringUnit" : {"state" : "translated", "value" : "추가 옵션"}}, "ja" : {"stringUnit" : {"state" : "translated", "value" : "その他のオプション"}}, "zh-Hans" : {"stringUnit" : {"state" : "translated", "value" : "更多选项"}}, "zh-Hant" : {"stringUnit" : {"state" : "translated", "value" : "更多選項"}}}
+    },
+    "No wallpaper in your library can play." : {
+      "localizations" : {"pt-BR" : {"stringUnit" : {"state" : "translated", "value" : "Nenhum papel de parede da sua biblioteca pode ser reproduzido."}}, "ko" : {"stringUnit" : {"state" : "translated", "value" : "보관함에 재생할 수 있는 배경화면이 없습니다."}}, "ja" : {"stringUnit" : {"state" : "translated", "value" : "ライブラリに再生できる壁紙がありません。"}}, "zh-Hans" : {"stringUnit" : {"state" : "translated", "value" : "壁纸库中没有可以播放的壁纸。"}}, "zh-Hant" : {"stringUnit" : {"state" : "translated", "value" : "桌布庫中沒有可以播放的桌布。"}}}
+    },
+    "Open WallpaperMachine to find a wallpaper and apply it." : {
+      "localizations" : {"pt-BR" : {"stringUnit" : {"state" : "translated", "value" : "Abra o WallpaperMachine para encontrar um papel de parede e aplicá-lo."}}, "ko" : {"stringUnit" : {"state" : "translated", "value" : "WallpaperMachine을 열어 배경화면을 찾아 적용하세요."}}, "ja" : {"stringUnit" : {"state" : "translated", "value" : "WallpaperMachineを開いて、壁紙を探して適用してください。"}}, "zh-Hans" : {"stringUnit" : {"state" : "translated", "value" : "打开 WallpaperMachine，找到壁纸并应用它。"}}, "zh-Hant" : {"stringUnit" : {"state" : "translated", "value" : "打開 WallpaperMachine，找到桌布並套用。"}}}
     },
     "On battery. Wallpapers are paused." : {
       "localizations" : {"pt-BR" : {"stringUnit" : {"state" : "translated", "value" : "Na bateria. Os papéis de parede estão pausados."}}, "ko" : {"stringUnit" : {"state" : "translated", "value" : "배터리를 사용 중입니다. 배경화면이 일시 정지되었습니다."}}, "ja" : {"stringUnit" : {"state" : "translated", "value" : "バッテリー駆動中です。壁紙を一時停止しています。"}}, "zh-Hans" : {"stringUnit" : {"state" : "translated", "value" : "正在使用电池，壁纸已暂停。"}}, "zh-Hant" : {"stringUnit" : {"state" : "translated", "value" : "正在使用電池，桌布已暫停。"}}}
@@ -6422,6 +6443,9 @@
     },
     "Mute all wallpapers" : {
       "localizations" : {"pt-BR" : {"stringUnit" : {"state" : "translated", "value" : "Silenciar todos os papéis de parede"}}, "ko" : {"stringUnit" : {"state" : "translated", "value" : "모든 배경화면 음소거"}}, "ja" : {"stringUnit" : {"state" : "translated", "value" : "すべての壁紙を消音"}}, "zh-Hans" : {"stringUnit" : {"state" : "translated", "value" : "所有壁纸静音"}}, "zh-Hant" : {"stringUnit" : {"state" : "translated", "value" : "所有桌布靜音"}}}
+    },
+    "Mute all wallpapers is on. Turn it off to change the volume." : {
+      "localizations" : {"pt-BR" : {"stringUnit" : {"state" : "translated", "value" : "“Silenciar todos os papéis de parede” está ativado. Desative para alterar o volume."}}, "ko" : {"stringUnit" : {"state" : "translated", "value" : "‘모든 배경화면 음소거’가 켜져 있습니다. 음량을 변경하려면 끄세요."}}, "ja" : {"stringUnit" : {"state" : "translated", "value" : "「すべての壁紙を消音」がオンです。音量を変更するにはオフにしてください。"}}, "zh-Hans" : {"stringUnit" : {"state" : "translated", "value" : "“所有壁纸静音”已开启。关闭后即可更改音量。"}}, "zh-Hant" : {"stringUnit" : {"state" : "translated", "value" : "「所有桌布靜音」已開啟。關閉後即可更改音量。"}}}
     },
     "Silences every wallpaper without changing their saved sound or volume. It works together with the rules below." : {
       "localizations" : {"pt-BR" : {"stringUnit" : {"state" : "translated", "value" : "Silencia todos os papéis de parede sem alterar o som ou o volume salvos de cada um. Funciona em conjunto com as regras abaixo."}}, "ko" : {"stringUnit" : {"state" : "translated", "value" : "저장된 사운드나 음량 설정을 변경하지 않고 모든 배경화면의 소리를 끕니다. 아래 규칙과 함께 작동합니다."}}, "ja" : {"stringUnit" : {"state" : "translated", "value" : "保存されているサウンドや音量の設定は変えずに、すべての壁紙を消音します。下のルールとあわせて機能します。"}}, "zh-Hans" : {"stringUnit" : {"state" : "translated", "value" : "让所有壁纸静音，不更改它们已保存的声音或音量。它与下方的规则共同生效。"}}, "zh-Hant" : {"stringUnit" : {"state" : "translated", "value" : "讓所有桌布靜音，不更改它們已儲存的聲音或音量。它會與下方的規則一併生效。"}}}

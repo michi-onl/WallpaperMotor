@@ -100,10 +100,11 @@ final class StatusPanelControllerTests: PanelTestCase {
 
   private func makeController(
     _ source: Source, previousStrip: [String] = [], center: NotificationCenter = NotificationCenter(),
+    defaults: UserDefaults = ClientPreferences.defaults,
     dismiss: @escaping @MainActor () -> Void = {}
   ) -> StatusPanelController {
     let controller = StatusPanelController(
-      source: source, previousStrip: previousStrip, center: center,
+      source: source, previousStrip: previousStrip, center: center, defaults: defaults,
       random: PlaylistPlannerTests.SplitMix(state: 5), dismiss: dismiss)
     // The controller holds its source weakly, as it does the app; the test keeps it to the end.
     addTeardownBlock { @MainActor in
@@ -857,6 +858,22 @@ final class StatusPanelControllerTests: PanelTestCase {
     XCTAssertEqual(controller.stripIDs.count, StatusPanelModel.stripSize)
   }
 
+  func testTheChosenTabFillsTheSwitcherAndStaysAcrossDisplays() {
+    let source = Source(input(displays: [
+      display("primary", shows: "w1", recent: ["w1", "w20", "w19"]), display("2", shows: "w2", recent: ["w18"]),
+    ]))
+    let controller = makeController(source)
+    controller.start()
+    XCTAssertEqual(controller.panel.stripSource, .all)
+    controller.chooseStripSource(.recent)
+    XCTAssertEqual(controller.stripIDs, ["w20", "w19"])
+    controller.chooseDisplay("2")
+    XCTAssertEqual(controller.stripIDs, ["w18"])
+    controller.chooseStripSource(.favorites)
+    XCTAssertEqual(controller.panel.stripSource, .favorites)
+    XCTAssertEqual(controller.stripIDs, [])
+  }
+
   func testOnlyTheCoversOnShowAreStamped() async throws {
     let root = FileManager.default.temporaryDirectory.appendingPathComponent("status-panel-\(UUID().uuidString)")
     addTeardownBlock { try? FileManager.default.removeItem(at: root) }
@@ -869,7 +886,7 @@ final class StatusPanelControllerTests: PanelTestCase {
     controller.start()
     await controller.settled()
 
-    let shown = Set(controller.panel.strip.map(\.id) + controller.panel.recent.map(\.id) + ["w1"])
+    let shown = Set(controller.panel.strip.map(\.id) + ["w1"])
     XCTAssertEqual(Set(controller.coverStamps.keys), shown, "The panel never stamps the whole library")
     XCTAssertNotNil(controller.panel.wallpaper.flatMap(controller.cover(for:)))
   }
@@ -992,7 +1009,7 @@ final class StatusPanelControllerTests: PanelTestCase {
 
   // MARK: Energy use
 
-  func testFrameRateFollowsTheSelectedPlayingSceneAndResetsOnSwitchesAndPauses() async {
+  func testFrameRateFollowsTheSelectedPlayingSceneAndResetsOnSwitchesAndPauses() async throws {
     let source = Source(input(displays: [display("primary", shows: "w1"), display("8", shows: "w2")]))
     source.input.menu.displays[0].physicalID = 7
     source.input.menu.displays[1].physicalID = 8
@@ -1007,7 +1024,9 @@ final class StatusPanelControllerTests: PanelTestCase {
         return wallpaper.kind == .scene ? .init(generation: 1, frames: 100) : nil
       })
     let center = NotificationCenter()
-    let controller = makeController(source, center: center)
+    let controller = makeController(
+      source, center: center, defaults: try TemporaryDefaults.make(for: self).defaults)
+    controller.toggleOptions()
     controller.start()
     await source.energy?.frameRead?.value
     XCTAssertEqual(reads, [.init(displayID: 7, wallpaperID: "w1", kind: .scene)])
@@ -1042,20 +1061,23 @@ final class StatusPanelControllerTests: PanelTestCase {
     XCTAssertNil(controller.frameRate)
   }
 
-  /// The panel's Energy use row measures from opening to closing at the panel's pace, and a panel
-  /// without a meter has no row.
-  func testTheEnergyRowMeasuresOnlyWhileThePanelIsOpen() {
+  /// The Energy use row measures at the panel's pace only while More options is open, which the
+  /// next opening remembers, and a panel without a meter has no row.
+  func testTheEnergyRowMeasuresOnlyWhileMoreOptionsIsOpen() throws {
+    let defaults = try TemporaryDefaults.make(for: self).defaults
     let source = Source(input())
     let monitor = EnergyUsageMonitor(source: nil)
     let meter = MenuBarEnergyMeter(monitor: monitor, showsInMenuBar: false)
     source.energy = meter
-    let controller = makeController(source)
+    let controller = makeController(source, defaults: defaults)
     XCTAssertFalse(controller.hasEnergy)
-    XCTAssertFalse(meter.isPanelOpen)
 
     controller.start()
+    XCTAssertFalse(meter.isPanelOpen, "Nothing is measured while nobody can see it")
+    controller.toggleOptions()
     XCTAssertTrue(controller.hasEnergy)
     XCTAssertTrue(meter.isPanelOpen)
+    XCTAssertTrue(makeController(source, defaults: defaults).showsOptions, "The next opening remembers it")
     XCTAssertEqual(controller.energy?.status, .unavailable, "Without the kernel interface the row says so")
 
     controller.stop()

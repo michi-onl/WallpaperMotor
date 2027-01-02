@@ -57,6 +57,8 @@ final class StatusPanelController {
   private(set) var stripIDs: [String] = []
   /// The display the panel acts on.
   private(set) var displayID: String?
+  /// Whether More options is open: remembered between openings. The panel measures energy only then.
+  private(set) var showsOptions: Bool
 
   let images: PanelImagePipeline
   let previews: StatusPanelPreviews
@@ -87,6 +89,10 @@ final class StatusPanelController {
   @ObservationIgnored private var stripDisplayID: String?
   /// The pool the batch on show was drawn from, which its caption names until the next draw.
   @ObservationIgnored private var stripSource: StatusPanelModel.StripSource?
+  /// The pool the user picked in this opening; nil lets the model choose.
+  @ObservationIgnored private var chosenSource: StatusPanelModel.StripSource?
+  @ObservationIgnored private let defaults: UserDefaults
+  static let showsOptionsKey = "WallpaperMachine.statusPanelShowsOptions"
   @ObservationIgnored private var observers: [NSObjectProtocol] = []
   /// Moves with every refresh and with `stop()`, so a change seen by an older observation does
   /// nothing.
@@ -112,7 +118,7 @@ final class StatusPanelController {
     source: any StatusPanelSource, display: String? = nil, previousStrip: [String] = [],
     coverDisplayScale: CGFloat = 2,
     images: PanelImagePipeline? = nil, covers: LibraryCoverStamps? = nil,
-    center: NotificationCenter = .default,
+    center: NotificationCenter = .default, defaults: UserDefaults = ClientPreferences.defaults,
     random: any RandomNumberGenerator = SystemRandomNumberGenerator(),
     dismiss: @escaping @MainActor () -> Void = {}
   ) {
@@ -125,6 +131,8 @@ final class StatusPanelController {
     previews = StatusPanelPreviews(load: images.animation(for:))
     self.covers = covers ?? LibraryCoverStamps()
     self.center = center
+    self.defaults = defaults
+    showsOptions = defaults.bool(forKey: Self.showsOptionsKey)
     dice = Dice(base: random)
     self.dismiss = dismiss
   }
@@ -168,7 +176,7 @@ final class StatusPanelController {
     energyMeter = nil
   }
 
-  /// Whether the panel has an Energy use row; unlike `energy`, it does not change with each reading.
+  /// Whether More options has an Energy use row; unlike `energy`, it does not change with each reading.
   var hasEnergy: Bool { energyMeter != nil }
 
   /// What the Energy use row shows, nil without a meter. Reading it inside a view follows the
@@ -220,16 +228,17 @@ final class StatusPanelController {
 
   private func rebuild() {
     guard let input else { return }
-    let next = StatusPanelModel.make(input, display: displayID, strip: stripIDs, drawnFrom: stripSource)
+    let next = StatusPanelModel.make(input, display: displayID, strip: stripIDs, drawnFrom: stripSource, chosen: chosenSource)
     if next != panel { panel = next }
-    energyMeter?.setPanelOpen(true, wallpaper: playingWallpaper)
+    energyMeter?.setPanelOpen(showsOptions, wallpaper: playingWallpaper)
     readCovers(revision: input.libraryRevision)
     readOptions(revision: input.snapshotRevision)
   }
 
   private func drawStrip(avoiding previous: [String]) {
     guard let input else { return }
-    let batch = StatusPanelModel.drawStrip(input, display: displayID, avoiding: Set(previous), using: &dice)
+    let batch = StatusPanelModel.drawStrip(
+      input, display: displayID, from: chosenSource, avoiding: Set(previous), using: &dice)
     stripIDs = batch.ids
     stripSource = batch.source
     stripDisplayID = displayID
@@ -284,7 +293,7 @@ final class StatusPanelController {
   private func readCovers(revision: UInt64) {
     var files: [String: URL] = [:]
     let assigned = input.map { displayWallpapers(in: $0) } ?? [panel.wallpaper].compactMap({ $0 })
-    for wallpaper in assigned + panel.strip + panel.recent {
+    for wallpaper in assigned + panel.strip {
       if let file = wallpaper.previewFile { files[wallpaper.id] = file }
     }
     let stamps = covers.stamps(for: files, revision: revision)
@@ -455,6 +464,19 @@ final class StatusPanelController {
     guard id != displayID, panel.displays.contains(where: { $0.id == id }) else { return }
     displayID = id
     refresh()
+  }
+
+  /// Fills the quick switcher from `source` until the panel closes.
+  func chooseStripSource(_ source: StatusPanelModel.StripSource) {
+    chosenSource = source
+    drawStrip(avoiding: [])
+    rebuild()
+  }
+
+  func toggleOptions() {
+    showsOptions.toggle()
+    defaults.set(showsOptions, forKey: Self.showsOptionsKey)
+    rebuild()
   }
 
   /// Another batch in the quick switcher, keeping out the one on show while there are enough others.
