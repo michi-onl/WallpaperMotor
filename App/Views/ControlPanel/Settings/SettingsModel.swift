@@ -243,8 +243,9 @@ final class SettingsModel {
 
   /// Whether a control that changes the renderer or a store has to wait.
   ///
-  /// It waits while there is no snapshot, and while a wallpaper is changing or another change is
-  /// running, so a second change is never submitted behind the first. The control whose own change
+  /// It waits while there is no snapshot, and while a wallpaper is changing or another command is
+  /// running. Another setting's change does not hold it: the queue keeps their order, and disabling
+  /// every control for that moment only makes the page flicker. The control whose own change
   /// is the one running stays enabled (its repeat is dropped), so a keyboard user's focus is not
   /// taken away by pressing it. `whileRunning` disables the control for its own change too, for a
   /// button that must not be pressed twice, such as Retry.
@@ -252,7 +253,7 @@ final class SettingsModel {
     if isUnavailable { return true }
     let own = key.map { controller.isBusy(Self.actionKey($0)) } ?? false
     if own { return whileRunning }
-    return controller.isStoreBusy
+    return controller.isStoreBusy && !controller.isChangingSetting
   }
 
   /// Sends `value` for the setting `key`: the control shows it at once, `perform` runs queued, and the

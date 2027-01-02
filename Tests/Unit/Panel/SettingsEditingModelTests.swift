@@ -138,6 +138,30 @@ final class SettingsEditingModelTests: PanelTestCase {
     }
   }
 
+  func testASlowSettingsChangeLeavesTheOtherSettingsUsable() async throws {
+    try await withRecordingPanel { panel, bridge in
+      panel.store.snapshotRevision = 1
+      let controller = panel.controller
+      let settings = controller.settings
+      var release: CheckedContinuation<Void, Never>?
+      bridge.holdLaunchAtLogin = { await withCheckedContinuation { release = $0 } }
+
+      let login = try XCTUnwrap(settings.set(.launchAtLogin, to: true))
+      try await panel.waitUntil { release != nil }
+      XCTAssertTrue(controller.isStoreBusy)
+      XCTAssertFalse(settings.isLocked("wallpapersMuted"), "The other switches do not flash disabled")
+      let mute = try XCTUnwrap(settings.set(.wallpapersMuted, to: true))
+      XCTAssertFalse(controller.playback.wallpapersMuted, "A second change still waits its turn")
+
+      release?.resume()
+      await login.value
+      await mute.value
+      XCTAssertTrue(controller.isSwitchOn(.launchAtLogin))
+      XCTAssertTrue(controller.playback.wallpapersMuted)
+      XCTAssertFalse(controller.isChangingSetting)
+    }
+  }
+
   /// A control reads `isLocked` in its body; it has to be asked again the moment a command starts or
   /// ends, or it would stay enabled behind a wallpaper switch.
   func testAControlThatReadsTheLockIsToldWhenTheMacBecomesBusyAndWhenItIsFree() async throws {

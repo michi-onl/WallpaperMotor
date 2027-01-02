@@ -36,6 +36,8 @@ final class SettingsRecordingBridge: LayoutSnapshotBridge {
   let clearLogsCalls = SettingsCallCounter()
   /// The folder the diagnostic logs are said to live in.
   var logFolder = ""
+  /// Keeps a login item change running until it returns, as a slow ServiceManagement does.
+  var holdLaunchAtLogin: (() async -> Void)?
 
   /// Answers with the setting applied, the way the engine does: a double that returned the old value
   /// could not tell acceptance from a silently dropped change.
@@ -110,6 +112,14 @@ final class SettingsRecordingBridge: LayoutSnapshotBridge {
 
   override func setGlobalColorAdjustments(colors: GlobalColorAdjustments?) async throws -> BridgeSnapshotBundle {
     try await record({ $0.globalColorCalls.append(colors) }) { $0.globalColorAdjustments = colors }
+  }
+
+  override func setLaunchAtLogin(enabled: Bool) async throws -> BridgeDisplayMutationBundle {
+    await holdLaunchAtLogin?()
+    let bundle = try answer { $0.launchAtLoginEnabled = enabled }
+    return BridgeDisplayMutationBundle(
+      app: bundle.app, library: bundle.library, monitorInformation: bundle.monitorInformation,
+      settings: bundle.settings)
   }
 
   override func setVerboseLogging(enabled: Bool) async throws -> BridgeSnapshotBundle {

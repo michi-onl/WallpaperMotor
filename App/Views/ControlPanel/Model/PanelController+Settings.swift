@@ -47,6 +47,8 @@ extension PanelController {
     _ rendering: RenderingSetting? = nil, _ operation: @MainActor () async throws -> Void
   ) async throws {
     try await run(.queued) {
+      isChangingSetting = true
+      defer { isChangingSetting = false }
       try await operation()
       if rendering != nil { energyUsage.settingChanged() }
     }

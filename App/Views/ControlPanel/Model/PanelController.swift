@@ -271,6 +271,8 @@ final class PanelController {
   /// app they changed (macOS's own desktop-click preference, the battery, preferences another surface
   /// writes), so a getter reads this first and a view asks again after `refreshSystemReadings()`.
   var systemReadingsRevision: UInt64 = 0
+  /// True while the running command is a settings change, which leaves the other settings usable.
+  var isChangingSetting = false
   /// The charge of the internal battery, nil on a Mac without one. Read when the controller is made
   /// and by `refreshSystemReadings()`; it is how the low-battery rows know to appear.
   var batteryPercent: Int? = BatteryReading.read()?.percent
