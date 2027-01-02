@@ -39,8 +39,8 @@ from xml.parsers.expat import ExpatError
 
 from lib.paths import EXTENSION, PROJECT_YML, ROOT
 
-APP_IDENTIFIER = "app.wallpapermachine"
-EXTENSION_IDENTIFIER = "app.wallpapermachine.wallpaper-extension"
+APP_IDENTIFIER = "onl.michi.wallpapermotor"
+EXTENSION_IDENTIFIER = "onl.michi.wallpapermotor.wallpaper-extension"
 EXTENSION_POINT = "com.apple.wallpaper"
 URL_SCHEME = "wallpapermachine"
 USAGE_DESCRIPTIONS = ("NSAppleEventsUsageDescription", "NSAudioCaptureUsageDescription")

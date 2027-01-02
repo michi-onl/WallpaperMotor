@@ -52,7 +52,7 @@ class SparkleReleaseTests(unittest.TestCase):
         self.archive = self.root / "WallpaperMachine-1.16.0-arm64.zip"
         self.feed = self.root / "appcast.xml"
         self.info = {
-            "CFBundleIdentifier": "app.wallpapermachine", "CFBundleShortVersionString": TAG[1:],
+            "CFBundleIdentifier": "onl.michi.wallpapermotor", "CFBundleShortVersionString": TAG[1:],
             "CFBundleVersion": BUILD, "LSMinimumSystemVersion": MINIMUM, "SUPublicEDKey": self.public,
             "SUFeedURL": sparkle.FEED_URL, "SURequireSignedFeed": True, "SUVerifyUpdateBeforeExtraction": True,
             "SUEnableAutomaticChecks": False, "SUAllowsAutomaticUpdates": False,

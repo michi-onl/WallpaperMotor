@@ -33,14 +33,14 @@ GET_TASK_ALLOW = "com.apple.security.get-task-allow"
 # Stands in for Packaging/WallpaperMachine.entitlements.
 HOST_ENTITLEMENTS = {APPLE_EVENTS: True, "com.apple.security.device.audio-input": True}
 HOST_INFO = {
-    "CFBundleIdentifier": "app.wallpapermachine",
+    "CFBundleIdentifier": "onl.michi.wallpapermotor",
     "LSMinimumSystemVersion": "15.0",
     "NSAppleEventsUsageDescription": "Asks Music what is playing.",
     "NSAudioCaptureUsageDescription": "Captures system audio on request.",
     "CFBundleURLTypes": [{"CFBundleURLName": "app.wallpapermachine.automation", "CFBundleURLSchemes": ["wallpapermachine"]}],
 }
 EXTENSION_INFO = {
-    "CFBundleIdentifier": "app.wallpapermachine.wallpaper-extension",
+    "CFBundleIdentifier": "onl.michi.wallpapermotor.wallpaper-extension",
     "EXAppExtensionAttributes": {"EXExtensionPointIdentifier": "com.apple.wallpaper"},
 }
 AD_HOC = Signature(adhoc=True, team=None)
@@ -158,7 +158,7 @@ class SyntheticBundleTests(unittest.TestCase):
 
     def test_an_extension_with_another_identifier_fails(self):
         self.extension_info["CFBundleIdentifier"] = "app.wallpapermachine.other"
-        self.assertOneError("app.wallpapermachine.wallpaper-extension")
+        self.assertOneError("onl.michi.wallpapermotor.wallpaper-extension")
 
     # --- the host's Info.plist ----------------------------------------------------
 
@@ -193,7 +193,7 @@ class SyntheticBundleTests(unittest.TestCase):
 
     def test_a_host_with_another_identifier_fails(self):
         self.host_info["CFBundleIdentifier"] = "app.example.other"
-        self.assertOneError("app.wallpapermachine")
+        self.assertOneError("onl.michi.wallpapermotor")
 
     def test_a_sandboxed_host_fails(self):
         self.entitlements[self.app][SANDBOX] = True

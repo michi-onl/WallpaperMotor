@@ -78,7 +78,7 @@ targets:
         embed: true
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.wallpapermachine
+        PRODUCT_BUNDLE_IDENTIFIER: onl.michi.wallpapermotor
         PRODUCT_NAME: WallpaperMachine
         INFOPLIST_FILE: App/Resources/Info.plist
         GENERATE_INFOPLIST_FILE: NO
@@ -128,9 +128,6 @@ targets:
           - -framework OpenGL
           - -framework QuartzCore
           - -framework VideoToolbox
-      configs:
-        Release:
-          WALLPAPER_MACHINE_UPDATE_FEED: https://www.wallpapermachine.app/updates/appcast
   WallpaperMachineExtension:
     type: extensionkit-extension
     platform: macOS
@@ -146,11 +143,11 @@ targets:
       - sdk: WebKit.framework
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.wallpapermachine.wallpaper-extension
+        PRODUCT_BUNDLE_IDENTIFIER: onl.michi.wallpapermotor.wallpaper-extension
         PRODUCT_NAME: WallpaperMachineExtension
         INFOPLIST_FILE: Extension/Info.plist
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: WallpaperMachine Wallpapers
+        INFOPLIST_KEY_CFBundleDisplayName: WallpaperMotor Wallpapers
         MARKETING_VERSION: "1.27.1"
         CURRENT_PROJECT_VERSION: "83"
         ENABLE_APP_SANDBOX: YES

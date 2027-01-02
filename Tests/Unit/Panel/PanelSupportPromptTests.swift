@@ -122,7 +122,7 @@ final class PanelSupportPromptTests: PanelTestCase {
   /// page in every language; either spends the offer.
   func testChoicesOpenTheRepositoryAndTheCollectiveThroughTheInjectedOpener() async throws {
     for (choice, language, destination) in [
-      (SupportPromptChoice.star, "en", "https://github.com/WallpaperMachine/WallpaperMachine"),
+      (SupportPromptChoice.star, "en", "https://github.com/michi-onl/WallpaperMotor"),
       (.sponsor, "en", "https://opencollective.com/mmfoundation"),
       (.sponsor, "zh-Hans", "https://opencollective.com/mmfoundation"),
       (.sponsor, "zh-Hant", "https://opencollective.com/mmfoundation"),
