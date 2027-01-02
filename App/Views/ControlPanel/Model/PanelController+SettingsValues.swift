@@ -152,9 +152,11 @@ extension PanelController {
 
   var aboutInfo: AboutInfo {
     let settings = store.settingsSnapshot
+    // scripts/build.py sets it. Compiled into the Rust bridge, it would rebuild that for every commit.
+    let commit = Bundle.main.object(forInfoDictionaryKey: "WallpaperMachineCommit") as? String ?? ""
     return AboutInfo(
       version: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "",
-      gitRevision: settings.gitSha, bridgeVersion: settings.bridgeVersion,
+      gitRevision: commit.isEmpty ? "Unknown" : commit, bridgeVersion: settings.bridgeVersion,
       coreVersion: settings.coreVersion, shaderVersion: settings.shaderPipelineVersion)
   }
 

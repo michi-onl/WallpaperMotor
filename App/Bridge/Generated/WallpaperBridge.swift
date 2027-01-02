@@ -9293,7 +9293,6 @@ public struct BridgeSettingsSnapshot {
      * Debug-level lines are recorded too; see `set_verbose_logging`.
      */
     public var verboseLogging: Bool
-    public var gitSha: String
     public var bridgeVersion: String
     public var coreVersion: String
     public var shaderPipelineVersion: String
@@ -9440,7 +9439,7 @@ public struct BridgeSettingsSnapshot {
          */launchAtLoginNeedsApproval: Bool, batteryMode: BridgeBatteryMode,
         /**
          * Debug-level lines are recorded too; see `set_verbose_logging`.
-         */verboseLogging: Bool, gitSha: String, bridgeVersion: String, coreVersion: String, shaderPipelineVersion: String, storage: BridgeStorageStatus, videoBackends: [BridgeVideoBackendReport],
+         */verboseLogging: Bool, bridgeVersion: String, coreVersion: String, shaderPipelineVersion: String, storage: BridgeStorageStatus, videoBackends: [BridgeVideoBackendReport],
         /**
          * The saved preference for the scene renderer's static-subgraph caching
          * and copy-pass elimination. On by default. Unlike the video pipeline
@@ -9549,7 +9548,6 @@ public struct BridgeSettingsSnapshot {
         self.launchAtLoginNeedsApproval = launchAtLoginNeedsApproval
         self.batteryMode = batteryMode
         self.verboseLogging = verboseLogging
-        self.gitSha = gitSha
         self.bridgeVersion = bridgeVersion
         self.coreVersion = coreVersion
         self.shaderPipelineVersion = shaderPipelineVersion
@@ -9606,9 +9604,6 @@ extension BridgeSettingsSnapshot: Equatable, Hashable {
             return false
         }
         if lhs.verboseLogging != rhs.verboseLogging {
-            return false
-        }
-        if lhs.gitSha != rhs.gitSha {
             return false
         }
         if lhs.bridgeVersion != rhs.bridgeVersion {
@@ -9720,7 +9715,6 @@ extension BridgeSettingsSnapshot: Equatable, Hashable {
         hasher.combine(launchAtLoginNeedsApproval)
         hasher.combine(batteryMode)
         hasher.combine(verboseLogging)
-        hasher.combine(gitSha)
         hasher.combine(bridgeVersion)
         hasher.combine(coreVersion)
         hasher.combine(shaderPipelineVersion)
@@ -9771,7 +9765,6 @@ public struct FfiConverterTypeBridgeSettingsSnapshot: FfiConverterRustBuffer {
                 launchAtLoginNeedsApproval: FfiConverterBool.read(from: &buf),
                 batteryMode: FfiConverterTypeBridgeBatteryMode.read(from: &buf),
                 verboseLogging: FfiConverterBool.read(from: &buf),
-                gitSha: FfiConverterString.read(from: &buf),
                 bridgeVersion: FfiConverterString.read(from: &buf),
                 coreVersion: FfiConverterString.read(from: &buf),
                 shaderPipelineVersion: FfiConverterString.read(from: &buf),
@@ -9815,7 +9808,6 @@ public struct FfiConverterTypeBridgeSettingsSnapshot: FfiConverterRustBuffer {
         FfiConverterBool.write(value.launchAtLoginNeedsApproval, into: &buf)
         FfiConverterTypeBridgeBatteryMode.write(value.batteryMode, into: &buf)
         FfiConverterBool.write(value.verboseLogging, into: &buf)
-        FfiConverterString.write(value.gitSha, into: &buf)
         FfiConverterString.write(value.bridgeVersion, into: &buf)
         FfiConverterString.write(value.coreVersion, into: &buf)
         FfiConverterString.write(value.shaderPipelineVersion, into: &buf)

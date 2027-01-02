@@ -161,7 +161,6 @@ enum BridgeSnapshotFixtures {
       launchAtLoginNeedsApproval: false,
       batteryMode: batteryMode,
       verboseLogging: false,
-      gitSha: "",
       bridgeVersion: "",
       coreVersion: "",
       shaderPipelineVersion: "",

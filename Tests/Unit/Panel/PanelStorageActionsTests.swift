@@ -214,12 +214,11 @@ final class PanelStorageActionsTests: PanelTestCase {
 
   func testTheAboutInfoCarriesTheBuildFacts() async throws {
     try await withRecordingPanel { panel, _ in
-      panel.store.settingsSnapshot.gitSha = "abc1234"
       panel.store.settingsSnapshot.bridgeVersion = "b1"
       panel.store.settingsSnapshot.coreVersion = "c2"
       panel.store.settingsSnapshot.shaderPipelineVersion = "s3"
       let about = panel.controller.aboutInfo
-      XCTAssertEqual(about.gitRevision, "abc1234")
+      XCTAssertEqual(about.gitRevision, "Unknown", "scripts/test.py stamps no commit")
       XCTAssertEqual([about.bridgeVersion, about.coreVersion, about.shaderVersion], ["b1", "c2", "s3"])
       XCTAssertEqual(
         about.version, Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")

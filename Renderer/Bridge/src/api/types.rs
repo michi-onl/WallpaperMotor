@@ -974,7 +974,6 @@ pub struct BridgeSettingsSnapshot {
     pub battery_mode: BridgeBatteryMode,
     /// Debug-level lines are recorded too; see `set_verbose_logging`.
     pub verbose_logging: bool,
-    pub git_sha: String,
     pub bridge_version: String,
     pub core_version: String,
     pub shader_pipeline_version: String,

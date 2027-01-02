@@ -99,7 +99,6 @@ def build_environment():
     result["CC"] = "/usr/bin/clang"
     result["CXX"] = "/usr/bin/clang++"
     result["MACOSX_DEPLOYMENT_TARGET"] = DEPLOYMENT_TARGET
-    result["GIT_SHORT_COMMIT"] = repository_commit()
     use_ccache(result)
     return result
 
@@ -232,11 +231,11 @@ def main():
     # `--use-cache` skips rewriting the project when `project.yml` has not changed,
     # which keeps Xcode's incremental build state (and `scripts/test.py` agrees).
     run(["xcodegen", "generate", "--use-cache", "--quiet"], env=env, stage="xcodegen")
-    settings = []
+    settings = [f"WALLPAPER_MACHINE_COMMIT={repository_commit()}"]
     if compiled_icon or args.no_app_icon:
         # The asset catalog is still compiled; only the .icon is left out, and with it
         # the app-icon name actool would otherwise look for in the catalog.
-        settings = [f"EXCLUDED_SOURCE_FILE_NAMES={APP_ICON.name}", "ASSETCATALOG_COMPILER_APPICON_NAME="]
+        settings += [f"EXCLUDED_SOURCE_FILE_NAMES={APP_ICON.name}", "ASSETCATALOG_COMPILER_APPICON_NAME="]
     options = []
     if args.compiler_cache:
         cache = args.compiler_cache.resolve()

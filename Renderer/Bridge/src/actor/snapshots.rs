@@ -28,7 +28,6 @@ use crate::{
     user_assets::UserAssetManifest,
 };
 
-const UNKNOWN_GIT_SHA: &str = "Unknown";
 const SHADER_PIPELINE_VERSION: &str = "0.1.0";
 const RUNNING_BACKEND_NATIVE: &str = "native";
 const SCENE_RESOLUTION_CANVAS: &str = "canvas";
@@ -527,10 +526,6 @@ impl BridgeActorState {
             launch_at_login_needs_approval: launch_at_login == LaunchAtLoginStatus::RequiresApproval,
             battery_mode: candidate.power.on_battery.into(),
             verbose_logging: candidate.diagnostics.verbose_logging,
-            git_sha: match option_env!("GIT_SHORT_COMMIT").unwrap_or(env!("WM_FALLBACK_GIT_SHORT_COMMIT")) {
-                value if value.trim().is_empty() => UNKNOWN_GIT_SHA.to_string(),
-                value => value.to_string(),
-            },
             bridge_version: env!("CARGO_PKG_VERSION").to_string(),
             core_version: wallpaper_core::VERSION.to_string(),
             shader_pipeline_version: SHADER_PIPELINE_VERSION.to_string(),

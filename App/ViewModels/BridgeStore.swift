@@ -2137,7 +2137,7 @@ final class BridgeStore {
         let settings = BridgeSettingsSnapshot(
             displays: [], launchAtLoginAvailable: false, launchAtLoginEnabled: false,
             launchAtLoginNeedsApproval: false, batteryMode: .keepRunning, verboseLogging: false,
-            gitSha: "", bridgeVersion: "", coreVersion: "", shaderPipelineVersion: "",
+            bridgeVersion: "", coreVersion: "", shaderPipelineVersion: "",
             storage: BridgeStorageStatus(
                 shaderCacheSizeBytes: 0,
                 logs: BridgeLogStatus(logsRoot: "", activeSession: "", activeFile: "", activeFileSizeBytes: 0)),
