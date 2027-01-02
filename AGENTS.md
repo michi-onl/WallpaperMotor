@@ -8,6 +8,7 @@
   asked. Ask before committing unless local rules opt in.
 - **General fixes:** Fix the general mechanism (never special-case a wallpaper by Workshop ID,
   title, path, or hash) and avoid adding per-frame, memory, or energy overhead.
+- **UI changes:** Read [DESIGN.md](DESIGN.md) before building or changing app UI.
 - **Verify & clean up:** Run `python3 scripts/test.py` (`--python-only` or `--only <Class>` while
   iterating), `scripts/check_rust.py` for Rust, and `scripts/check_renderer.py` for C++/renderer.
   Build Release (`scripts/build.py --configuration Release`) only when asked. Delete this task's

@@ -18,6 +18,7 @@
 | Document | Purpose |
 |---|---|
 | [architecture.md](architecture.md) | Module boundaries and desktop wallpaper window handling |
+| [../DESIGN.md](../DESIGN.md) | Visual design system: color, type, layout and component rules |
 | [repository-layout.md](repository-layout.md) | Generated, vendored and disposable paths |
 | [localization.md](localization.md) | Live language rules and Crowdin workflow |
 | [release.md](release.md) | Release specs, hotfix releases, CI build pipeline |
