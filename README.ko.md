@@ -35,7 +35,7 @@
 <p align="center">
   <a href="#빠른-시작">빠른 시작</a>&ensp;·&ensp;
   <a href="#앱-소개">앱 소개</a>&ensp;·&ensp;
-  <a href="#보안과-투명성">보안과 투명성</a>&ensp;·&ensp;
+  <a href="#개인정보-보호와-보안">개인정보 보호와 보안</a>&ensp;·&ensp;
   <a href="#자주-묻는-질문">자주 묻는 질문</a>&ensp;·&ensp;
   <a href="#오픈-소스와-직접-빌드">직접 빌드하기</a>&ensp;·&ensp;
   <a href="https://www.wallpapermachine.app/guides/">가이드(영문)</a>&ensp;·&ensp;
@@ -95,39 +95,22 @@ nix-darwin을 통한 선언적 설정 방법을 확인할 수 있습니다.
 
 | 기능 | 설명 |
 | --- | --- |
-| [**적용**](docs/features/control-panel.md#selection-versus-apply) | 장면, 동영상, [웹](docs/features/web-wallpapers.md) 배경화면은 목록에서 선택하는 것만으로는 적용되지 않습니다. **배경화면 적용**을 눌러야 데스크탑이 바뀝니다. |
-| [**미리보기**](docs/features/wallpaper-properties.md#live-preview) | 데스크탑을 바꾸기 전에 설치된 장면, 동영상, 웹 배경화면을 별도 창에서 미리 확인합니다. 현재 옵션이 그대로 적용되고, 재생 컨트롤은 따로 있습니다. 슬라이더, 색상, 스위치를 바꾸면 바로 반영됩니다. |
-| [**창작마당**](docs/features/workshop-downloads.md) | 로그인 없이 실시간 Steam 창작마당을 둘러보고, [컬렉션과 작성자별 배경화면](docs/features/workshop-downloads.md#collections-authors-and-subscriptions), 항목의 최신 [댓글](docs/features/workshop-downloads.md#comments)도 볼 수 있습니다. Steam에 로그인하면 내 구독과 즐겨찾기를 보고, 구독하거나 구독을 취소할 수 있습니다. Wallpaper Engine을 보유한 Steam 계정이 있으면 앱 안에서 여러 개를 동시에 다운로드할 수 있습니다. 갖고 있는 배경화면의 [업데이트](docs/features/workshop-downloads.md#updates)는 하루에 한 번 확인하며, 버튼을 눌러 설치합니다. |
-| [**pixiv**](docs/features/pixiv.md) | pixiv 일러스트 랭킹을 둘러보고 태그로 검색합니다. 작품에서 원하는 페이지를 정지 이미지 배경화면으로 저장합니다. pixiv에 로그인하면 회원 전용 작품과, 계정에서 허용한 경우 R-18 작품도 볼 수 있습니다. |
-| [**설정**](docs/features/wallpaper-properties.md#properties) | 제작자가 만든 모든 옵션과 장면·동영상 배경화면용 [Wallpaper Engine 자체의 색상 조정, 이미지 필터, 좌우 반전, 마우스 시차, 재생 속도](docs/features/wallpaper-properties.md#wallpaper-engine-options)를 조절할 수 있고, 변경 사항을 적용하면 저장됩니다. [이름을 붙인 속성 프리셋](docs/features/wallpaper-properties.md#property-presets)으로 여러 버전을 보관하고 내보내거나 가져올 수 있습니다. 설정에서 스위치를 켜면 [편집 내용이 데스크탑에 바로 표시됩니다](docs/features/wallpaper-properties.md#showing-edits-on-the-desktop). |
-| [**음악**](docs/features/audio-response.md) | **오디오 반응**을 켜면 이 기능을 지원하는 배경화면이 Mac에서 재생 중인 오디오에 맞춰 움직입니다. [미디어 연동](docs/features/media-integration.md)은 기본적으로 켜져 있어서, 곡 정보를 표시하는 배경화면에 지금 재생 중인 곡이 나타납니다. |
-| [**재생목록**](docs/features/playlists.md) | 디스플레이마다 모든 배경화면, 즐겨찾기, 전용 목록 또는 [로컬 컬렉션](docs/features/control-panel.md#local-collections)을 정해진 시간마다 또는 Mac 잠금을 해제할 때마다 바꿔 가며 재생합니다. 컬렉션에서 **재생**이나 **임의 재생**을 눌러 시작할 수도 있습니다. 목록 순서 변경, 이름을 붙인 재생 계획 저장, 낮과 밤 배경화면 전환도 지원합니다. 적용에 실패한 항목은 잠시 건너뜁니다. |
-| [**디스플레이**](docs/features/control-panel.md#target-display) | 디스플레이마다 고유한 배경화면을 쓰거나 다른 디스플레이를 미러링하며, 크기 조절, 위치, 프레임률, 음량도 따로 정합니다. [맞춤, 흐린 배경](docs/features/wallpaper-properties.md#fit-with-blurred-backdrop)은 비율이 다른 화면에서도 배경화면 전체를 보여 주고, 남는 가장자리를 검은 여백 대신 흐린 배경화면으로 채웁니다. [배경화면 하나를 모든 디스플레이에 적용하고, 배경화면을 복사하거나 맞바꾸고, 여러 디스플레이 배치를 저장](docs/features/display-layouts.md)할 수 있습니다. 저장한 배치는 설정이나 단축어에서 다시 불러옵니다. |
-| [**배터리**](docs/features/performance.md#playback) | 배터리 사용 중에는 계속 실행하거나, 직접 고른 렌더링 배율과 프레임률로 낮추거나, 일시 정지하거나, 다른 앱으로 작업하는 동안에만 일시 정지합니다. 저전력 모드, Mac 고온 상태, 배터리 부족 시에도 일시 정지 대신 같은 방식으로 화질을 낮출 수 있습니다. 이 기능은 기본적으로 꺼져 있습니다. 나머지 재생 및 화질 설정은 [성능](docs/features/performance.md)에 있습니다. |
-| [**에너지**](docs/features/performance.md#energy-use) | 설정 → 성능에서 앱이 쓰는 전력을 보여 주고, 노트북에서는 시간당 배터리 소모량도 보여 줍니다. 여기서 설정을 바꾸면 변경 전후를 비교합니다. 설치된 배경화면은 측정이 끝나면 각각 에너지 등급이 표시됩니다. |
-| [**네이티브**](docs/features/appearance.md) | 다른 macOS 앱처럼 라이트, 다크, 강조 색상을 따르며, English, [简体中文, 繁體中文, 日本語, 한국어, Português](docs/features/control-panel.md#language)를 지원합니다. |
-| [**가져오기**](docs/features/control-panel.md#downloads-and-import) | 갖고 있는 Wallpaper Engine 폴더나 내 동영상과 사진을 가져옵니다. 보관함이나 Dock 아이콘에 끌어다 놓거나 **가져오기**를 사용하세요. 앱은 파일을 복사하고 원본은 그대로 둡니다. |
-| [**연결된 폴더**](docs/features/linked-folders.md) | 내 배경화면 폴더를 연결하면 폴더에 넣은 배경화면이 보관함에 나타납니다. **삭제 반영**을 켜면 폴더에서 삭제한 파일은 보관함에서도 사라집니다. |
-| [**설정 보관**](docs/features/backup-restore.md#local-backup-and-restore) | 설정과 앱이 보관한 파일을 내보내고, 원하면 배경화면 보관함 전체도 함께 내보냅니다. 복원은 다음 실행 때 적용되며 되돌릴 수 있고, 적용 전에 충돌을 미리 확인합니다. 로그인 정보와 비밀번호는 이 Mac에만 남습니다. |
-| [**외장 드라이브**](docs/features/library-location.md) | 배경화면 보관함과 다운로드를 외장 드라이브나 다른 폴더에 두고, 언제든 이 Mac으로 다시 옮길 수 있습니다. 설정과 Steam 로그인 정보는 이 Mac에 남습니다. |
-| [**이미지 배치**](docs/features/wallpaper-properties.md#image-placement) | 가져온 사진과 저장한 pixiv 페이지의 위치와 크기를 디스플레이마다 따로 조정합니다. 원본 이미지는 바뀌지 않습니다. |
-| [**데스크탑 위젯**](docs/features/desktop-widgets.md) | 어떤 배경화면 위에도 데스크탑에 시계(디지털, 아날로그, 다른 도시의 시간), 날짜(음력 등 다른 달력 체계 포함), 월 달력, 메모, 카운트다운, 인사말, 배터리 잔량, 다음 일출 또는 일몰을 표시하고, 배경화면을 바꿔도 그대로 유지합니다. 미리 만들어진 위젯(큰 시계, 날짜를 곁들인 시계, 세계 시계, 음력 날짜 등)이나 빈 위젯으로 시작합니다. 디스플레이마다 있는 큰 캔버스에서 위젯을 원하는 위치로 드래그하고, 핸들로 크기를 바꾸거나 회전합니다. 선택한 위젯의 설정은 캔버스 옆에 있습니다. 설치된 모든 서체, 기울임꼴, 자간과 대소문자, 단색이나 그라디언트, 외곽선, 글로우, 원하는 색상과 방향의 그림자, 배경 판과 기울기를 고르거나 네온, 유리 같은 완성된 스타일을 적용할 수 있습니다. 시계는 숫자를 세로로 쌓거나 오전/오후를 숨길 수 있고, 문자판에는 숫자나 분 눈금을 표시할 수 있습니다. |
-| [**자동 일시 정지**](docs/architecture.md#desktop-wallpaper-windows-and-private-api-handling) | 가려진 디스플레이의 배경화면은 멈추고, 잠자기나 잠금 상태에서는 모두 일시 정지합니다. [재생 규칙](docs/features/performance.md#playback)으로 다른 앱이 소리를 낼 때, 다른 앱이나 지정한 앱이 맨 앞에 있을 때, 지정한 앱이 실행 중일 때, 배터리가 부족할 때, 저전력 모드일 때, Mac이 고온 상태일 때, 집중 모드 중에, 한동안 키보드나 마우스, 트랙패드 입력이 없을 때도 일시 정지하거나 음소거할 수 있습니다. 디스플레이가 여러 대라면 지금 쓰는 디스플레이만 재생하도록 할 수도 있습니다. 이 규칙은 직접 설정한 일시 정지를 해제하지 않습니다. |
-| [**자동화**](docs/features/automation.md) | 요일과 시간, 일출과 일몰(Mac에서 계산), 라이트/다크 화면 모드에 따라 배경화면을 바꿉니다. [데스크탑마다 다른 배경화면](docs/features/spaces.md)을 쓰거나 집중 모드 동안만 쓸 임시 배경화면이나 재생목록을 정할 수 있습니다. 단축키, 단축어, Siri, Spotlight, 링크로 재생을 제어하고, 모든 배경화면을 음소거하고, 무작위 배경화면을 고르고, 배경화면, 저장된 재생목록, 속성 프리셋을 적용할 수 있습니다. |
-| [**잠금 화면**](docs/features/lock-screen.md) | 장면, 동영상, 웹 및 정지 이미지 배경화면으로 잠금 화면도 움직이게 할 수 있습니다. 실험적 기능이며 기본적으로 꺼져 있습니다. |
-| [**화면 보호기**](docs/features/lock-screen.md#use-wallpaper-as-screen-saver) | 각 디스플레이에 적용된 장면, 동영상, 웹 또는 정지 이미지 배경화면을 화면 보호기로 사용합니다. 잠금 화면 애니메이션과는 별개이며, macOS 26 이상에서 사용 가능한 실험적 기능입니다. |
+| [**창작마당**](docs/features/workshop-downloads.md) | 로그인 없이 둘러보고, 여러 배경화면을 동시에 다운로드하고, 클릭 한 번으로 업데이트합니다. |
+| [**배경화면 옵션**](docs/features/wallpaper-properties.md) | 제작자가 만든 옵션을 바꾸고, 바로 미리 보고, 프리셋으로 저장합니다. |
+| [**재생목록**](docs/features/playlists.md) | 정해진 시간마다 또는 잠금을 해제할 때마다 배경화면을 바꾸거나, 낮과 밤 배경화면을 전환합니다. |
+| [**디스플레이**](docs/features/display-layouts.md) | 디스플레이마다 다른 배경화면을 쓰거나, 다른 디스플레이를 미러링하거나, 여러 디스플레이의 배경화면을 한 세트로 저장합니다. |
+| [**배터리와 일시 정지**](docs/features/performance.md#playback) | 가려진 디스플레이의 배경화면은 자동으로 일시 정지합니다. 배터리 사용 중에는 화질을 낮추거나 일시 정지할 수 있습니다. |
+| [**데스크탑 위젯**](docs/features/desktop-widgets.md) | 어떤 배경화면 위에도 시계, 날짜, 메모, 카운트다운 등을 표시합니다. |
+| [**자동화**](docs/features/automation.md) | 시간, 일출과 일몰, 화면 모드, 집중 모드에 따라 배경화면을 바꾸거나 단축어와 Siri로 제어합니다. |
+| [**내 파일**](docs/features/control-panel.md#downloads-and-import) | 동영상, 사진, Wallpaper Engine 폴더를 가져오거나 [폴더를 연결](docs/features/linked-folders.md)해 새 파일이 보관함에 나타나게 합니다. |
 
-## 보안과 투명성
+[pixiv](docs/features/pixiv.md) 일러스트를 배경화면으로 저장하고, 배경화면이 [음악에 반응](docs/features/audio-response.md)하게 하고,
+[설정을 백업](docs/features/backup-restore.md)할 수도 있습니다. 움직이는 [잠금 화면과 화면 보호기](docs/features/lock-screen.md)는 실험적 기능입니다.
+앱은 English, [简体中文, 繁體中文, 日本語, 한국어, Português](docs/features/control-panel.md#language)를 지원합니다.
+모든 기능은 [문서](docs/README.md)(영문)에서 볼 수 있습니다.
 
-- **오픈 소스.** 앱, 렌더러, 장면 엔진 모두 이 저장소에 GPL-3.0-only로
-  공개되어 있습니다. 비공개 코어도, 유료 기능도 없습니다.
-- **빌드 검증.** 모든 릴리스는 태그된 커밋에서
-  [GitHub Actions](docs/release.md#build-buildyml)로 빌드하고 테스트한 뒤,
-  SHA-256 체크섬, 빌드 출처 증명(build provenance attestation)과 함께 게시합니다.
-  다운로드한 파일이 이 저장소의 워크플로에서 나온 것인지 확인할 수 있습니다.
-  ```sh
-  gh attestation verify WallpaperMachine-*-arm64.dmg --repo WallpaperMachine/WallpaperMachine
-  ```
+## 개인정보 보호와 보안
+
 - **개인정보 보호.** 앱은 창작마당을 쓸 때 Steam에, pixiv를 열 때 pixiv에, 업데이트를 확인할 때
   공식 웹사이트 또는 GitHub에 연결합니다. 또한 몇 대의 Mac에서 쓰이는지 알기 위해 그날 앱을
   실행했다는 [일일 실행 기록](docs/features/telemetry.md#daily-active-count)을 설치 ID 없이
@@ -139,11 +122,13 @@ nix-darwin을 통한 선언적 설정 방법을 확인할 수 있습니다.
 - **서명된 업데이트.** Sparkle은 WallpaperMachine의 업데이트 목록과 설치 파일의 서명을
   확인한 뒤 압축을 풉니다. 공식 웹사이트를 먼저 사용하고 연결이 실패하면 GitHub에서
   다시 시도합니다. [다운로드와 재시작 시점은 직접 선택합니다](docs/features/updates.md).
-- **변경 내역.** 모든 버전은 영어와 简体中文으로 [변경 내역](CHANGELOG.md)에 정리됩니다.
-- **문제 보고.** 배경화면 세부 정보의 **작동하지 않나요? GitHub에 문제 보고**를 누르면
-  내용이 미리 채워진 [이슈](https://github.com/WallpaperMachine/WallpaperMachine/issues)가 열리고,
-  [진단 정보 보고서](docs/features/diagnostics.md)는 공유하기 전에 홈 폴더,
-  Mac 사용자 이름, Steam 계정 이름을 제거합니다.
+- **빌드 검증.** 모든 릴리스는 태그된 커밋에서
+  [GitHub Actions](docs/release.md#build-buildyml)로 빌드하고 테스트한 뒤,
+  SHA-256 체크섬, 빌드 출처 증명(build provenance attestation)과 함께 게시합니다.
+  다운로드한 파일이 이 저장소의 워크플로에서 나온 것인지 확인할 수 있습니다.
+  ```sh
+  gh attestation verify WallpaperMachine-*-arm64.dmg --repo WallpaperMachine/WallpaperMachine
+  ```
 
 ## 아키텍처
 
@@ -159,26 +144,6 @@ nix-darwin을 통한 선언적 설정 방법을 확인할 수 있습니다.
 - 각 파일의 위치: [docs/repository-layout.md](docs/repository-layout.md)(영문)
 
 ## 자주 묻는 질문
-
-<details>
-<summary><b>WallpaperMachine이 뭔가요?</b></summary>
-
-WallpaperMachine은 Wallpaper Engine 배경화면을 위한 네이티브 macOS 클라이언트입니다.
-장면, 동영상, 웹 배경화면을 데스크탑에서 재생하며, Steam 창작마당을 앱 안에서
-둘러보고 다운로드할 수 있습니다.
-
-</details>
-
-<details>
-<summary><b>Mac에서 Wallpaper Engine을 쓸 수 있나요?</b></summary>
-
-Wallpaper Engine 자체는 Windows용입니다. WallpaperMachine은 Wallpaper Engine의 장면, 동영상, 웹 배경화면을
-재생하는 독립 Mac 앱이며, Steam 창작마당도 둘러볼 수 있습니다.
-호환성은 배경화면마다 다릅니다. Wallpaper Engine이나 Valve와는 관련이 없습니다.
-자세한 내용은 [Wallpaper Engine on a Mac](https://www.wallpapermachine.app/guides/wallpaper-engine-on-mac/)(영문)을
-참고하세요.
-
-</details>
 
 <details>
 <summary><b>Wallpaper Engine을 구매해야 하나요?</b></summary>
@@ -216,22 +181,6 @@ Mac 사용자 이름, Steam 계정 이름은 자동으로 가려집니다.
 </details>
 
 <details>
-<summary><b>어떻게 설치하나요?</b></summary>
-
-[최신 릴리스](https://github.com/WallpaperMachine/WallpaperMachine/releases/latest)에서
-서명된 빌드를 무료로 받거나, [Homebrew](https://formulae.brew.sh/cask/wallpapermachine)로
-같은 서명된 디스크 이미지를 설치하거나(`brew install --cask wallpapermachine`),
-[소스에서 직접 빌드](#오픈-소스와-직접-빌드)하세요.
-1.8.2 이후 버전은 Developer ID로 서명되고 Apple의 공증을 받아 바로 열립니다.
-1.8.2 이하 버전은 공증을 받지 않은 빌드라서 macOS는 시스템 설정 → 개인정보 보호 및 보안에서
-**그래도 열기**를 클릭할 때까지 첫 실행을 막습니다.
-[설치 가이드](https://www.wallpapermachine.app/guides/install/)(영문)가 다운로드부터
-시작 가이드까지 안내합니다. 그 후로는 앱이 새 버전을 직접 확인합니다. 메뉴 막대에서 새 버전을
-선택하면 변경 내용을 읽고 설치할 수 있습니다. Homebrew로 설치한 앱도 같은 방식으로 업데이트합니다.
-
-</details>
-
-<details>
 <summary><b>프록시를 사용하나요?</b></summary>
 
 네, macOS 시스템 프록시를 사용합니다. 둘러보기, 미리보기, SteamCMD 다운로드 모두
@@ -240,29 +189,6 @@ Mac 사용자 이름, Steam 계정 이름은 자동으로 가려집니다.
 정합니다. 그래서 전역 모드가 아닐 때 Steam 다운로드가 실패한다면 `steamserver.net`,
 `steamcontent.com`, `steamcommunity.com`, `steampowered.com`이 프록시를 거치도록
 규칙을 추가하세요([자세히](docs/features/workshop-downloads.md#proxies)).
-
-</details>
-
-<details>
-<summary><b>WallpaperMachine은 무료인가요?</b></summary>
-
-네. 서명된 빌드는 무료이고, 소스 코드 전체가 공개되어 있어서 직접 빌드해도 됩니다.
-프로젝트를 후원하고 싶다면 WallpaperMachine을 만드는 MMFoundation을
-[Open Collective](https://opencollective.com/mmfoundation)에서 후원해 주세요.
-웹사이트의 [우선 지원](https://www.wallpapermachine.app/pricing/)은 질문에 먼저 답해 드리는 유료 서비스입니다.
-라이선스를 사는 것은 아니라서, 구매 여부와 상관없이 앱은 똑같습니다.
-두 가지 모두 [SPONSORS.md](SPONSORS.md)(영문)에 설명되어 있습니다.
-
-</details>
-
-<details>
-<summary><b>질문이나 기능 제안은 어디에 하나요?</b></summary>
-
-질문은 [Discussions](https://github.com/WallpaperMachine/WallpaperMachine/discussions/categories/q-a)나
-MMFoundation의 [Discord](https://mmfoundation.dev/discord)에,
-기능 제안은 [기능 요청](https://github.com/WallpaperMachine/WallpaperMachine/issues/new?template=feature_request.yml)에 남겨 주세요.
-배경화면이 이상하게 보인다면 세부 정보의 **작동하지 않나요? GitHub에 문제 보고**로 알릴 수 있습니다.
-보안 문제는 [SECURITY.md](SECURITY.md)(영문)의 안내에 따라 비공개로 제보해 주세요.
 
 </details>
 
@@ -290,22 +216,11 @@ python3 scripts/build.py --configuration Release   # 렌더러, 바인딩, Xcode
 
 ## 문서
 
-아래 문서는 모두 영문입니다.
+전체 문서 목록은 [docs/README.md](docs/README.md)(영문)에, 버전별 변경 사항은 [변경 내역](CHANGELOG.md)에 있습니다.
 
-| 문서 | 내용 |
-| --- | --- |
-| [docs/README.md](docs/README.md) | 기능 문서를 포함한 전체 문서 목록 |
-| [docs/architecture.md](docs/architecture.md) | 런타임 구조와 모듈 경계 |
-| [docs/repository-layout.md](docs/repository-layout.md) | 디렉터리 구조와 새 코드를 둘 위치 |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | 기여 가이드 |
-| [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | 이슈, 토론, 리뷰에서 서로를 대하는 방식 |
-| [SECURITY.md](SECURITY.md) | 취약점을 비공개로 제보하는 방법 |
-| [docs/testing/README.md](docs/testing/README.md) | 테스트 전략, 명령어, 검증 기록 기준 |
-| [docs/release.md](docs/release.md) | 버전 관리, 릴리스 노트, CI 릴리스 파이프라인 |
-| [CHANGELOG.md](CHANGELOG.md) | 공개된 각 버전의 변경 내역 |
-| [LICENSING.md](LICENSING.md) | 라이선스, 코드 출처, 우선 지원, 구성 요소별 라이선스 |
-| [SPONSORS.md](SPONSORS.md) | Open Collective 후원, 우선 지원, 그 밖의 도움 방법 |
-| [AGENTS.md](AGENTS.md) | 이 저장소에서 작업하는 AI 에이전트를 위한 규칙 |
+질문은 [Discussions](https://github.com/WallpaperMachine/WallpaperMachine/discussions/categories/q-a)나
+MMFoundation의 [Discord](https://mmfoundation.dev/discord)에, 기능 제안은 [기능 요청](https://github.com/WallpaperMachine/WallpaperMachine/issues/new?template=feature_request.yml)에 남겨 주세요.
+보안 문제는 [SECURITY.md](SECURITY.md)(영문)의 안내에 따라 비공개로 제보해 주세요.
 
 ## MMFoundation의 다른 앱
 

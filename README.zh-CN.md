@@ -33,7 +33,7 @@
 <p align="center">
   <a href="#快速开始">快速开始</a>&ensp;·&ensp;
   <a href="#应用一览">应用一览</a>&ensp;·&ensp;
-  <a href="#为什么值得信任">为什么值得信任</a>&ensp;·&ensp;
+  <a href="#隐私与安全">隐私与安全</a>&ensp;·&ensp;
   <a href="#常见问题">常见问题</a>&ensp;·&ensp;
   <a href="#开源与自行构建">自行构建</a>&ensp;·&ensp;
   <a href="https://www.wallpapermachine.app/zh/guides/">使用指南</a>&ensp;·&ensp;
@@ -85,39 +85,25 @@ nix-darwin 声明式配置应用的方法。
 
 | 功能 | 作用 |
 | --- | --- |
-| [**应用壁纸**](docs/features/control-panel.md#selection-versus-apply) | 单击场景、视频或[网页](docs/features/web-wallpapers.md)壁纸只是选中它，点按“应用壁纸”才会把它设为桌面。 |
-| [**预览**](docs/features/wallpaper-properties.md#live-preview) | 在单独的窗口中试看已安装的场景、视频或网页壁纸，使用当前选项和独立的播放控制，再决定是否更换桌面。滑块、颜色和开关会随你的调整即时显示。 |
-| [**创意工坊**](docs/features/workshop-downloads.md) | 无需登录即可浏览实时的 Steam 创意工坊，包括[合集和每位作者的壁纸](docs/features/workshop-downloads.md#collections-authors-and-subscriptions)，以及作品最新的[评论](docs/features/workshop-downloads.md#comments)。登录 Steam 后，可以查看你的订阅和收藏，并订阅或取消订阅。使用拥有 Wallpaper Engine 的 Steam 账户，可以在应用内同时下载多张壁纸。已有壁纸的[更新](docs/features/workshop-downloads.md#updates)每天检查一次，一键安装。 |
-| [**pixiv**](docs/features/pixiv.md) | 浏览 pixiv 的插画排行榜，或按标签搜索。作品的任意一页都能保存为静态壁纸。登录 pixiv 后可查看仅限会员的作品，账户允许的话还能查看 R-18 作品。 |
-| [**壁纸选项**](docs/features/wallpaper-properties.md#properties) | 可以调整作者提供的每一个选项，以及场景和视频壁纸的 [Wallpaper Engine 自带色彩调整、图像滤镜、水平翻转、鼠标视差和播放速度](docs/features/wallpaper-properties.md#wallpaper-engine-options)。修改在你应用时保存。[命名的属性预设](docs/features/wallpaper-properties.md#property-presets)可以保留多个版本，并能导出或导入。设置中的一个可选开关能让桌面[在你调整时即时显示这些修改](docs/features/wallpaper-properties.md#showing-edits-on-the-desktop)。 |
-| [**音乐**](docs/features/audio-response.md) | 打开“音频响应”，为声音制作的壁纸就会对 Mac 播放的声音作出反应。“[媒体集成](docs/features/media-integration.md)”默认开启，带音乐显示的壁纸会显示正在播放的歌曲。 |
-| [**播放列表**](docs/features/playlists.md) | 让每台显示器轮流播放全部壁纸、收藏、它自己的列表或一个[本地合集](docs/features/control-panel.md#local-collections)，可按时间间隔更换，也可在每次解锁 Mac 时更换；在合集上点“播放”或“随机”即可一键开始。可以调整列表顺序、保存命名的播放方案，或在白天和夜晚的壁纸之间切换。应用失败的壁纸会被暂时跳过。 |
-| [**显示器**](docs/features/control-panel.md#target-display) | 每台显示器都可以有自己的壁纸，也可以镜像另一台，缩放、位置、帧率和音量各自独立。[适应（模糊背景）](docs/features/wallpaper-properties.md#fit-with-blurred-backdrop)在比例不同的屏幕上完整显示壁纸，空白处用模糊的画面代替黑边。[一次把同一张壁纸应用到所有显示器，复制或交换壁纸，并保存多屏壁纸方案](docs/features/display-layouts.md)，之后可从设置或“快捷指令”恢复各显示器的壁纸选择。 |
-| [**电池**](docs/features/performance.md#playback) | 使用电池时，继续运行、降到你选择的渲染比例和帧率、暂停，或者只在你使用其他应用时暂停。低电量模式、Mac 过热和电量低时，也可以同样降低画质而不是暂停。此功能默认关闭。其他播放与画质选项见[性能](docs/features/performance.md)。 |
-| [**能耗**](docs/features/performance.md#energy-use) | “设置 → 性能”会显示应用消耗的功率；在笔记本电脑上，还会显示它每小时消耗的电量占满电的比例。在那里更改设置，它会对比前后的差异。每张已安装的壁纸在测量后都会有自己的能耗评级。 |
-| [**原生体验**](docs/features/appearance.md) | 跟随 macOS 的浅色或深色外观和你的强调色。界面提供 [English、简体中文、繁體中文、日本語、한국어和 Português](docs/features/control-panel.md#language)。 |
-| [**导入**](docs/features/control-panel.md#downloads-and-import) | 带入你已有的 Wallpaper Engine 文件夹，或你自己的视频和图片。把它们拖到壁纸库或程序坞图标上，或使用“导入”；应用会复制它们，原文件保持不动。 |
-| [**关联文件夹**](docs/features/linked-folders.md) | 关联你自己的壁纸文件夹后，放进去的壁纸会出现在壁纸库中。打开**同步删除**后，从文件夹中删除的壁纸也会从壁纸库中移除。 |
-| [**备份你的设置**](docs/features/backup-restore.md#local-backup-and-restore) | 导出设置和保留的文件，还可以包含整个壁纸库。恢复之前可以预览冲突。恢复在下次启动时执行，并且可以撤回。登录信息和密码只留在这台 Mac 上。 |
-| [**外置硬盘**](docs/features/library-location.md) | 把壁纸库和下载放在外置硬盘或其他文件夹中，随时都能移回这台 Mac。设置和 Steam 登录信息仍留在这台 Mac 上。 |
-| [**图片摆放**](docs/features/wallpaper-properties.md#image-placement) | 在每台显示器上分别拖动、定位和缩放导入的图片和保存的 pixiv 页面，不改动原图。 |
-| [**桌面小组件**](docs/features/desktop-widgets.md) | 在任何壁纸上方显示时钟（数字、指针或其他城市的时间）、日期（也可用农历等其他历法）、月历、便签、倒数日、问候语、电池电量和下一次日出或日落，更换壁纸后依然保留。可以从现成的小组件（大时钟、时钟配日期、世界时钟、农历日期等）或空白小组件开始。在每台显示器的大画布上把小组件拖到想要的位置，拖动手柄调整大小或旋转；所选小组件的设置在画布旁边。样式可选任意已安装的字体、斜体、字间距和大小写，纯色或渐变，描边、发光、任意颜色和方向的阴影、背景底板和倾斜角度，或者直接套用霓虹、玻璃等现成样式。数字时钟可以把数字竖排或去掉上午/下午，表盘可以显示数字或分钟刻度。 |
-| [**自动暂停**](docs/architecture.md#desktop-wallpaper-windows-and-private-api-handling) | 被遮住的显示器会停止播放自己的壁纸，睡眠或锁屏时所有壁纸都会暂停。[播放规则](docs/features/performance.md#playback)还能在其他应用播放声音时、其他应用或你选择的应用位于前台时、你选择的应用正在运行时、电池电量低时、低电量模式下、Mac 过热时、专注模式期间或一段时间没有键盘、鼠标或触控板输入后暂停或静音壁纸。有多台显示器时，还可以只让你正在使用的那台继续播放。这些规则不会取消你自己设置的暂停。 |
-| [**自动化**](docs/features/automation.md) | 按星期和时间、日出日落（在本机计算）或浅色与深色外观更换壁纸。可以为[每个桌面设置不同的壁纸](docs/features/spaces.md)，也可以为专注模式设置临时壁纸或播放列表。键盘快捷键、“快捷指令”、Siri、“聚焦”和链接都能控制播放、让所有壁纸静音、随机选一张壁纸，并应用壁纸、已存播放列表或属性预设。 |
-| [**锁定屏幕**](docs/features/lock-screen.md) | 场景、视频、网页和静态壁纸也能让锁屏动起来。实验性功能，默认关闭。 |
-| [**屏幕保护程序**](docs/features/lock-screen.md#use-wallpaper-as-screen-saver) | 把每台显示器当前应用的场景、视频、网页或静态壁纸用作它的屏幕保护程序。与锁屏动画相互独立；在 macOS 26 及更高版本上为实验性功能。 |
+| [**创意工坊**](docs/features/workshop-downloads.md) | 无需登录即可浏览，可同时下载多张壁纸，并一键更新。 |
+| [**壁纸选项**](docs/features/wallpaper-properties.md) | 调整作者提供的选项，实时预览效果，并保存为预设。 |
+| [**播放列表**](docs/features/playlists.md) | 按时间间隔或在每次解锁时更换壁纸，也可以在白天和夜晚的壁纸之间切换。 |
+| [**显示器**](docs/features/display-layouts.md) | 为每台显示器设置不同的壁纸、镜像另一台显示器，或把多台显示器的壁纸保存为一套方案。 |
+| [**电池与暂停**](docs/features/performance.md#playback) | 显示器被遮住时，它的壁纸会自动暂停。使用电池时，可以降低画质或暂停。 |
+| [**桌面小组件**](docs/features/desktop-widgets.md) | 在任何壁纸上方显示时钟、日期、便签、倒数日等。 |
+| [**自动化**](docs/features/automation.md) | 按时间、日出日落、外观或专注模式更换壁纸，也可以用“快捷指令”和 Siri 控制。 |
+| [**你自己的文件**](docs/features/control-panel.md#downloads-and-import) | 导入视频、图片和 Wallpaper Engine 文件夹，或[关联文件夹](docs/features/linked-folders.md)，让其中的新文件自动出现在壁纸库中。 |
 
-## 为什么值得信任
+应用还可以把 [pixiv](docs/features/pixiv.md) 插画保存为壁纸、让壁纸[随音乐变化](docs/features/audio-response.md)，并[备份你的设置](docs/features/backup-restore.md)。动态[锁定屏幕和屏幕保护程序](docs/features/lock-screen.md)是实验性功能。界面提供 [English、简体中文、繁體中文、日本語、한국어和 Português](docs/features/control-panel.md#language)。全部功能见[文档](docs/README.md)（英文）。
 
-- **开源。** 应用、渲染器和场景引擎都在这个仓库中，以 GPL-3.0-only 许可证发布。没有闭源核心，也没有付费功能。
+## 隐私与安全
+
+- **隐私。** 应用会连接 Steam 以使用创意工坊，在你打开 pixiv 时连接 pixiv，并连接官网（或 GitHub）检查更新。应用每天还会发送一次[使用计数](docs/features/telemetry.md#daily-active-count)，只说明它当天运行过，带有版本号，不带安装 ID，用来统计有多少台 Mac 在用。如果你打开[发送性能数据](docs/features/telemetry.md)，应用每天会发送一份小报告，内容包括加载耗时、帧率、内存和能耗情况，以及应用是否崩溃过。报告还包含你用过的壁纸的创意工坊 ID、你的 Mac 型号、硬件信息和 macOS 版本，以及一个随机安装 ID。报告不包含名称、文件或账户信息，关闭后会删除已发送的数据。登录信息和密码保存在你的 Mac 上。
+- **签名更新。** Sparkle 会验证 WallpaperMachine 的更新列表，并在解压前验证安装包的签名。更新优先从官网下载，GitHub 是备用源；[何时下载、何时重启由你决定](docs/features/updates.md)。
 - **可验证的构建。** 每个版本都由 [GitHub Actions](docs/release.md#build-buildyml) 从打了标签的提交构建并测试，然后附带 SHA-256 校验和与构建来源证明（build provenance attestation）发布。验证下载的文件确实来自本仓库的工作流：
   ```sh
   gh attestation verify WallpaperMachine-*-arm64.dmg --repo WallpaperMachine/WallpaperMachine
   ```
-- **隐私。** 应用会连接 Steam 以使用创意工坊，在你打开 pixiv 时连接 pixiv，并连接官网（或 GitHub）检查更新。应用每天还会发送一次[使用计数](docs/features/telemetry.md#daily-active-count)，只说明它当天运行过，带有版本号，不带安装 ID，用来统计有多少台 Mac 在用。如果你打开[发送性能数据](docs/features/telemetry.md)，应用每天会发送一份小报告，内容包括加载耗时、帧率、内存和能耗情况，以及应用是否崩溃过。报告还包含你用过的壁纸的创意工坊 ID、你的 Mac 型号、硬件信息和 macOS 版本，以及一个随机安装 ID。报告不包含名称、文件或账户信息，关闭后会删除已发送的数据。登录信息和密码保存在你的 Mac 上。
-- **签名更新。** Sparkle 会验证 WallpaperMachine 的更新列表，并在解压前验证安装包的签名。更新优先从官网下载，GitHub 是备用源；[何时下载、何时重启由你决定](docs/features/updates.md)。
-- **更新日志。** [更新日志](CHANGELOG.md)以英文和简体中文记录每一个版本。
-- **问题反馈。** 任意壁纸详情中的**无法正常使用？在 GitHub 上反馈**会打开一个预先填好的 [issue](https://github.com/WallpaperMachine/WallpaperMachine/issues)；[诊断报告](docs/features/diagnostics.md)会在你分享之前移除你的个人文件夹路径、Mac 用户名和 Steam 账户名。
 
 ## 架构
 
@@ -132,20 +118,6 @@ nix-darwin 声明式配置应用的方法。
 各部分如何协作：[docs/architecture.md](docs/architecture.md)。每个文件放在哪里：[docs/repository-layout.md](docs/repository-layout.md)。
 
 ## 常见问题
-
-<details>
-<summary><b>WallpaperMachine 是什么？</b></summary>
-
-WallpaperMachine 是一款面向 Wallpaper Engine 壁纸的原生 macOS 客户端。它在你的桌面上播放场景、视频和网页壁纸，你也可以在应用中浏览 Steam 创意工坊并下载壁纸。
-
-</details>
-
-<details>
-<summary><b>Mac 上能用 Wallpaper Engine 吗？</b></summary>
-
-Wallpaper Engine 本身是为 Windows 打造的。WallpaperMachine 是一款独立的 Mac 应用，可以播放它的场景、视频和网页壁纸，并浏览 Steam 创意工坊。兼容性因壁纸而异。它与 Wallpaper Engine 及 Valve 均无关联。详见[Mac 上的 Wallpaper Engine](https://www.wallpapermachine.app/zh/guides/wallpaper-engine-on-mac/)。
-
-</details>
 
 <details>
 <summary><b>需要购买 Wallpaper Engine 吗？</b></summary>
@@ -169,37 +141,9 @@ WallpaperMachine 为搭载 Apple 芯片（M1 或更新机型）、运行 macOS 1
 </details>
 
 <details>
-<summary><b>如何获取？</b></summary>
-
-签名版可以从 [GitHub 最新发布](https://github.com/WallpaperMachine/WallpaperMachine/releases/latest)免费下载，也可以用 [Homebrew](https://formulae.brew.sh/cask/wallpapermachine) 安装同一个签名磁盘映像（`brew install --cask wallpapermachine`），你还可以[用源代码自行构建](#开源与自行构建)。1.8.2 之后的版本使用 Developer ID 签名并经过 Apple 公证，可以直接打开；1.8.2 及更早的版本未经公证，macOS 会拦下首次启动，直到你在“系统设置 → 隐私与安全性”中点按“仍要打开”。[安装指南](https://www.wallpapermachine.app/zh/guides/install/)会带你从下载一直走到首次使用引导。此后应用会自动检查新版本，你可以从菜单栏查看更新说明，再决定是否安装。用 Homebrew 安装的副本也可以这样更新。
-
-</details>
-
-<details>
 <summary><b>会使用我的代理吗？</b></summary>
 
 会，使用的是 macOS 系统代理：浏览、预览图和 SteamCMD 下载都遵循“系统设置 → 网络 → 详细信息 → 代理”，因此没有单独的设置。规则模式下的代理软件仍按域名分流；如果只有全局模式下 Steam 下载才正常，请把 `steamserver.net`、`steamcontent.com`、`steamcommunity.com` 和 `steampowered.com` 设为走代理（[详细说明](docs/features/workshop-downloads.md#proxies)）。
-
-</details>
-
-<details>
-<summary><b>WallpaperMachine 免费吗？</b></summary>
-
-是的。签名版免费下载，如果你更想自己构建，完整源代码就在这里。想支持这个项目，可以在 [Open Collective](https://opencollective.com/mmfoundation) 上赞助开发 WallpaperMachine 的 MMFoundation。网站上的[优先支持](https://www.wallpapermachine.app/zh/pricing/)是一项付费服务，你的问题会优先得到回复。它不购买任何许可：有没有它，应用都一样。两者的说明见 [SPONSORS.md](SPONSORS.md)（英文）。
-
-</details>
-
-<details>
-<summary><b>购买优先支持时可以用支付宝或微信支付吗？</b></summary>
-
-可以，前提是你从中国 IP 访问网站。结账时提供的支付方式由你的 IP 地址决定，支付宝和微信支付只对中国 IP 显示。如果你正在使用 VPN 或代理，请先关闭再结账。
-
-</details>
-
-<details>
-<summary><b>在哪里提问或提出功能建议？</b></summary>
-
-问题请发到 [Discussions](https://github.com/WallpaperMachine/WallpaperMachine/discussions/categories/q-a) 或 MMFoundation 的 [Discord](https://mmfoundation.dev/discord)，想法请提交[功能建议](https://github.com/WallpaperMachine/WallpaperMachine/issues/new?template=feature_request.yml)，中文即可。壁纸显示不对，请使用它详情中的**无法正常使用？在 GitHub 上反馈**。安全问题请私下报告，见 [SECURITY.md](SECURITY.md)。
 
 </details>
 
@@ -218,22 +162,9 @@ python3 scripts/build.py --configuration Release   # 渲染器、绑定、Xcode 
 
 ## 文档
 
-以下文档均为英文。
+[docs/README.md](docs/README.md)（英文）列出了全部文档，[更新日志](CHANGELOG.md)记录了每个版本的变更，含简体中文。
 
-| 文档 | 用途 |
-| --- | --- |
-| [docs/README.md](docs/README.md) | 全部文档的索引，包括各项功能 |
-| [docs/architecture.md](docs/architecture.md) | 运行时结构与模块边界 |
-| [docs/repository-layout.md](docs/repository-layout.md) | 目录地图，以及新代码该放在哪里 |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | 贡献者工作约定 |
-| [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | 在 issue、讨论和代码审查中如何相处 |
-| [SECURITY.md](SECURITY.md) | 如何私下报告安全漏洞 |
-| [docs/testing/README.md](docs/testing/README.md) | 测试策略、命令与验证记录规范 |
-| [docs/release.md](docs/release.md) | 版本号、发布说明与 CI 发布流程 |
-| [CHANGELOG.md](CHANGELOG.md) | 每个已发布版本的变更，含简体中文 |
-| [LICENSING.md](LICENSING.md) | 许可证、代码来源、优先支持与组件许可证 |
-| [SPONSORS.md](SPONSORS.md) | 在 Open Collective 上赞助、优先支持及其他支持方式 |
-| [AGENTS.md](AGENTS.md) | 在本仓库中工作的 AI 代理须遵守的规则 |
+问题请发到 [Discussions](https://github.com/WallpaperMachine/WallpaperMachine/discussions/categories/q-a) 或 MMFoundation 的 [Discord](https://mmfoundation.dev/discord)，想法请提交[功能建议](https://github.com/WallpaperMachine/WallpaperMachine/issues/new?template=feature_request.yml)，中文即可。安全问题请私下报告，见 [SECURITY.md](SECURITY.md)（英文）。
 
 ## MMFoundation 的另一款应用
 
@@ -292,7 +223,7 @@ WallpaperMachine 是 [MMFoundation](https://mmfoundation.dev/zh/) 的项目。MM
 
 ## 致每一位优先支持用户
 
-选择公开展示的优先支持用户会列在这里和[致谢墙](https://www.wallpapermachine.app/zh/#sponsors)上。以“支持者”名义购买的用户，保留当时承诺给他们的位置。新购买者可以选择出现在致谢墙上；默认关闭，不算在购买内容里。[优先支持](https://www.wallpapermachine.app/zh/pricing/)是一项付费服务，你的问题会优先得到回复；应用及其源代码对所有人始终免费。想赞助这个项目，请看 [SPONSORS.md](SPONSORS.md)（英文）。
+选择公开展示的优先支持用户会列在这里和[致谢墙](https://www.wallpapermachine.app/zh/#sponsors)上。以“支持者”名义购买的用户，保留当时承诺给他们的位置。新购买者可以选择出现在致谢墙上；默认关闭，不算在购买内容里。[优先支持](https://www.wallpapermachine.app/zh/pricing/)是一项付费服务，你的问题会优先得到回复；应用及其源代码对所有人始终免费。从中国 IP 访问网站时，结账可以使用支付宝和微信支付；如果正在使用 VPN 或代理，请先关闭。想赞助这个项目，请看 [SPONSORS.md](SPONSORS.md)（英文）。
 
 <!-- supporters:start: written by scripts/update_sponsors.py from the website's thank-you wall; edits here are overwritten -->
 <p align="center">
