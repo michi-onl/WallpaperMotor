@@ -34,7 +34,7 @@ These changes of mine are already in upstream:
 
 ## How it works
 
-- **One branch per change.** Each starts from upstream's `main`, so any of them can become a pull request there. [motor_branches.txt](../scripts/motor_branches.txt) lists the ones that go into the build.
+- **One branch per change.** Each starts from upstream's `main`, so any of them can become a pull request there. A branch that builds on another one is marked as stacked in the table, and has to wait for that one. [motor_branches.txt](../scripts/motor_branches.txt) lists the ones that go into the build; a second table above shows the other branches on this fork.
 - **Rebuilt, not maintained.** Once a day, [motor.py](../scripts/motor.py) looks for new commits on upstream's `main` or a changed branch. If there is one, it starts again from upstream's `main`, merges every branch, runs the tests and builds the app. The `wallpapermotor` branch only moves if all of that passes, and its history is replaced each time it is pushed here, so don't base work on it.
 - **Conflicts are solved once.** Git remembers how I resolved a conflict and does the same in the next rebuild.
 - **Its own identity.** The app has its own name and bundle ID, and upstream's update feed is removed, so an official update can't replace it. It still uses the same wallpaper library as the official app. The first install backs that library up and copies the settings over.

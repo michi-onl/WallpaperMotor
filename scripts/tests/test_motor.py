@@ -1,5 +1,6 @@
 """`motor.merge`: branches land on the base ref, merged ones are named, and a conflict leaves no half-merged tree.
-`motor.changes`: the README names every branch with its pull request."""
+`motor.changes`: the README names every branch with its pull request and the branch it is stacked on, and
+the fork's branches that are not in the build."""
 from pathlib import Path
 import sys
 import tempfile
@@ -84,6 +85,45 @@ class MergeTests(unittest.TestCase):
         self.assertIn("| [#3](https://pr/3), closed |", rows["closed"])
         self.assertIn("| [#2](https://pr/2), merged |", rows["merged"])
         self.assertTrue(text.endswith("already in upstream:\n\n- feat: old ([#1](https://pr/1))"))
+
+    def test_the_readme_names_the_closest_branch_that_another_is_stacked_on(self):
+        self.branch("landed", "landed", "Landed")
+        self.git("update-ref", "refs/remotes/origin/main", "landed")
+        self.git("branch", "--force", "base", "landed")
+        self.branch("bottom", "bottom", "Bottom")
+        for name in ("middle", "top"):
+            self.git("checkout", "--quiet", "-b", name)
+            self.commit(name, name.title())
+        self.branch("alone", "alone", "Alone")
+        text = motor.changes("origin/main", ["landed", "top", "bottom", "middle", "alone"], [], root=self.root)
+        rows = {row.split("`")[1]: row for row in text.splitlines() if "`" in row}
+        self.assertIn(f"| Top | [`top`]({motor.FORK}/compare/middle...top), stacked on `middle` |", rows["top"])
+        self.assertIn(f"| Middle | [`middle`]({motor.FORK}/compare/bottom...middle), stacked on `bottom` |", rows["middle"])
+        for name in ("landed", "bottom", "alone"):
+            self.assertIn(f"/compare/main...{name}) |", rows[name])
+
+    def test_the_readme_lists_the_forks_other_branches_apart(self):
+        self.git("update-ref", "refs/remotes/origin/main", "base")
+        for name in ("listed", "landed", "draft"):
+            self.branch(name, name, name.title())
+        self.git("checkout", "--quiet", "-b", "draft-more")
+        self.commit("more", "More")
+        self.git("checkout", "--quiet", "--orphan", "files")
+        self.commit("picture", "Picture")
+        self.branch("local", "local", "Local")
+        for name in ("base", "listed", "landed", "draft", "draft-more", "files"):
+            self.git("update-ref", f"refs/remotes/fork/{name}", name)
+        for name in (motor.PRODUCT, motor.IDENTITY):
+            self.git("update-ref", f"refs/remotes/fork/{name}", "listed")
+        self.git("branch", "--delete", "--force", "draft")
+        pulls = [{"number": 1, "title": "feat: landed", "html_url": "https://pr/1", "state": "closed",
+                  "merged_at": "2027-01-01", "head": {"label": f"{motor.OWNER}:landed"}}]
+        text = motor.changes("origin/main", ["listed"], pulls, root=self.root)
+        build, others = text.split("These branches are not in the build:")
+        self.assertIn("| Listed |", build)
+        self.assertEqual([row.split("`")[1] for row in others.splitlines() if "`" in row], ["draft", "draft-more"])
+        self.assertIn(f"| More | [`draft-more`]({motor.FORK}/compare/draft...draft-more), stacked on `draft` |", others)
+        self.assertIn("- feat: landed", others)
 
 
 if __name__ == "__main__":

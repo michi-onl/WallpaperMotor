@@ -131,26 +131,63 @@ def own_pulls():
         page += 1
 
 
+def contains(branch, other, root=ROOT):
+    return git("merge-base", "--is-ancestor", other, branch, root=root, check=False).returncode == 0
+
+
+def unlisted(base, names, root=ROOT):
+    """The fork's other branches with changes to `base`: {name: ref}. One without shared history holds files, not a change."""
+    refs = git("for-each-ref", "--format=%(refname)", "refs/remotes/fork", root=root).splitlines()
+    found = {ref.removeprefix("refs/remotes/fork/"): ref for ref in refs}
+    return {name: ref for name, ref in found.items() if name not in (*names, "HEAD", PRODUCT, IDENTITY)
+            and not contains(base, ref, root) and git("merge-base", base, ref, root=root, check=False).returncode == 0}
+
+
+def stacked_on(base, name, refs, root=ROOT):
+    """The closest other branch in `refs` whose commits `name` contains, without those already in `base`."""
+    parents = [other for other, ref in refs.items() if other not in (name, IDENTITY)
+               and contains(refs[name], ref, root) and not contains(ref, refs[name], root) and not contains(base, ref, root)]
+    return max(parents, key=lambda other: int(git("rev-list", "--count", f"{base}..{refs[other]}", root=root)), default=None)
+
+
 def changes(base, names, pulls, root=ROOT):
-    """The README's list: what each branch changes and where its pull request stands."""
+    """The README's list: what each branch changes, which one it is stacked on and where its pull request stands.
+
+    The fork's branches that are not in the build follow in a table of their own.
+    """
     def link(pull):
         return f"[#{pull['number']}]({pull['html_url']})"
-    commit = git("rev-parse", f"{base}^{{commit}}", root=root)
-    lines = [f"Based on upstream [main ({commit[:7]})]({UPSTREAM.removesuffix('.git')}/commit/{commit}).", "",
-             "| Change | Branch | Upstream |", "|---|---|---|"]
-    for name in names:
+
+    def pull_of(name):
+        return next((pull for pull in pulls if pull["head"]["label"] == f"{OWNER}:{name}"), None)
+
+    def row(name):
+        parent = None
         if name == IDENTITY:
             title, state = "Own name, bundle IDs and build script, without upstream's update feed", "Stays here"
         else:
-            title = (git("log", "--reverse", "--no-merges", "--format=%s", f"{base}..{name}", root=root).splitlines() or [name])[0]
-            pull = next((pull for pull in pulls if pull["head"]["label"] == f"{OWNER}:{name}"), None)
+            parent = stacked_on(base, name, refs, root=root)
+            own = [f"{base}..{refs[name]}", *([f"^{refs[parent]}"] if parent else [])]
+            title = (git("log", "--reverse", "--no-merges", "--format=%s", *own, root=root).splitlines() or [name])[0]
+            pull = pull_of(name)
             if pull is None:
                 state = "Not proposed yet"
             elif pull["merged_at"]:
                 state = f"{link(pull)}, merged"
             else:
                 state = f"{link(pull)}, {pull['state']}"
-        lines.append(f"| {title.replace('|', chr(92) + '|')} | [`{name}`]({FORK}/compare/main...{name}) | {state} |")
+        branch = f"[`{name}`]({FORK}/compare/{parent or 'main'}...{name})" + (f", stacked on `{parent}`" if parent else "")
+        return f"| {title.replace('|', chr(92) + '|')} | {branch} | {state} |"
+
+    # A merged pull request's branch is in the last list instead.
+    others = {name: ref for name, ref in unlisted(base, names, root).items() if not (pull_of(name) or {}).get("merged_at")}
+    refs = {name: name for name in names} | others
+    header = ["| Change | Branch | Upstream |", "|---|---|---|"]
+    commit = git("rev-parse", f"{base}^{{commit}}", root=root)
+    lines = [f"Based on upstream [main ({commit[:7]})]({UPSTREAM.removesuffix('.git')}/commit/{commit}).", "",
+             *header, *map(row, names)]
+    if others:
+        lines += ["", "These branches are not in the build:", "", *header, *map(row, others)]
     listed = {f"{OWNER}:{name}" for name in names}
     merged = [pull for pull in pulls if pull["merged_at"] and pull["head"]["label"] not in listed]
     if merged:

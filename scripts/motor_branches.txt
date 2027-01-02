@@ -1,4 +1,5 @@
-# Branches merged into WallpaperMotor, in order. Each starts from upstream's main and can be its own pull request.
+# Branches merged into WallpaperMotor, in order. Each starts from upstream's main and can be its own pull request,
+# or is stacked on a branch above it.
 # Remove a branch once upstream's main contains it.
 fix/keep-ids-on-sync
 fix/keep-wallpaper-across-restart
