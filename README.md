@@ -2,20 +2,20 @@
      The hero is six real WallpaperMachine renders on a macOS 27 desktop (menu bar and Dock drawn from
      system assets), uploaded as a GitHub attachment. When it changes, update the alt text below and the
      wallpaper credits at the end. -->
-<p align="center"><sub><b>English</b>&ensp;·&ensp;<a href="README.zh-CN.md">简体中文</a>&ensp;·&ensp;<a href="README.ko.md">한국어</a>&ensp;·&ensp;<a href="README.pt-BR.md">Português</a></sub></p>
+<p><sub><b>English</b>&ensp;·&ensp;<a href="README.zh-CN.md">简体中文</a>&ensp;·&ensp;<a href="README.ko.md">한국어</a>&ensp;·&ensp;<a href="README.pt-BR.md">Português</a></sub></p>
 
 <a href="https://www.wallpapermachine.app">
   <img src="https://github.com/user-attachments/assets/df92d34d-b718-4d58-b8e9-b002c4915516" width="100%" alt="A Mac desktop cycling through six live wallpapers played by WallpaperMachine: Chisaki over rippling water, Lucy on the Moon, a Red Bull F1 car in the snow, Firefly at dusk, Ellen at a rainy bus stop and Into The Abyss, under the macOS menu bar and Dock.">
 </a>
 
-<h3 align="center">Wallpaper Engine wallpapers, now on macOS.</h3>
+<h3>Wallpaper Engine wallpapers, now on macOS.</h3>
 
-<p align="center">
-  A free, open-source Mac app that plays Wallpaper Engine scene, video and web wallpapers<br>
+<p>
+  A free, open-source Mac app that plays Wallpaper Engine scene, video and web wallpapers
   from the Steam Workshop on your desktop.
 </p>
 
-<p align="center">
+<p>
   <a href="https://github.com/WallpaperMachine/WallpaperMachine/releases/latest"><img src="https://img.shields.io/github/v/release/WallpaperMachine/WallpaperMachine?label=version&color=0a84ff" alt="Latest version"></a>
   <a href="https://github.com/WallpaperMachine/WallpaperMachine/actions/workflows/version.yml"><img src="https://img.shields.io/github/actions/workflow/status/WallpaperMachine/WallpaperMachine/version.yml?branch=main&label=build" alt="Build and release status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/WallpaperMachine/WallpaperMachine?color=blue" alt="License: GPL-3.0"></a>
@@ -23,17 +23,17 @@
   <a href="https://github.com/WallpaperMachine/WallpaperMachine/stargazers"><img src="https://img.shields.io/github/stars/WallpaperMachine/WallpaperMachine" alt="GitHub stars"></a>
 </p>
 
-<p align="center">
+<p>
   <a href="https://www.wallpapermachine.app/download"><img src="https://img.shields.io/badge/Download_for_Mac-free-0a84ff?style=for-the-badge&logo=apple&logoColor=white" height="36" alt="Download for Mac, free"></a>
   &ensp;
   <a href="https://www.wallpapermachine.app/#app"><img src="https://img.shields.io/badge/Try_it_in_your_browser-live_demo-34c759?style=for-the-badge&logo=safari&logoColor=white" height="36" alt="Try the live demo in your browser"></a>
 </p>
 
-<p align="center">
+<p>
   <sub>macOS 15 Sequoia or later&ensp;·&ensp;Apple silicon (M1 or later)&ensp;·&ensp;<a href="https://github.com/WallpaperMachine/WallpaperMachine/releases/latest">Release notes and checksums</a></sub>
 </p>
 
-<p align="center">
+<p>
   <a href="#quick-start">Quick start</a>&ensp;·&ensp;
   <a href="#the-app">The app</a>&ensp;·&ensp;
   <a href="#privacy-and-security">Privacy</a>&ensp;·&ensp;
@@ -47,15 +47,15 @@
 <!-- The screenshot is a GitHub attachment, hosted by issue #37 ("README app screenshot"). When it
      changes, upload the new one there and update the alt text and caption below, here, in
      README.zh-CN.md, in README.ko.md and in README.pt-BR.md. -->
-<p align="center">
+<p>
   <img src="https://github.com/user-attachments/assets/9526d41a-4764-4df9-a678-22d75982a7fd" width="100%" alt="WallpaperMachine’s window in the dark appearance: the Library, Steam Workshop, pixiv and Settings tabs across the top, a grid of installed wallpapers with the active one marked, the active wallpaper’s preview, compatibility check and options in the inspector on the right, and what is playing along the bottom.">
 </p>
 
-<p align="center">
+<p>
   <sub>Your library in the middle, the selected wallpaper’s options on the right, what is playing along the bottom. Click Apply wallpaper to put it on your desktop.</sub>
 </p>
 
-<p align="center">
+<p>
   If you like WallpaperMachine, a ⭐ helps other Mac users find it.
 </p>
 
@@ -237,7 +237,7 @@ Report security problems privately, as [SECURITY.md](SECURITY.md) explains.
      (MMFoundation/.github, profile/assets) and the sentence follows OhMyShot's README and
      repository description: change them together. README.md, README.zh-CN.md, README.ko.md and
      README.pt-BR.md carry the same block; the website link goes to its Chinese pages from Chinese. -->
-<p align="center">
+<p>
   <a href="https://www.ohmyshot.org">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MMFoundation/.github/main/profile/assets/ohmyshot-dark.png">
@@ -246,19 +246,19 @@ Report security problems privately, as [SECURITY.md](SECURITY.md) explains.
   </a>
 </p>
 
-<h3 align="center"><a href="https://www.ohmyshot.org">OhMyShot</a></h3>
+<h3><a href="https://www.ohmyshot.org">OhMyShot</a></h3>
 
-<p align="center">
+<p>
   A native macOS capture tool from the people who make WallpaperMachine: screenshots, recordings,
   annotation, pins and on-device OCR, built to cost nothing while it waits in the menu bar.
   Free and open source, like WallpaperMachine.
 </p>
 
-<p align="center">
+<p>
   <a href="https://github.com/MMFoundation/OhMyShot/releases/latest"><img src="https://img.shields.io/badge/Download_OhMyShot-free-3D7FEA?style=for-the-badge&logo=apple&logoColor=white" height="28" alt="Download OhMyShot, free"></a>
 </p>
 
-<p align="center">
+<p>
   <sub>macOS 26 Tahoe or later&ensp;·&ensp;Apple silicon&ensp;·&ensp;<a href="https://www.ohmyshot.org">Website</a>&ensp;·&ensp;<a href="https://github.com/MMFoundation/OhMyShot">Source on GitHub</a></sub>
 </p>
 
@@ -339,11 +339,11 @@ Engine you own; the app bundles neither.
 
 <br>
 
-<p align="center">
+<p>
   <img src="App/Resources/Assets.xcassets/AppIconDay.imageset/day.png" width="72" alt="WallpaperMachine app icon">
 </p>
 
-<p align="center">
+<p>
   <sub>
     A project of <a href="https://mmfoundation.dev/">MMFoundation</a>. Not affiliated with Wallpaper Engine or Valve.<br>
     Wallpapers shown: <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3632513108">千咲 · 不散的春之花</a> and <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3276911872">流萤 · 仲夏萤火之约</a> by 夜莺Night, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3521337568">Cyberpunk: Edgerunner-Lucy</a> by 凉粥, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3648679058">RedBull F1 2026</a> by a bad driver, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3288938880">绝区零 · 艾莲乔</a> by BIGDEECK and <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3626305963">Into The Abyss</a> by Blloopy. All artwork rights remain with their owners.

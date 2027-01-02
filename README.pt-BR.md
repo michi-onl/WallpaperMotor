@@ -1,20 +1,20 @@
 <!-- README.md in Português: change both together. Wording follows the app's pt-BR catalog
      (App/Resources/Localizable.xcstrings); the website has no Portuguese pages, so its links point to the English site.
      The Supporter list between the markers is written by scripts/update_sponsors.py, as in README.md. -->
-<p align="center"><sub><a href="README.md">English</a>&ensp;·&ensp;<a href="README.zh-CN.md">简体中文</a>&ensp;·&ensp;<a href="README.ko.md">한국어</a>&ensp;·&ensp;<b>Português</b></sub></p>
+<p><sub><a href="README.md">English</a>&ensp;·&ensp;<a href="README.zh-CN.md">简体中文</a>&ensp;·&ensp;<a href="README.ko.md">한국어</a>&ensp;·&ensp;<b>Português</b></sub></p>
 
 <a href="https://www.wallpapermachine.app">
   <img src="https://github.com/user-attachments/assets/df92d34d-b718-4d58-b8e9-b002c4915516" width="100%" alt="A mesa de um Mac alternando entre seis papéis de parede animados reproduzidos pelo WallpaperMachine: Chisaki sobre a água ondulante, Lucy na Lua, um carro de F1 da Red Bull na neve, Firefly ao entardecer, Ellen num ponto de ônibus na chuva e Into The Abyss, sob a barra de menus e o Dock do macOS.">
 </a>
 
-<h3 align="center">Papéis de parede do Wallpaper Engine, agora no macOS.</h3>
+<h3>Papéis de parede do Wallpaper Engine, agora no macOS.</h3>
 
-<p align="center">
-  Um app gratuito e de código aberto para Mac que reproduz papéis de parede de cena, de vídeo e web do Wallpaper Engine<br>
+<p>
+  Um app gratuito e de código aberto para Mac que reproduz papéis de parede de cena, de vídeo e web do Wallpaper Engine
   do Workshop da Steam na sua mesa.
 </p>
 
-<p align="center">
+<p>
   <a href="https://github.com/WallpaperMachine/WallpaperMachine/releases/latest"><img src="https://img.shields.io/github/v/release/WallpaperMachine/WallpaperMachine?label=version&color=0a84ff" alt="Versão mais recente"></a>
   <a href="https://github.com/WallpaperMachine/WallpaperMachine/actions/workflows/version.yml"><img src="https://img.shields.io/github/actions/workflow/status/WallpaperMachine/WallpaperMachine/version.yml?branch=main&label=build" alt="Status da compilação e do lançamento"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/WallpaperMachine/WallpaperMachine?color=blue" alt="Licença: GPL-3.0"></a>
@@ -22,17 +22,17 @@
   <a href="https://github.com/WallpaperMachine/WallpaperMachine/stargazers"><img src="https://img.shields.io/github/stars/WallpaperMachine/WallpaperMachine" alt="Estrelas no GitHub"></a>
 </p>
 
-<p align="center">
+<p>
   <a href="https://www.wallpapermachine.app/download"><img src="https://img.shields.io/badge/Download_for_Mac-free-0a84ff?style=for-the-badge&logo=apple&logoColor=white" height="36" alt="Baixar para Mac, grátis"></a>
   &ensp;
   <a href="https://www.wallpapermachine.app/#app"><img src="https://img.shields.io/badge/Try_it_in_your_browser-live_demo-34c759?style=for-the-badge&logo=safari&logoColor=white" height="36" alt="Experimente a demonstração ao vivo no seu navegador"></a>
 </p>
 
-<p align="center">
+<p>
   <sub>macOS 15 Sequoia ou posterior&ensp;·&ensp;Apple silicon (M1 ou posterior)&ensp;·&ensp;<a href="https://github.com/WallpaperMachine/WallpaperMachine/releases/latest">Notas da versão e checksums</a></sub>
 </p>
 
-<p align="center">
+<p>
   <a href="#início-rápido">Início rápido</a>&ensp;·&ensp;
   <a href="#o-app">O app</a>&ensp;·&ensp;
   <a href="#privacidade-e-segurança">Privacidade</a>&ensp;·&ensp;
@@ -43,15 +43,15 @@
   <a href="SPONSORS.md">Patrocine</a>
 </p>
 
-<p align="center">
+<p>
   <img src="https://github.com/user-attachments/assets/9526d41a-4764-4df9-a678-22d75982a7fd" width="100%" alt="A janela do WallpaperMachine na aparência escura: as abas Biblioteca, Workshop da Steam, pixiv e Ajustes no topo, uma grade de papéis de parede instalados com o ativo marcado, a pré-visualização, a verificação de compatibilidade e as opções do papel de parede ativo no inspetor à direita, e o que está tocando na parte de baixo.">
 </p>
 
-<p align="center">
+<p>
   <sub>Sua biblioteca no meio, as opções do papel de parede selecionado à direita, o que está tocando embaixo. Clique em Aplicar papel de parede para colocá-lo na sua mesa.</sub>
 </p>
 
-<p align="center">
+<p>
   Se você gosta do WallpaperMachine, uma ⭐ ajuda outros usuários de Mac a encontrá-lo.
 </p>
 
@@ -231,7 +231,7 @@ Relate problemas de segurança em particular, como explica o [SECURITY.md](SECUR
      (MMFoundation/.github, profile/assets) and the sentence follows OhMyShot's README and
      repository description: change them together. README.md, README.zh-CN.md, README.ko.md and
      README.pt-BR.md carry the same block; the website link goes to its Chinese pages from Chinese. -->
-<p align="center">
+<p>
   <a href="https://www.ohmyshot.org">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MMFoundation/.github/main/profile/assets/ohmyshot-dark.png">
@@ -240,19 +240,19 @@ Relate problemas de segurança em particular, como explica o [SECURITY.md](SECUR
   </a>
 </p>
 
-<h3 align="center"><a href="https://www.ohmyshot.org">OhMyShot</a></h3>
+<h3><a href="https://www.ohmyshot.org">OhMyShot</a></h3>
 
-<p align="center">
+<p>
   Uma ferramenta de captura nativa para macOS, de quem faz o WallpaperMachine: capturas de tela, gravações,
   anotações, imagens fixadas na tela e OCR no próprio dispositivo, feita para não gastar nada enquanto espera
   na barra de menus. Gratuita e de código aberto, como o WallpaperMachine.
 </p>
 
-<p align="center">
+<p>
   <a href="https://github.com/MMFoundation/OhMyShot/releases/latest"><img src="https://img.shields.io/badge/Download_OhMyShot-free-3D7FEA?style=for-the-badge&logo=apple&logoColor=white" height="28" alt="Baixar o OhMyShot, grátis"></a>
 </p>
 
-<p align="center">
+<p>
   <sub>macOS 26 Tahoe ou posterior&ensp;·&ensp;Apple silicon&ensp;·&ensp;<a href="https://www.ohmyshot.org">Site</a>&ensp;·&ensp;<a href="https://github.com/MMFoundation/OhMyShot">Código-fonte no GitHub</a></sub>
 </p>
 
@@ -334,11 +334,11 @@ Engine que você tenha; o app não inclui nenhum dos dois.
 
 <br>
 
-<p align="center">
+<p>
   <img src="App/Resources/Assets.xcassets/AppIconDay.imageset/day.png" width="72" alt="Ícone do app WallpaperMachine">
 </p>
 
-<p align="center">
+<p>
   <sub>
     Um projeto da <a href="https://mmfoundation.dev/">MMFoundation</a>. Sem vínculo com o Wallpaper Engine nem com a Valve.<br>
     Papéis de parede exibidos: <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3632513108">千咲 · 不散的春之花</a> e <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3276911872">流萤 · 仲夏萤火之约</a>, de 夜莺Night, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3521337568">Cyberpunk: Edgerunner-Lucy</a>, de 凉粥, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3648679058">RedBull F1 2026</a>, de a bad driver, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3288938880">绝区零 · 艾莲乔</a>, de BIGDEECK, e <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3626305963">Into The Abyss</a>, de Blloopy. Todos os direitos das obras pertencem aos seus donos.

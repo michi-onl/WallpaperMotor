@@ -1,20 +1,20 @@
 <!-- README.md in 한국어: change both together. Wording follows the app's ko catalog
      (App/Resources/Localizable.xcstrings); the website has no Korean pages, so its links point to the English site.
      The Supporter list between the markers is written by scripts/update_sponsors.py, as in README.md. -->
-<p align="center"><sub><a href="README.md">English</a>&ensp;·&ensp;<a href="README.zh-CN.md">简体中文</a>&ensp;·&ensp;<b>한국어</b>&ensp;·&ensp;<a href="README.pt-BR.md">Português</a></sub></p>
+<p><sub><a href="README.md">English</a>&ensp;·&ensp;<a href="README.zh-CN.md">简体中文</a>&ensp;·&ensp;<b>한국어</b>&ensp;·&ensp;<a href="README.pt-BR.md">Português</a></sub></p>
 
 <a href="https://www.wallpapermachine.app">
   <img src="https://github.com/user-attachments/assets/df92d34d-b718-4d58-b8e9-b002c4915516" width="100%" alt="WallpaperMachine이 재생하는 여섯 가지 라이브 배경화면이 차례로 바뀌는 Mac 데스크탑: 물결 위의 치사키, 달 위의 루시, 눈 속의 레드불 F1 머신, 해 질 녘의 반디, 비 내리는 버스 정류장의 엘렌, Into The Abyss. 위에는 macOS 메뉴 막대, 아래에는 Dock이 있습니다.">
 </a>
 
-<h3 align="center">Wallpaper Engine 배경화면, 이제 macOS에서.</h3>
+<h3>Wallpaper Engine 배경화면, 이제 macOS에서.</h3>
 
-<p align="center">
-  Wallpaper Engine의 장면, 동영상, 웹 배경화면을 Steam 창작마당에서 받아<br>
+<p>
+  Wallpaper Engine의 장면, 동영상, 웹 배경화면을 Steam 창작마당에서 받아
   데스크탑에서 재생하는 무료 오픈 소스 Mac 앱입니다.
 </p>
 
-<p align="center">
+<p>
   <a href="https://github.com/WallpaperMachine/WallpaperMachine/releases/latest"><img src="https://img.shields.io/github/v/release/WallpaperMachine/WallpaperMachine?label=version&color=0a84ff" alt="최신 버전"></a>
   <a href="https://github.com/WallpaperMachine/WallpaperMachine/actions/workflows/version.yml"><img src="https://img.shields.io/github/actions/workflow/status/WallpaperMachine/WallpaperMachine/version.yml?branch=main&label=build" alt="빌드 및 릴리스 상태"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/WallpaperMachine/WallpaperMachine?color=blue" alt="라이선스: GPL-3.0"></a>
@@ -22,17 +22,17 @@
   <a href="https://github.com/WallpaperMachine/WallpaperMachine/stargazers"><img src="https://img.shields.io/github/stars/WallpaperMachine/WallpaperMachine" alt="GitHub 스타"></a>
 </p>
 
-<p align="center">
+<p>
   <a href="https://www.wallpapermachine.app/download"><img src="https://img.shields.io/badge/Mac%EC%9A%A9-%EB%AC%B4%EB%A3%8C_%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-0a84ff?style=for-the-badge&logo=apple&logoColor=white" height="36" alt="Mac용 무료 다운로드"></a>
   &ensp;
   <a href="https://www.wallpapermachine.app/#app"><img src="https://img.shields.io/badge/%EB%B8%8C%EB%9D%BC%EC%9A%B0%EC%A0%80%EC%97%90%EC%84%9C-%EC%B2%B4%ED%97%98%ED%95%98%EA%B8%B0-34c759?style=for-the-badge&logo=safari&logoColor=white" height="36" alt="브라우저에서 라이브 데모 체험하기"></a>
 </p>
 
-<p align="center">
+<p>
   <sub>macOS 15 Sequoia 이상&ensp;·&ensp;Apple 실리콘(M1 이상)&ensp;·&ensp;<a href="https://github.com/WallpaperMachine/WallpaperMachine/releases/latest">릴리스 노트 및 체크섬</a></sub>
 </p>
 
-<p align="center">
+<p>
   <a href="#빠른-시작">빠른 시작</a>&ensp;·&ensp;
   <a href="#앱-소개">앱 소개</a>&ensp;·&ensp;
   <a href="#개인정보-보호와-보안">개인정보 보호와 보안</a>&ensp;·&ensp;
@@ -43,15 +43,15 @@
   <a href="SPONSORS.md">후원하기</a>
 </p>
 
-<p align="center">
+<p>
   <img src="https://github.com/user-attachments/assets/9526d41a-4764-4df9-a678-22d75982a7fd" width="100%" alt="다크 모드의 WallpaperMachine 창: 위쪽에 보관함, Steam 창작마당, pixiv, 설정 탭이 있고, 가운데에는 설치된 배경화면 격자와 현재 적용된 배경화면 표시, 오른쪽 인스펙터에는 선택한 배경화면의 미리보기, 호환성 검사, 옵션이, 아래쪽에는 지금 재생 중인 항목이 있습니다.">
 </p>
 
-<p align="center">
+<p>
   <sub>가운데에 보관함, 오른쪽에 선택한 배경화면의 옵션, 아래쪽에 재생 중인 항목이 있습니다. <b>배경화면 적용</b>을 누르면 데스크탑이 바뀝니다.</sub>
 </p>
 
-<p align="center">
+<p>
   이 프로젝트가 도움이 됐다면 ⭐를 눌러 주세요.
 </p>
 
@@ -228,7 +228,7 @@ MMFoundation의 [Discord](https://mmfoundation.dev/discord)에, 기능 제안은
      (MMFoundation/.github, profile/assets) and the sentence follows OhMyShot's README and
      repository description: change them together. README.md, README.zh-CN.md, README.ko.md and
      README.pt-BR.md carry the same block; the website link goes to its Chinese pages from Chinese. -->
-<p align="center">
+<p>
   <a href="https://www.ohmyshot.org">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MMFoundation/.github/main/profile/assets/ohmyshot-dark.png">
@@ -237,19 +237,19 @@ MMFoundation의 [Discord](https://mmfoundation.dev/discord)에, 기능 제안은
   </a>
 </p>
 
-<h3 align="center"><a href="https://www.ohmyshot.org">OhMyShot</a></h3>
+<h3><a href="https://www.ohmyshot.org">OhMyShot</a></h3>
 
-<p align="center">
+<p>
   WallpaperMachine을 만드는 팀의 네이티브 macOS 캡처 도구입니다. 스크린샷, 화면 녹화, 주석, 화면 고정,
   온디바이스 OCR을 지원하며, 메뉴 막대에서 대기하는 동안에는 자원을 거의 쓰지 않도록 만들었습니다.
   WallpaperMachine처럼 무료 오픈 소스입니다.
 </p>
 
-<p align="center">
+<p>
   <a href="https://github.com/MMFoundation/OhMyShot/releases/latest"><img src="https://img.shields.io/badge/OhMyShot-%EB%AC%B4%EB%A3%8C_%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-3D7FEA?style=for-the-badge&logo=apple&logoColor=white" height="28" alt="OhMyShot 무료 다운로드"></a>
 </p>
 
-<p align="center">
+<p>
   <sub>macOS 26 Tahoe 이상&ensp;·&ensp;Apple 실리콘&ensp;·&ensp;<a href="https://www.ohmyshot.org">웹사이트</a>&ensp;·&ensp;<a href="https://github.com/MMFoundation/OhMyShot">GitHub 소스 코드</a></sub>
 </p>
 
@@ -333,11 +333,11 @@ GPL-2.0-only 정책에 따라 2026-10-17에 제거되었습니다. 이 구성 �
 
 <br>
 
-<p align="center">
+<p>
   <img src="App/Resources/Assets.xcassets/AppIconDay.imageset/day.png" width="72" alt="WallpaperMachine 앱 아이콘">
 </p>
 
-<p align="center">
+<p>
   <sub>
     <a href="https://mmfoundation.dev/">MMFoundation</a>의 프로젝트입니다. Wallpaper Engine 및 Valve와 관련이 없습니다.<br>
     표시된 배경화면: 夜莺Night의 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3632513108">千咲 · 不散的春之花</a>와 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3276911872">流萤 · 仲夏萤火之约</a>, 凉粥의 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3521337568">Cyberpunk: Edgerunner-Lucy</a>, a bad driver의 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3648679058">RedBull F1 2026</a>, BIGDEECK의 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3288938880">绝区零 · 艾莲乔</a>, Blloopy의 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3626305963">Into The Abyss</a>. 모든 작품의 권리는 각 소유자에게 있습니다.

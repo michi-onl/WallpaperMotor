@@ -1,18 +1,18 @@
 <!-- README.md in 简体中文: change both together. Wording follows the app's zh-Hans catalog
      (App/Resources/Localizable.xcstrings) and the website's /zh/ pages. The Supporter list between the markers is written by scripts/update_sponsors.py, as in README.md. -->
-<p align="center"><sub><a href="README.md">English</a>&ensp;·&ensp;<b>简体中文</b>&ensp;·&ensp;<a href="README.ko.md">한국어</a>&ensp;·&ensp;<a href="README.pt-BR.md">Português</a></sub></p>
+<p><sub><a href="README.md">English</a>&ensp;·&ensp;<b>简体中文</b>&ensp;·&ensp;<a href="README.ko.md">한국어</a>&ensp;·&ensp;<a href="README.pt-BR.md">Português</a></sub></p>
 
 <a href="https://www.wallpapermachine.app/zh/">
   <img src="https://github.com/user-attachments/assets/df92d34d-b718-4d58-b8e9-b002c4915516" width="100%" alt="一台 Mac 的桌面轮流播放 WallpaperMachine 的六张动态壁纸：水波中的千咲、月球上的 Lucy、雪地里的红牛 F1 赛车、黄昏中的流萤、雨中公交站的艾莲，以及 Into The Abyss，上方是 macOS 菜单栏，下方是程序坞。">
 </a>
 
-<h3 align="center">Wallpaper Engine 壁纸，现已来到 macOS。</h3>
+<h3>Wallpaper Engine 壁纸，现已来到 macOS。</h3>
 
-<p align="center">
-  一款免费、开源的 Mac 应用，直接从 Steam 创意工坊获取 Wallpaper Engine 的<br>场景、视频和网页壁纸，在你的桌面上播放。
+<p>
+  一款免费、开源的 Mac 应用，直接从 Steam 创意工坊获取 Wallpaper Engine 的场景、视频和网页壁纸，在你的桌面上播放。
 </p>
 
-<p align="center">
+<p>
   <a href="https://github.com/WallpaperMachine/WallpaperMachine/releases/latest"><img src="https://img.shields.io/github/v/release/WallpaperMachine/WallpaperMachine?label=version&color=0a84ff" alt="最新版本"></a>
   <a href="https://github.com/WallpaperMachine/WallpaperMachine/actions/workflows/version.yml"><img src="https://img.shields.io/github/actions/workflow/status/WallpaperMachine/WallpaperMachine/version.yml?branch=main&label=build" alt="构建与发布状态"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/WallpaperMachine/WallpaperMachine?color=blue" alt="许可证：GPL-3.0"></a>
@@ -20,17 +20,17 @@
   <a href="https://github.com/WallpaperMachine/WallpaperMachine/stargazers"><img src="https://img.shields.io/github/stars/WallpaperMachine/WallpaperMachine" alt="GitHub 星标"></a>
 </p>
 
-<p align="center">
+<p>
   <a href="https://www.wallpapermachine.app/download"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD_Mac_%E7%89%88-%E5%85%8D%E8%B4%B9-0a84ff?style=for-the-badge&logo=apple&logoColor=white" height="36" alt="免费下载 Mac 版"></a>
   &ensp;
   <a href="https://www.wallpapermachine.app/zh/#app"><img src="https://img.shields.io/badge/%E5%9C%A8%E6%B5%8F%E8%A7%88%E5%99%A8%E4%B8%AD%E8%AF%95%E7%94%A8-%E5%9C%A8%E7%BA%BF%E6%BC%94%E7%A4%BA-34c759?style=for-the-badge&logo=safari&logoColor=white" height="36" alt="在浏览器中试用在线演示"></a>
 </p>
 
-<p align="center">
+<p>
   <sub>macOS 15 Sequoia 或更高版本&ensp;·&ensp;Apple 芯片（M1 或更新机型）&ensp;·&ensp;<a href="https://github.com/WallpaperMachine/WallpaperMachine/releases/latest">发布说明与校验和</a></sub>
 </p>
 
-<p align="center">
+<p>
   <a href="#快速开始">快速开始</a>&ensp;·&ensp;
   <a href="#应用一览">应用一览</a>&ensp;·&ensp;
   <a href="#隐私与安全">隐私与安全</a>&ensp;·&ensp;
@@ -41,15 +41,15 @@
   <a href="SPONSORS.md">赞助</a>
 </p>
 
-<p align="center">
+<p>
   <img src="https://github.com/user-attachments/assets/9526d41a-4764-4df9-a678-22d75982a7fd" width="100%" alt="深色外观下的 WallpaperMachine 窗口：顶部是“壁纸库”“Steam 创意工坊”“pixiv”和“设置”标签页，中间是已安装壁纸的网格并标出了正在播放的那张，右侧检查器显示它的预览、兼容性检查和选项，底部是正在播放的内容。">
 </p>
 
-<p align="center">
+<p>
   <sub>中间是你的壁纸库，右侧是所选壁纸的选项，底部是正在播放的内容。点按“应用壁纸”，即可把它设为桌面。</sub>
 </p>
 
-<p align="center">
+<p>
   如果你喜欢 WallpaperMachine，点一颗 ⭐ 能帮更多 Mac 用户找到它。
 </p>
 
@@ -172,7 +172,7 @@ python3 scripts/build.py --configuration Release   # 渲染器、绑定、Xcode 
      (MMFoundation/.github, profile/assets) and the sentence follows OhMyShot's README and
      repository description: change them together. README.md, README.zh-CN.md, README.ko.md and
      README.pt-BR.md carry the same block; the website link goes to its Chinese pages from Chinese. -->
-<p align="center">
+<p>
   <a href="https://www.ohmyshot.org/zh/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MMFoundation/.github/main/profile/assets/ohmyshot-dark.png">
@@ -181,17 +181,17 @@ python3 scripts/build.py --configuration Release   # 渲染器、绑定、Xcode 
   </a>
 </p>
 
-<h3 align="center"><a href="https://www.ohmyshot.org/zh/">OhMyShot</a></h3>
+<h3><a href="https://www.ohmyshot.org/zh/">OhMyShot</a></h3>
 
-<p align="center">
+<p>
   WallpaperMachine 团队做的原生 macOS 截图工具：截图、录屏、标注、贴图和端侧 OCR，常驻菜单栏时几乎不耗电。和 WallpaperMachine 一样免费、开源。
 </p>
 
-<p align="center">
+<p>
   <a href="https://github.com/MMFoundation/OhMyShot/releases/latest"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD_OhMyShot-%E5%85%8D%E8%B4%B9-3D7FEA?style=for-the-badge&logo=apple&logoColor=white" height="28" alt="免费下载 OhMyShot"></a>
 </p>
 
-<p align="center">
+<p>
   <sub>macOS 26 Tahoe 或更高版本&ensp;·&ensp;Apple 芯片&ensp;·&ensp;<a href="https://www.ohmyshot.org/zh/">官网</a>&ensp;·&ensp;<a href="https://github.com/MMFoundation/OhMyShot">GitHub 源代码</a></sub>
 </p>
 
@@ -255,11 +255,11 @@ WallpaperMachine 是 [MMFoundation](https://mmfoundation.dev/zh/) 的项目。MM
 
 <br>
 
-<p align="center">
+<p>
   <img src="App/Resources/Assets.xcassets/AppIconDay.imageset/day.png" width="72" alt="WallpaperMachine 应用图标">
 </p>
 
-<p align="center">
+<p>
   <sub>
     <a href="https://mmfoundation.dev/zh/">MMFoundation</a> 的项目，与 Wallpaper Engine 及 Valve 均无关联。<br>图中壁纸：夜莺Night 的 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3632513108">千咲 · 不散的春之花</a>和<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3276911872">流萤 · 仲夏萤火之约</a>，凉粥的 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3521337568">Cyberpunk: Edgerunner-Lucy</a>，a bad driver 的 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3648679058">RedBull F1 2026</a>，BIGDEECK 的 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3288938880">绝区零 · 艾莲乔</a>，以及 Blloopy 的 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3626305963">Into The Abyss</a>。所有作品的版权归其所有者。
   </sub>
