@@ -92,7 +92,9 @@ final class PanelLocaleTests: XCTestCase {
     for language in AppLanguage.supported {
       let locale = panel(language.tag)
       let withArgument = locale.string("Downloading \(42)%")
-      XCTAssertTrue(withArgument.contains("42%"), "\(language.tag): \(withArgument)")
+      // German puts a no-break space before the sign.
+      let percent = language.tag == "de" ? "42\u{A0}%" : "42%"
+      XCTAssertTrue(withArgument.contains(percent), "\(language.tag): \(withArgument)")
       XCTAssertFalse(withArgument.contains("%%"), "\(language.tag): \(withArgument)")
       XCTAssertFalse(withArgument.contains("%lld"), "\(language.tag): \(withArgument)")
       for phrase in [

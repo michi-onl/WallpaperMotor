@@ -160,9 +160,12 @@ final class SettingsSearchTests: XCTestCase {
     for language in AppLanguage.supported where language.tag != "en" {
       let locale = PanelLocale(language: language, region: nil)
       for section in SettingsSection.allCases {
-        XCTAssertNotEqual(
-          locale.string(resolving: section.title), english.string(resolving: section.title),
-          "\(language.tag) has no name for \(section)")
+        // macOS calls them Displays in German too.
+        if language.tag != "de" || section != .displays {
+          XCTAssertNotEqual(
+            locale.string(resolving: section.title), english.string(resolving: section.title),
+            "\(language.tag) has no name for \(section)")
+        }
         XCTAssertNotEqual(
           locale.string(resolving: section.summary), english.string(resolving: section.summary),
           "\(language.tag) has no description for \(section)")

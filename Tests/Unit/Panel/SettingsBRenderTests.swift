@@ -31,6 +31,7 @@ final class SettingsBRenderTests: SettingsBTestCase {
   // One test per shipped language, so that each has its own time allowance: a page is laid out
   // thirty-odd times in each.
   func testEverySectionAcceptsBothWindowSizesLightAndDarkInEnglish() async throws { try await everySection("en") }
+  func testEverySectionAcceptsBothWindowSizesLightAndDarkInGerman() async throws { try await everySection("de") }
   func testEverySectionAcceptsBothWindowSizesLightAndDarkInJapanese() async throws { try await everySection("ja") }
   func testEverySectionAcceptsBothWindowSizesLightAndDarkInKorean() async throws { try await everySection("ko") }
   func testEverySectionAcceptsBothWindowSizesLightAndDarkInBrazilianPortuguese() async throws {
@@ -44,6 +45,7 @@ final class SettingsBRenderTests: SettingsBTestCase {
   }
 
   func testTheEditorsAndOpenDisclosuresStillFitTheNarrowestWindowInEnglish() async throws { try await openStates("en") }
+  func testTheEditorsAndOpenDisclosuresStillFitTheNarrowestWindowInGerman() async throws { try await openStates("de") }
   func testTheEditorsAndOpenDisclosuresStillFitTheNarrowestWindowInJapanese() async throws { try await openStates("ja") }
   func testTheEditorsAndOpenDisclosuresStillFitTheNarrowestWindowInKorean() async throws { try await openStates("ko") }
   func testTheEditorsAndOpenDisclosuresStillFitTheNarrowestWindowInBrazilianPortuguese() async throws {
@@ -58,7 +60,7 @@ final class SettingsBRenderTests: SettingsBTestCase {
 
   /// A language added to the app has to be added to the tests above.
   func testEveryShippedLanguageIsTestedAbove() {
-    XCTAssertEqual(Set(AppLanguage.supported.map(\.tag)), ["en", "ja", "ko", "pt-BR", "zh-Hans", "zh-Hant"])
+    XCTAssertEqual(Set(AppLanguage.supported.map(\.tag)), ["de", "en", "ja", "ko", "pt-BR", "zh-Hans", "zh-Hant"])
   }
 
   private func everySection(_ language: String) async throws {

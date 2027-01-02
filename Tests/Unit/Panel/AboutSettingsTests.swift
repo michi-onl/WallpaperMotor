@@ -54,7 +54,7 @@ final class AboutSettingsTests: SettingsBTestCase {
       let folder = ProcessInfo.processInfo.environment["WALLPAPER_MACHINE_ABOUT_SNAPSHOTS"].map {
         URL(fileURLWithPath: $0, isDirectory: true)
       }
-      for language in ["en", "zh-Hans", "zh-Hant", "ja", "ko", "pt-BR"] {
+      for language in ["en", "zh-Hans", "zh-Hant", "ja", "ko", "pt-BR", "de"] {
         for open in [false, true] {
           settings.setOpen(open, for: AboutSettingsSection.earlierReleases)
           host.use(language: language, dark: false, panel: panel)

@@ -977,7 +977,7 @@ final class WebWallpaperAuthorAPITests: XCTestCase {
     }
     let expectedShipped = [
       "en": "en-us", "zh-Hans": "zh-cn", "zh-Hant": "zh-tw", "ja": "ja-jp", "ko": "ko-kr",
-      "pt-BR": "pt-br",
+      "pt-BR": "pt-br", "de": "de-de",
     ]
     XCTAssertEqual(
       Dictionary(uniqueKeysWithValues: AppLanguage.supported.map { ($0.tag, $0.generalPropertyLanguage) }),

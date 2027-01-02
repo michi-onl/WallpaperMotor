@@ -22,6 +22,7 @@ struct AppLanguage: Equatable, Sendable {
     AppLanguage(tag: "ja", name: "日本語", wallpaperEngineLocale: "ja-jp"),
     AppLanguage(tag: "ko", name: "한국어", wallpaperEngineLocale: "ko-kr"),
     AppLanguage(tag: "pt-BR", name: "Português", wallpaperEngineLocale: "pt-br"),
+    AppLanguage(tag: "de", name: "Deutsch", wallpaperEngineLocale: "de-de"),
   ]
 
   /// The locales a wallpaper's label table is read in, most preferred first: this language,
