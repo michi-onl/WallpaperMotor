@@ -68,8 +68,8 @@ Para compilar você mesmo, veja [Compilar a partir do código-fonte](#compilar-a
 
 ## O app
 
-Uma janela com abas no topo: sua biblioteca (todos os papéis de parede, favoritos e suas
-coleções), o Workshop da Steam e o pixiv para navegar, e os Ajustes, com o que está tocando numa barra
+Uma janela com barra lateral: sua biblioteca (todos os papéis de parede, favoritos e suas
+coleções), listas de reprodução, o Workshop da Steam e o pixiv para navegar, e os Ajustes, com o que está tocando numa barra
 na parte de baixo. Você pode [experimentar no navegador uma demonstração com uma biblioteca de exemplo](https://www.wallpapermachine.app/#app).
 
 Quando você fecha a janela, o app continua rodando na barra de menus. Ali você pode pausar, retomar, silenciar

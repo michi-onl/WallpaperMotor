@@ -71,9 +71,9 @@ To build it yourself, see [Build from source](#build-from-source).
 
 ## The app
 
-The app is one window. Tabs across the top open your library (all wallpapers, favorites and
-your collections), Steam Workshop, pixiv and Settings, and a bar along the bottom shows what is
-playing. You can [try a demo with a sample library in your browser](https://www.wallpapermachine.app/#app).
+The app is one window. The sidebar opens your library (all wallpapers, favorites and your
+collections), playlists, Steam Workshop, pixiv and Settings, and a bar along the bottom shows what
+is playing. You can [try a demo with a sample library in your browser](https://www.wallpapermachine.app/#app).
 
 When you close the window, the app keeps running in the menu bar. From there you can pause,
 resume, mute, or switch to the previous, next or a random wallpaper. If you have several
