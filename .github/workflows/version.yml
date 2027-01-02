@@ -171,3 +171,12 @@ jobs:
     concurrency:
       group: publish-${{ needs.bump.outputs.tag }}
       cancel-in-progress: false
+
+  readme-picture:
+    name: README picture
+    needs: [bump, publish]
+    uses: ./.github/workflows/readme-picture.yml
+    with:
+      ref: ${{ needs.bump.outputs.tag }}
+    permissions:
+      contents: write

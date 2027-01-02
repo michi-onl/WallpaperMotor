@@ -19,7 +19,8 @@ Opt-in layers are off by default and are requested through the environment:
 with `WALLPAPER_MACHINE_STEAM_TOKEN_FILE=<file>` holding a QR sign-in's refresh token, also a
 live download through the app's own Steam client).
 `WALLPAPER_MACHINE_WEB_REFERENCE=<job file>` is not a layer of checks but the web page
-renderer of `scripts/we_reference.py render`, which sets it.
+renderer of `scripts/we_reference.py render`, which sets it. Likewise
+`WALLPAPER_MACHINE_README_SHOT=<folder>` draws the READMEs' picture for `scripts/readme_shot.py`.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -44,7 +45,7 @@ UI_TARGET = "WallpaperMachineUITests"
 # which is what makes these reach the tests that gate themselves on them.
 OPT_IN_VARIABLES = (
     "WALLPAPER_MACHINE_MEDIA_TESTS", "WALLPAPER_MACHINE_NETWORK_TESTS", "WALLPAPER_MACHINE_WEB_REFERENCE",
-    "WALLPAPER_MACHINE_STEAM_TOKEN_FILE",
+    "WALLPAPER_MACHINE_STEAM_TOKEN_FILE", "WALLPAPER_MACHINE_README_SHOT",
 )
 
 # Xcode's thread performance checker runs inside the test host, and its report of a
@@ -86,6 +87,8 @@ def execution_allowance(environ):
     """Per-test execution budget in seconds for the selected test layer."""
     if environ.get("WALLPAPER_MACHINE_WEB_REFERENCE"):
         return "3600"
+    if environ.get("WALLPAPER_MACHINE_README_SHOT"):
+        return "600"
     return "660" if environ.get("WALLPAPER_MACHINE_NETWORK_TESTS") == "1" else "90"
 
 

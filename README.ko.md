@@ -19,7 +19,7 @@
 </p>
 
 <p>
-  <a href="https://www.wallpapermachine.app"><img src="https://github.com/user-attachments/assets/df92d34d-b718-4d58-b8e9-b002c4915516" width="100%" alt="WallpaperMachine이 재생하는 여섯 가지 라이브 배경화면이 차례로 바뀌는 Mac 데스크탑: 물결 위의 치사키, 달 위의 루시, 눈 속의 레드불 F1 머신, 해 질 녘의 반디, 비 내리는 버스 정류장의 엘렌, Into The Abyss. 위에는 macOS 메뉴 막대, 아래에는 Dock이 있습니다."></a>
+  <a href="https://www.wallpapermachine.app"><img src="https://raw.githubusercontent.com/MMFoundation/WallpaperMachine/readme-assets/hero.webp" width="100%" alt="라이브 배경화면 Aurora Drift가 재생되는 Mac 데스크탑 위의 WallpaperMachine 창: 사이드바에는 보관함, 재생목록, Steam 창작마당, pixiv, 설정이 있고, 가운데에는 예시 배경화면 격자와 현재 적용된 배경화면 표시, 오른쪽 인스펙터에는 그 배경화면의 미리보기와 옵션이, 아래쪽에는 지금 재생 중인 항목이 있습니다."></a>
 </p>
 
 <p>
@@ -33,10 +33,6 @@
   <img src="https://img.shields.io/badge/Apple_%EC%8B%A4%EB%A6%AC%EC%BD%98-30363d" alt="Apple 실리콘(M1 이상)">
   <a href="https://github.com/WallpaperMachine/WallpaperMachine/releases/latest"><img src="https://img.shields.io/github/v/release/WallpaperMachine/WallpaperMachine?label=version&labelColor=30363d&color=30363d" alt="최신 버전, 릴리스 노트 및 체크섬"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/GPL--3.0-30363d" alt="라이선스: GPL-3.0"></a>
-</p>
-
-<p>
-  <img src="https://github.com/user-attachments/assets/9526d41a-4764-4df9-a678-22d75982a7fd" width="100%" alt="다크 모드의 WallpaperMachine 창: 위쪽에 보관함, Steam 창작마당, pixiv, 설정 탭이 있고, 가운데에는 설치된 배경화면 격자와 현재 적용된 배경화면 표시, 오른쪽 인스펙터에는 선택한 배경화면의 미리보기, 호환성 검사, 옵션이, 아래쪽에는 지금 재생 중인 항목이 있습니다.">
 </p>
 
 ## 빠른 시작
@@ -290,20 +286,6 @@ GPL-2.0-only 정책에 따라 2026-10-17에 제거되었습니다. 이 구성 �
 가져옵니다. 앱은 이 둘을 포함하지 않습니다.
 
 ---
-
-<details>
-<summary><sub>맨 위에 표시된 배경화면</sub></summary>
-
-- 夜莺Night의 [千咲 · 不散的春之花](https://steamcommunity.com/sharedfiles/filedetails/?id=3632513108)
-- 凉粥의 [Cyberpunk: Edgerunner-Lucy](https://steamcommunity.com/sharedfiles/filedetails/?id=3521337568)
-- a bad driver의 [RedBull F1 2026](https://steamcommunity.com/sharedfiles/filedetails/?id=3648679058)
-- 夜莺Night의 [流萤 · 仲夏萤火之约](https://steamcommunity.com/sharedfiles/filedetails/?id=3276911872)
-- BIGDEECK의 [绝区零 · 艾莲乔](https://steamcommunity.com/sharedfiles/filedetails/?id=3288938880)
-- Blloopy의 [Into The Abyss](https://steamcommunity.com/sharedfiles/filedetails/?id=3626305963)
-
-모든 작품의 권리는 각 소유자에게 있습니다.
-
-</details>
 
 <p>
   <sub>

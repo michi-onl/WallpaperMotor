@@ -17,7 +17,7 @@
 </p>
 
 <p>
-  <a href="https://www.wallpapermachine.app/zh/"><img src="https://github.com/user-attachments/assets/df92d34d-b718-4d58-b8e9-b002c4915516" width="100%" alt="一台 Mac 的桌面轮流播放 WallpaperMachine 的六张动态壁纸：水波中的千咲、月球上的 Lucy、雪地里的红牛 F1 赛车、黄昏中的流萤、雨中公交站的艾莲，以及 Into The Abyss，上方是 macOS 菜单栏，下方是程序坞。"></a>
+  <a href="https://www.wallpapermachine.app/zh/"><img src="https://raw.githubusercontent.com/MMFoundation/WallpaperMachine/readme-assets/hero.webp" width="100%" alt="Mac 桌面上的 WallpaperMachine 窗口，背后是正在播放的动态壁纸 Aurora Drift：侧边栏有“壁纸库”“播放列表”“Steam 创意工坊”“pixiv”和“设置”，中间是示例壁纸的网格并标出了正在使用的那张，右侧检查器显示它的预览和选项，底部是正在播放的内容。"></a>
 </p>
 
 <p>
@@ -31,10 +31,6 @@
   <img src="https://img.shields.io/badge/Apple_%E8%8A%AF%E7%89%87-30363d" alt="Apple 芯片（M1 或更新机型）">
   <a href="https://github.com/WallpaperMachine/WallpaperMachine/releases/latest"><img src="https://img.shields.io/github/v/release/WallpaperMachine/WallpaperMachine?label=version&labelColor=30363d&color=30363d" alt="最新版本，含发布说明与校验和"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/GPL--3.0-30363d" alt="许可证：GPL-3.0"></a>
-</p>
-
-<p>
-  <img src="https://github.com/user-attachments/assets/9526d41a-4764-4df9-a678-22d75982a7fd" width="100%" alt="深色外观下的 WallpaperMachine 窗口：顶部是“壁纸库”“Steam 创意工坊”“pixiv”和“设置”标签页，中间是已安装壁纸的网格并标出了正在播放的那张，右侧检查器显示它的预览、兼容性检查和选项，底部是正在播放的内容。">
 </p>
 
 ## 快速开始
@@ -211,20 +207,6 @@ WallpaperMachine 是 [MMFoundation](https://mmfoundation.dev/zh/) 的项目。MM
 [LICENSING.md](LICENSING.md) 说明了代码的来源、每个第三方组件的许可证、优先支持，以及每个下载对应的源代码在哪里。构建过去所链接的 Apache-2.0 与 GPL-3.0 组件（MoltenVK、Vulkan loader、SPIRV-Tools、glslang、内置的 spirv_reflect，以及 spirv Rust crate）已于 2026-10-17 在早先的 GPL-2.0-only 政策下移除，这些组件与 GPLv3 兼容。创意工坊壁纸归其创作者所有，场景资源来自你所拥有的 Wallpaper Engine；应用两者都不附带。
 
 ---
-
-<details>
-<summary><sub>顶部图中的壁纸</sub></summary>
-
-- 夜莺Night 的 [千咲 · 不散的春之花](https://steamcommunity.com/sharedfiles/filedetails/?id=3632513108)
-- 凉粥 的 [Cyberpunk: Edgerunner-Lucy](https://steamcommunity.com/sharedfiles/filedetails/?id=3521337568)
-- a bad driver 的 [RedBull F1 2026](https://steamcommunity.com/sharedfiles/filedetails/?id=3648679058)
-- 夜莺Night 的 [流萤 · 仲夏萤火之约](https://steamcommunity.com/sharedfiles/filedetails/?id=3276911872)
-- BIGDEECK 的 [绝区零 · 艾莲乔](https://steamcommunity.com/sharedfiles/filedetails/?id=3288938880)
-- Blloopy 的 [Into The Abyss](https://steamcommunity.com/sharedfiles/filedetails/?id=3626305963)
-
-所有作品的版权归其所有者。
-
-</details>
 
 <p>
   <sub>

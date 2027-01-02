@@ -1,7 +1,7 @@
 <!-- README.zh-CN.md is this page in 简体中文, README.ko.md in 한국어 and README.pt-BR.md in Português: change them together.
-     The hero is six real WallpaperMachine renders on a macOS 27 desktop (menu bar and Dock drawn from
-     system assets), uploaded as a GitHub attachment. When it changes, update the alt text below and the
-     wallpaper credits at the end. -->
+     The picture at the top is drawn by scripts/readme_shot.py and published on the `readme-assets`
+     branch after every release (.github/workflows/readme-picture.yml). Update its alt text in all four
+     files when the window changes. -->
 <p><sub><b>English</b>&ensp;·&ensp;<a href="README.zh-CN.md">简体中文</a>&ensp;·&ensp;<a href="README.ko.md">한국어</a>&ensp;·&ensp;<a href="README.pt-BR.md">Português</a></sub></p>
 
 <h1>
@@ -20,7 +20,7 @@
 </p>
 
 <p>
-  <a href="https://www.wallpapermachine.app"><img src="https://github.com/user-attachments/assets/df92d34d-b718-4d58-b8e9-b002c4915516" width="100%" alt="A Mac desktop cycling through six live wallpapers played by WallpaperMachine: Chisaki over rippling water, Lucy on the Moon, a Red Bull F1 car in the snow, Firefly at dusk, Ellen at a rainy bus stop and Into The Abyss, under the macOS menu bar and Dock."></a>
+  <a href="https://www.wallpapermachine.app"><img src="https://raw.githubusercontent.com/MMFoundation/WallpaperMachine/readme-assets/hero.webp" width="100%" alt="WallpaperMachine’s window on a Mac desktop, over the live wallpaper Aurora Drift: Library, Playlists, Steam Workshop, pixiv and Settings in the sidebar, a grid of sample wallpapers with the active one marked, its preview and options in the inspector on the right, and what is playing along the bottom."></a>
 </p>
 
 <p>
@@ -34,13 +34,6 @@
   <img src="https://img.shields.io/badge/Apple_silicon-30363d" alt="Apple silicon (M1 or later)">
   <a href="https://github.com/WallpaperMachine/WallpaperMachine/releases/latest"><img src="https://img.shields.io/github/v/release/WallpaperMachine/WallpaperMachine?label=version&labelColor=30363d&color=30363d" alt="Latest version, with release notes and checksums"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/GPL--3.0-30363d" alt="License: GPL-3.0"></a>
-</p>
-
-<!-- The screenshot is a GitHub attachment, hosted by issue #37 ("README app screenshot"). When it
-     changes, upload the new one there and update the alt text below, here, in
-     README.zh-CN.md, in README.ko.md and in README.pt-BR.md. -->
-<p>
-  <img src="https://github.com/user-attachments/assets/9526d41a-4764-4df9-a678-22d75982a7fd" width="100%" alt="WallpaperMachine’s window in the dark appearance: the Library, Steam Workshop, pixiv and Settings tabs across the top, a grid of installed wallpapers with the active one marked, the active wallpaper’s preview, compatibility check and options in the inspector on the right, and what is playing along the bottom.">
 </p>
 
 ## Quick start
@@ -301,20 +294,6 @@ Workshop wallpapers belong to their creators, and scene resources come from a Wa
 Engine you own. The app bundles neither.
 
 ---
-
-<details>
-<summary><sub>Wallpapers shown at the top</sub></summary>
-
-- [千咲 · 不散的春之花](https://steamcommunity.com/sharedfiles/filedetails/?id=3632513108) by 夜莺Night
-- [Cyberpunk: Edgerunner-Lucy](https://steamcommunity.com/sharedfiles/filedetails/?id=3521337568) by 凉粥
-- [RedBull F1 2026](https://steamcommunity.com/sharedfiles/filedetails/?id=3648679058) by a bad driver
-- [流萤 · 仲夏萤火之约](https://steamcommunity.com/sharedfiles/filedetails/?id=3276911872) by 夜莺Night
-- [绝区零 · 艾莲乔](https://steamcommunity.com/sharedfiles/filedetails/?id=3288938880) by BIGDEECK
-- [Into The Abyss](https://steamcommunity.com/sharedfiles/filedetails/?id=3626305963) by Blloopy
-
-All artwork rights remain with their owners.
-
-</details>
 
 <p>
   <sub>

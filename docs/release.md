@@ -48,6 +48,14 @@ icon on `macos-26-intel` (working around Xcode 26 `actool` crashes on macOS 15),
 the app on the `namespace-profile-wallpapermachine-build` Namespace runner (macOS 15 with
 Xcode 26), then publishes the release and updates the Nix pin on `ubuntu-latest`.
 
+### README picture (`readme-picture.yml`)
+
+Once a release is published, `version.yml` and `release.yml` call this workflow. On `macos-26` it
+draws the released app's window over the bundled wallpaper (`scripts/readme_shot.py`) and replaces
+the single commit on the `readme-assets` branch, which the READMEs link to. A failure turns the run
+red, but the release is already out and the READMEs keep the previous picture. Run **README picture**
+by hand to draw it again.
+
 ### Release compiler cache
 
 Daily runs keep the renderer and C++ caches warm. The extra Xcode Release build and its

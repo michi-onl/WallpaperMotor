@@ -61,6 +61,11 @@ class TestXcodebuildCommand(unittest.TestCase):
         with patch.dict(runner.os.environ, {"WALLPAPER_MACHINE_WEB_REFERENCE": "/tmp/jobs.json"}):
             self.assertEqual(self.flag("-maximum-test-execution-time-allowance"), "3600")
 
+    def test_the_readme_picture_gets_time_for_its_frames(self):
+        with patch.dict(runner.os.environ, {
+            "WALLPAPER_MACHINE_WEB_REFERENCE": "", "WALLPAPER_MACHINE_README_SHOT": "/tmp/frames"}):
+            self.assertEqual(self.flag("-maximum-test-execution-time-allowance"), "600")
+
     def test_parallel_testing_is_on_by_default_and_can_be_turned_off(self):
         self.assertEqual(self.flag("-parallel-testing-enabled"), "YES")
         self.assertEqual(self.flag("-parallel-testing-enabled", parallel=False), "NO")
@@ -168,7 +173,7 @@ class OptInVariables(unittest.TestCase):
         self.assertEqual(
             set(runner.OPT_IN_VARIABLES),
             {"WALLPAPER_MACHINE_MEDIA_TESTS", "WALLPAPER_MACHINE_NETWORK_TESTS", "WALLPAPER_MACHINE_WEB_REFERENCE",
-             "WALLPAPER_MACHINE_STEAM_TOKEN_FILE"},
+             "WALLPAPER_MACHINE_STEAM_TOKEN_FILE", "WALLPAPER_MACHINE_README_SHOT"},
         )
 
     def test_a_set_layer_reaches_the_test_host_and_an_unset_one_does_not(self):

@@ -19,7 +19,7 @@
 </p>
 
 <p>
-  <a href="https://www.wallpapermachine.app"><img src="https://github.com/user-attachments/assets/df92d34d-b718-4d58-b8e9-b002c4915516" width="100%" alt="A mesa de um Mac alternando entre seis papéis de parede animados reproduzidos pelo WallpaperMachine: Chisaki sobre a água ondulante, Lucy na Lua, um carro de F1 da Red Bull na neve, Firefly ao entardecer, Ellen num ponto de ônibus na chuva e Into The Abyss, sob a barra de menus e o Dock do macOS."></a>
+  <a href="https://www.wallpapermachine.app"><img src="https://raw.githubusercontent.com/MMFoundation/WallpaperMachine/readme-assets/hero.webp" width="100%" alt="A janela do WallpaperMachine na mesa de um Mac, sobre o papel de parede animado Aurora Drift: Biblioteca, Listas de reprodução, Workshop da Steam, pixiv e Ajustes na barra lateral, uma grade de papéis de parede de exemplo com o ativo marcado, a pré-visualização e as opções dele no inspetor à direita, e o que está tocando na parte de baixo."></a>
 </p>
 
 <p>
@@ -33,10 +33,6 @@
   <img src="https://img.shields.io/badge/Apple_silicon-30363d" alt="Apple silicon (M1 ou posterior)">
   <a href="https://github.com/WallpaperMachine/WallpaperMachine/releases/latest"><img src="https://img.shields.io/github/v/release/WallpaperMachine/WallpaperMachine?label=version&labelColor=30363d&color=30363d" alt="Versão mais recente, com notas da versão e checksums"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/GPL--3.0-30363d" alt="Licença: GPL-3.0"></a>
-</p>
-
-<p>
-  <img src="https://github.com/user-attachments/assets/9526d41a-4764-4df9-a678-22d75982a7fd" width="100%" alt="A janela do WallpaperMachine na aparência escura: as abas Biblioteca, Workshop da Steam, pixiv e Ajustes no topo, uma grade de papéis de parede instalados com o ativo marcado, a pré-visualização, a verificação de compatibilidade e as opções do papel de parede ativo no inspetor à direita, e o que está tocando na parte de baixo.">
 </p>
 
 ## Início rápido
@@ -292,20 +288,6 @@ do Workshop pertencem aos seus criadores, e os recursos de cena vêm de um Wallp
 Engine que você tenha; o app não inclui nenhum dos dois.
 
 ---
-
-<details>
-<summary><sub>Papéis de parede exibidos no topo</sub></summary>
-
-- [千咲 · 不散的春之花](https://steamcommunity.com/sharedfiles/filedetails/?id=3632513108), de 夜莺Night
-- [Cyberpunk: Edgerunner-Lucy](https://steamcommunity.com/sharedfiles/filedetails/?id=3521337568), de 凉粥
-- [RedBull F1 2026](https://steamcommunity.com/sharedfiles/filedetails/?id=3648679058), de a bad driver
-- [流萤 · 仲夏萤火之约](https://steamcommunity.com/sharedfiles/filedetails/?id=3276911872), de 夜莺Night
-- [绝区零 · 艾莲乔](https://steamcommunity.com/sharedfiles/filedetails/?id=3288938880), de BIGDEECK
-- [Into The Abyss](https://steamcommunity.com/sharedfiles/filedetails/?id=3626305963), de Blloopy
-
-Todos os direitos das obras pertencem aos seus donos.
-
-</details>
 
 <p>
   <sub>
