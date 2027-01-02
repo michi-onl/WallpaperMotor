@@ -48,11 +48,11 @@ final class NativeVideoPlayerMediaTests: XCTestCase {
         surface = RuntimeSurfaceKey(kind: .desktopNativeVideo, displayID: 1, generation: 1)
     }
 
-    override func tearDown() async throws {
+    override func tearDownWithError() throws {
         player?.stop()
         player = nil
         if let directory { try? FileManager.default.removeItem(at: directory) }
-        try await super.tearDown()
+        try super.tearDownWithError()
     }
 
     /// A one-second 30 fps clip: long enough to observe time advancing, short

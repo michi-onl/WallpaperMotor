@@ -126,9 +126,9 @@ final class SettingsSectionsRenderTests: PanelTestCase {
     PanelLocale.shared.bind(to: store)
   }
 
-  override func tearDown() async throws {
+  override func tearDownWithError() throws {
     PanelLocale.shared.bind(to: .testHost)
-    try await super.tearDown()
+    try super.tearDownWithError()
   }
 
   // MARK: The pages
@@ -141,12 +141,10 @@ final class SettingsSectionsRenderTests: PanelTestCase {
         try bind(language: language)
         for section in Self.sections {
           controller.settings.select(section)
-          for dark in [false, true] {
+          for (size, dark) in PanelTestSupport.layouts(language, sizes: [Self.narrow, Self.wide]) {
             hosting.view.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
-            for size in [Self.narrow, Self.wide] {
-              settle(hosting, window, at: size)
-              assertLaysOut(hosting, in: size, "\(section) \(language) \(dark ? "dark" : "light") \(Int(size.width))")
-            }
+            settle(hosting, window, at: size)
+            assertLaysOut(hosting, in: size, "\(section) \(language) \(dark ? "dark" : "light") \(Int(size.width))")
           }
         }
       }

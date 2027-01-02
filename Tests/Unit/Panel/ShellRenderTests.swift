@@ -9,10 +9,10 @@ import XCTest
 /// sizes of full screen and Split View, and the narrow-window behaviour.
 @MainActor
 final class ShellRenderTests: PanelTestCase {
-  override func tearDown() async throws {
+  override func tearDownWithError() throws {
     // Each host bound the shared panel language to its own store.
     restoreSharedPanelLanguage()
-    try await super.tearDown()
+    try super.tearDownWithError()
   }
 
   private let longError =
@@ -32,21 +32,20 @@ final class ShellRenderTests: PanelTestCase {
     let store = try await busyStore()
     for language in AppLanguage.supported.map(\.tag) {
       try await withShellHost(store: store, language: language) { host in
-        for size in [NSSize(width: 760, height: 560), NSSize(width: 1240, height: 800)] {
-          for dark in [false, true] {
-            host.setDark(dark)
-            host.layout(at: size)
-            try await host.settle(250)
-            host.layout(at: size)
-            let measured = host.hosting.sizeThatFits(in: size)
-            let note = "\(language) \(Int(size.width)) \(dark ? "dark" : "light")"
-            XCTAssertEqual(measured.width, size.width, accuracy: 1, "\(note): accept the window width")
-            XCTAssertLessThanOrEqual(
-              measured.height, size.height + 1, "\(note): never force a taller window")
-            XCTAssertLessThanOrEqual(
-              host.widestSplitView, size.width + 1, "\(note): fit the window, not overflow it")
-            XCTAssertFalse(host.window.isVisible, "layout stays offscreen")
-          }
+        let sizes = [NSSize(width: 760, height: 560), NSSize(width: 1240, height: 800)]
+        for (size, dark) in PanelTestSupport.layouts(language, sizes: sizes) {
+          host.setDark(dark)
+          host.layout(at: size)
+          try await host.settle(250)
+          host.layout(at: size)
+          let measured = host.hosting.sizeThatFits(in: size)
+          let note = "\(language) \(Int(size.width)) \(dark ? "dark" : "light")"
+          XCTAssertEqual(measured.width, size.width, accuracy: 1, "\(note): accept the window width")
+          XCTAssertLessThanOrEqual(
+            measured.height, size.height + 1, "\(note): never force a taller window")
+          XCTAssertLessThanOrEqual(
+            host.widestSplitView, size.width + 1, "\(note): fit the window, not overflow it")
+          XCTAssertFalse(host.window.isVisible, "layout stays offscreen")
         }
       }
     }

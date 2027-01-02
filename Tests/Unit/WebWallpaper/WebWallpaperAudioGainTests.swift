@@ -10,7 +10,7 @@ import XCTest
 final class WebWallpaperAudioGainTests: XCTestCase {
     private var views: [WKWebView] = []
 
-    override func tearDown() async throws {
+    override func tearDownWithError() throws {
         WebWallpaperAudioOutput.webAudioGainEvaluator = nil
         WebWallpaperAudioOutput.mediaVolumeSupportOverride = nil
         for view in views {

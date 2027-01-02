@@ -10,7 +10,7 @@ import XCTest
 final class WebWallpaperIdleCallbackTests: XCTestCase {
   private var views: [WKWebView] = []
 
-  override func tearDown() async throws {
+  override func tearDownWithError() throws {
     views.removeAll()
   }
 

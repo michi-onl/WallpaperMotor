@@ -8,9 +8,9 @@ import XCTest
 /// Exercises the real settings pages without showing a window or changing system settings.
 @MainActor
 final class SettingsSearchRenderingTests: PanelTestCase {
-  override func tearDown() async throws {
+  override func tearDownWithError() throws {
     restoreSharedPanelLanguage()
-    try await super.tearDown()
+    try super.tearDownWithError()
   }
 
   private func host(_ controller: PanelController) -> (NSWindow, NSHostingController<AnyView>) {

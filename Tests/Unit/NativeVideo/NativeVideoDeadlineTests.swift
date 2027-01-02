@@ -10,12 +10,12 @@ final class NativeVideoDeadlineTests: XCTestCase {
     private let sleeper = ManualSleeper()
     private let gate = AsyncGate()
 
-    override func tearDown() async throws {
+    override func tearDownWithError() throws {
         // A test that left the operation suspended must not leave its task
         // behind.
         gate.open()
         sleeper.fireAll()
-        try await super.tearDown()
+        try super.tearDownWithError()
     }
 
     func testAnOperationThatFinishesFirstYieldsItsValueAndCancelsTheTimer() async {

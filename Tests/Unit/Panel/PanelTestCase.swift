@@ -11,9 +11,9 @@ import XCTest
 /// previews are tested with.
 @MainActor
 class PanelTestCase: XCTestCase {
-  override func setUp() async throws {
-    try await super.setUp()
-    await AccessibilityClient.connect()
+  override func setUpWithError() throws {
+    try super.setUpWithError()
+    AccessibilityClient.connect()
   }
 
   func makeStore(

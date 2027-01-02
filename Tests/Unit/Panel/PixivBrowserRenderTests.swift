@@ -255,7 +255,7 @@ final class PixivBrowserRenderTests: MediaPanelTestCase {
     for language in AppLanguage.supported.map(\.tag) {
       let hosted = try Hosted(test: self, language: language)
       try await loadAndSelect(hosted)
-      for size in sizes {
+      for (size, _) in PanelTestSupport.layouts(language, sizes: sizes, dark: false) {
         try await hosted.layout(at: size)
         assertFits(hosted, size, "\(language) \(Int(size.width))")
       }

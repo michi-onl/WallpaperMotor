@@ -6,14 +6,14 @@ import XCTest
 /// the inspector words with `L()` can be asserted whatever language the Mac running the tests uses.
 @MainActor
 class InspectorTestCase: PanelTestCase {
-  override func setUp() async throws {
-    try await super.setUp()
+  override func setUpWithError() throws {
+    try super.setUpWithError()
     PanelLocale.shared.bind(to: .english())
   }
 
-  override func tearDown() async throws {
+  override func tearDownWithError() throws {
     PanelLocale.shared.bind(to: .testHost)
-    try await super.tearDown()
+    try super.tearDownWithError()
   }
 
   /// An installed row, with only what the case at hand cares about.

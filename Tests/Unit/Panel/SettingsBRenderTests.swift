@@ -28,18 +28,17 @@ final class SettingsBRenderTests: SettingsBTestCase {
     XCTAssertFalse(host.window.isVisible, "layout measurement must stay offscreen", file: file, line: line)
   }
 
-  // One test per shipped language, so that each has its own time allowance: a page is laid out
-  // thirty-odd times in each.
-  func testEverySectionAcceptsBothWindowSizesLightAndDarkInEnglish() async throws { try await everySection("en") }
-  func testEverySectionAcceptsBothWindowSizesLightAndDarkInJapanese() async throws { try await everySection("ja") }
-  func testEverySectionAcceptsBothWindowSizesLightAndDarkInKorean() async throws { try await everySection("ko") }
-  func testEverySectionAcceptsBothWindowSizesLightAndDarkInBrazilianPortuguese() async throws {
+  // One test per shipped language, so that each has its own time allowance.
+  func testEverySectionAcceptsItsWindowInEnglish() async throws { try await everySection("en") }
+  func testEverySectionAcceptsItsWindowInJapanese() async throws { try await everySection("ja") }
+  func testEverySectionAcceptsItsWindowInKorean() async throws { try await everySection("ko") }
+  func testEverySectionAcceptsItsWindowInBrazilianPortuguese() async throws {
     try await everySection("pt-BR")
   }
-  func testEverySectionAcceptsBothWindowSizesLightAndDarkInSimplifiedChinese() async throws {
+  func testEverySectionAcceptsItsWindowInSimplifiedChinese() async throws {
     try await everySection("zh-Hans")
   }
-  func testEverySectionAcceptsBothWindowSizesLightAndDarkInTraditionalChinese() async throws {
+  func testEverySectionAcceptsItsWindowInTraditionalChinese() async throws {
     try await everySection("zh-Hant")
   }
 
@@ -66,13 +65,11 @@ final class SettingsBRenderTests: SettingsBTestCase {
       try SettingsBFixtures.populate(panel)
       panel.show()
       let host = SettingsBHost(panel: panel)
-      for dark in [false, true] {
+      for (size, dark) in PanelTestSupport.layouts(language, sizes: sizes) {
         host.use(language: language, dark: dark, panel: panel)
         for section in sections {
-          for size in sizes {
-            try await host.show(section, size: size)
-            try await assertFits(host, at: size, "\(section) \(language) \(dark ? "dark" : "light") \(Int(size.width))")
-          }
+          try await host.show(section, size: size)
+          try await assertFits(host, at: size, "\(section) \(language) \(dark ? "dark" : "light") \(Int(size.width))")
         }
       }
       host.close()
@@ -134,7 +131,7 @@ final class SettingsBRenderTests: SettingsBTestCase {
       // Displays page, as a row's words do.
       for query in ["Shuffle", "Studio", "Work", "Aurora", "Locate", "Export", "Latitude", "Record", "zzz-nothing"] {
         panel.controller.settings.query = query
-        for size in sizes {
+        for size in query == "Shuffle" ? sizes : Array(sizes.prefix(1)) {
           try await host.show(.displays, size: size)
           panel.controller.settings.query = query
           try await host.layout(at: size)

@@ -39,7 +39,7 @@ final class WorkshopBrowserRenderTests: MediaPanelTestCase {
 
   private func settle(_ host: PanelHost, size: NSSize) async throws {
     host.layout(at: size)
-    try await host.settle(0.35)
+    try await PanelTestSupport.still(host.hosting.view, atMost: .milliseconds(350))
     host.layout(at: size)
   }
 
@@ -178,14 +178,13 @@ final class WorkshopBrowserRenderTests: MediaPanelTestCase {
       panel.store.workshopOrigins.setVerifiedForTesting([items[1].id])
       controller.favoriteIDs = [items[1].id]
       try await controller.requestDownload(item: items[2])
-      for appearance in [NSAppearance.Name.aqua, .darkAqua] {
-        for size in [NSSize(width: 760, height: 560), NSSize(width: 1240, height: 800)] {
-          let host = PanelHost(controller: controller)
-          host.appearance(appearance)
-          try await settle(host, size: size)
-          assertFits(host, size, "\(language) \(appearance.rawValue) \(Int(size.width))")
-          host.close()
-        }
+      let sizes = [NSSize(width: 760, height: 560), NSSize(width: 1240, height: 800)]
+      for (size, dark) in PanelTestSupport.layouts(language, sizes: sizes) {
+        let host = PanelHost(controller: controller)
+        host.appearance(dark ? .darkAqua : .aqua)
+        try await settle(host, size: size)
+        assertFits(host, size, "\(language) \(dark ? "dark" : "light") \(Int(size.width))")
+        host.close()
       }
     }
   }
@@ -204,24 +203,19 @@ final class WorkshopBrowserRenderTests: MediaPanelTestCase {
     host.close()
   }
 
-  func testApplicationAndAssetFiltersFitInEveryLanguageInLightAppearance() async throws {
-    try await assertApplicationAndAssetFiltersFit(appearance: .aqua)
-  }
-
-  func testApplicationAndAssetFiltersFitInEveryLanguageInDarkAppearance() async throws {
-    try await assertApplicationAndAssetFiltersFit(appearance: .darkAqua)
-  }
-
-  private func assertApplicationAndAssetFiltersFit(appearance: NSAppearance.Name) async throws {
+  func testApplicationAndAssetFiltersFitInEveryLanguage() async throws {
     for language in AppLanguage.supported.map(\.tag) {
       let panel = try await makePanel(language: language)
       panel.controller.shell.setFiltersShown(true)
       let host = PanelHost(controller: panel.controller)
       defer { host.close() }
-      host.appearance(appearance)
-      for size in [NSSize(width: 760, height: 560), NSSize(width: 1240, height: 800)] {
+      let sizes = [NSSize(width: 760, height: 560), NSSize(width: 1240, height: 800)]
+      for (size, dark) in PanelTestSupport.layouts(language, sizes: sizes) {
+        host.appearance(dark ? .darkAqua : .aqua)
         try await settle(host, size: size)
-        assertFits(host, size, "\(language) \(appearance.rawValue) filters \(Int(size.width))")
+        assertFits(host, size, "\(language) \(dark ? "dark" : "light") filters \(Int(size.width))")
+        // Reading the labels takes most of the test, and they depend only on the language.
+        guard size == sizes[0], !dark else { continue }
         // Filters are in the page's accessibility tree. Walking every AppKit subview
         // separately repeats SwiftUI's same accessibility subtree at each nesting level.
         let found = Set(AccessibilityElement(object: host.hosting.view).all().map(\.text))

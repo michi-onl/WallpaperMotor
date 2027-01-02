@@ -8,12 +8,12 @@ final class PixivDownloadQueueTests: XCTestCase {
     private var root: URL!
     private var library: URL { root.appendingPathComponent("Library", isDirectory: true) }
 
-    override func setUp() async throws {
+    override func setUpWithError() throws {
         root = FileManager.default.temporaryDirectory.appendingPathComponent("pixiv-queue-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
     }
 
-    override func tearDown() async throws {
+    override func tearDownWithError() throws {
         try? FileManager.default.removeItem(at: root)
     }
 

@@ -1235,14 +1235,14 @@ final class NativeVideoWallpaperHostTests: XCTestCase {
         openedAtTeardown = []
     }
 
-    override func tearDown() async throws {
+    override func tearDownWithError() throws {
         // A probe still suspended on its gate belongs to a task that would
         // otherwise outlive the test.
         openedAtTeardown.forEach { $0.open() }
         sleeper.fireAll()
         temporaryFolders.forEach { try? FileManager.default.removeItem(at: $0) }
         temporaryFolders = []
-        try await super.tearDown()
+        try super.tearDownWithError()
     }
 
     func testAWallpaperTheBackendCannotHonourIsHandedBack() async {

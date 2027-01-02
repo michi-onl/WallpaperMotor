@@ -12,7 +12,7 @@ final class WorkshopSearchTranslatorTests: XCTestCase {
     private var defaults: UserDefaults!
     private var appLanguage = AppLanguage.english
 
-    override func setUp() async throws {
+    override func setUpWithError() throws {
         backend = FakeTranslation()
         backend.answers = ["猫": "cat", "風景": "landscape", "初音ミク": "Hatsune Miku", "gato preto": "black cat"]
         defaults = try TemporaryDefaults.make(for: self).defaults

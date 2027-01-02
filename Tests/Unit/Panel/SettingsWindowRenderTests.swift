@@ -10,9 +10,9 @@ import XCTest
 /// it has to fit in.
 @MainActor
 final class SettingsWindowRenderTests: PanelTestCase {
-  override func tearDown() async throws {
+  override func tearDownWithError() throws {
     restoreSharedPanelLanguage()
-    try await super.tearDown()
+    try super.tearDownWithError()
   }
 
   /// The smallest window's width at the heights where a page that asked for width made AppKit loop

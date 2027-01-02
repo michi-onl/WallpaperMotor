@@ -11,10 +11,10 @@ import XCTest
 /// the title bar) is listed in the guide's contract.
 @MainActor
 final class WelcomeRenderTests: PanelTestCase {
-  override func tearDown() async throws {
+  override func tearDownWithError() throws {
     // Each harness bound the shared panel language to its own store.
     PanelLocale.shared.bind(to: .testHost)
-    try await super.tearDown()
+    try super.tearDownWithError()
   }
 
   private let sizes = [NSSize(width: 760, height: 560), NSSize(width: 1240, height: 800)]
@@ -36,14 +36,18 @@ final class WelcomeRenderTests: PanelTestCase {
     XCTAssertFalse(harness.window.isVisible, "\(context): layout must stay offscreen", file: file, line: line)
   }
 
-  /// Every page, in the two sizes that matter, in every language: no page asks for a larger window
-  /// (a page that is taller than its card scrolls), and the guide the host shows is the one asked for.
+  /// Every page in every language: no page asks for a larger window (a page that is taller than its
+  /// card scrolls), and the guide the host shows is the one asked for. In the smallest window, Skip
+  /// setup sits at the card's top right on every page but Start, clear of the progress dots; Start,
+  /// where Start using the app ends the guide, has none.
   func testEveryPageFitsTheSmallestAndTheDefaultWindowInEveryLanguage() async throws {
     try await withPanel(welcomeSeen: false) { panel in
       panel.controller.updater.isAvailable = true
+      let harness = try WelcomeRenderHarness(panel: panel)
+      defer { harness.close() }
       for language in AppLanguage.supported.map(\.tag) {
-        let harness = try WelcomeRenderHarness(panel: panel, language: language)
-        for size in sizes {
+        try panel.controller.appLanguage.set(language)
+        for (size, _) in PanelTestSupport.layouts(language, sizes: sizes, dark: false) {
           try await harness.layout(at: size)
           XCTAssertTrue(panel.controller.welcome.isOpen, "The host opens the guide by itself")
           for step in WelcomeStep.allCases {
@@ -51,11 +55,29 @@ final class WelcomeRenderTests: PanelTestCase {
             try await harness.layout(at: size)
             XCTAssertEqual(panel.controller.welcome.step, step)
             assertFits(harness, at: size, "\(language) \(step) at \(Int(size.width))")
+            if size == sizes[0] { try assertSkipSetupIsClear(harness, on: step, language) }
           }
           panel.controller.welcome.go(to: .language)
         }
-        harness.close()
       }
+    }
+  }
+
+  private func assertSkipSetupIsClear(_ harness: WelcomeRenderHarness, on step: WelcomeStep, _ language: String) throws {
+    let tree = AccessibilityElement(object: harness.hosting.view).all()
+    let skip = tree.first { $0.identifier == "welcome-skip-setup" }
+    if step.isLast {
+      XCTAssertNil(skip, "\(language): no Skip setup on Start")
+      return
+    }
+    let button = try XCTUnwrap(skip, "\(language) \(step): Skip setup is drawn")
+    XCTAssertEqual(button.role, NSAccessibility.Role.button.rawValue, "\(language) \(step)")
+    let dotNames = Set(WelcomeStep.allCases.map(\.name))
+    let dots = tree.filter { dotNames.contains($0.label) && $0.role == NSAccessibility.Role.button.rawValue }
+    XCTAssertEqual(dots.count, WelcomeStep.allCases.count, "\(language) \(step): every dot is reachable")
+    for dot in dots {
+      XCTAssertFalse(
+        button.frame.intersects(dot.frame), "\(language) \(step): Skip setup covers the \(dot.label) dot")
     }
   }
 
@@ -286,40 +308,6 @@ final class WelcomeRenderTests: PanelTestCase {
   }
 
   // MARK: Skip setup
-
-  /// Skip setup sits at the card's top right on every page but Start, clear of the progress dots,
-  /// in the smallest window and in every language; Start, where Start using the app ends the
-  /// guide, has none.
-  func testSkipSetupSitsBesideTheProgressOnEveryPageButStart() async throws {
-    try await withPanel(welcomeSeen: false) { panel in
-      let model = panel.controller.welcome
-      for language in AppLanguage.supported.map(\.tag) {
-        let harness = try WelcomeRenderHarness(panel: panel, language: language)
-        try await harness.layout(at: sizes[0])
-        let dotNames = Set(WelcomeStep.allCases.map(\.name))
-        for step in WelcomeStep.allCases {
-          model.go(to: step)
-          try await harness.layout(at: sizes[0])
-          let tree = AccessibilityElement(object: harness.hosting.view).all()
-          let skip = tree.first { $0.identifier == "welcome-skip-setup" }
-          if step.isLast {
-            XCTAssertNil(skip, "\(language): no Skip setup on Start")
-            continue
-          }
-          let button = try XCTUnwrap(skip, "\(language) \(step): Skip setup is drawn")
-          XCTAssertEqual(button.role, NSAccessibility.Role.button.rawValue, "\(language) \(step)")
-          let dots = tree.filter { dotNames.contains($0.label) && $0.role == NSAccessibility.Role.button.rawValue }
-          XCTAssertEqual(dots.count, WelcomeStep.allCases.count, "\(language) \(step): every dot is reachable")
-          for dot in dots {
-            XCTAssertFalse(
-              button.frame.intersects(dot.frame), "\(language) \(step): Skip setup covers the \(dot.label) dot")
-          }
-        }
-        model.go(to: .language)
-        harness.close()
-      }
-    }
-  }
 
   /// Escape presses Skip setup, the button's cancel shortcut: it ends a guide with nothing unsaved,
   /// and on Start, where there is no Skip setup, it does nothing.

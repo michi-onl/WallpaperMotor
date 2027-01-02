@@ -23,7 +23,7 @@ final class ActivationLogTests: XCTestCase {
         try await store.refreshAllAsync()
     }
 
-    override func tearDown() async throws {
+    override func tearDownWithError() throws {
         if let previousHome { setenv("WALLPAPER_MACHINE_HOME", previousHome, 1) } else { unsetenv("WALLPAPER_MACHINE_HOME") }
         try FileManager.default.removeItem(at: root)
     }

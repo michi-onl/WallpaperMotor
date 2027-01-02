@@ -9,9 +9,9 @@ import XCTest
 /// window, and the controls it draws reach the controller (sliders by key, VoiceOver and pointer).
 @MainActor
 final class InspectorRenderTests: InspectorTestCase {
-  override func tearDown() async throws {
+  override func tearDownWithError() throws {
     PanelLocale.shared.bind(to: .testHost)
-    try await super.tearDown()
+    try super.tearDownWithError()
   }
 
   private func settle(_ milliseconds: Int = 300) async throws {
@@ -77,8 +77,7 @@ final class InspectorRenderTests: InspectorTestCase {
     for language in AppLanguage.supported.map(\.tag) {
       let languages = AppLanguageStore(defaults: TemporaryDefaults.makeForCurrentTest().defaults, systemLanguages: [language])
       PanelLocale.shared.bind(to: languages)
-      for dark in [false, true] {
-        let size = NSSize(width: 320, height: 800)
+      for (size, dark) in PanelTestSupport.layouts(language, sizes: [NSSize(width: 320, height: 800)]) {
         let hosting = NSHostingController(rootView: AnyView(
           InspectorHeader(row: row, applyIsPrimary: true).padding(16)
             .environment(fixture.controller)
@@ -90,7 +89,7 @@ final class InspectorRenderTests: InspectorTestCase {
         window.isReleasedWhenClosed = false
         window.contentViewController = hosting
         hosting.view.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
-        try await settle()
+        try await PanelTestSupport.still(hosting.view, atMost: .milliseconds(300))
         hosting.view.layoutSubtreeIfNeeded()
         let elements = AccessibilityElement.everything(in: hosting.view)
         let text = Set(elements.map(\.text))
@@ -138,24 +137,23 @@ final class InspectorRenderTests: InspectorTestCase {
       let languages = AppLanguageStore(
         defaults: TemporaryDefaults.makeForCurrentTest().defaults, systemLanguages: [language])
       PanelLocale.shared.bind(to: languages)
-      for dark in [false, true] {
-        for size in [NSSize(width: 760, height: 560), NSSize(width: 1240, height: 800)] {
-          let (window, hosting) = windowHosting(fixture, size: size, dark: dark)
-          try await settle()
-          hosting.view.layoutSubtreeIfNeeded()
-          let measured = hosting.sizeThatFits(in: size)
-          XCTAssertLessThanOrEqual(
-            measured.width, size.width + 1,
-            "\(language) \(dark ? "dark" : "light"): the inspector must not ask for more width")
-          XCTAssertLessThanOrEqual(
-            measured.height, size.height + 1, "\(language): and it scrolls, so no more height")
-          XCTAssertFalse(window.isVisible, "layout stays offscreen")
-          XCTAssertFalse(
-            views(PanelNSSlider.self, in: hosting.view).isEmpty,
-            "\(language): the options were drawn, not just the loading line")
-          window.contentViewController = nil
-          window.close()
-        }
+      let sizes = [NSSize(width: 760, height: 560), NSSize(width: 1240, height: 800)]
+      for (size, dark) in PanelTestSupport.layouts(language, sizes: sizes) {
+        let (window, hosting) = windowHosting(fixture, size: size, dark: dark)
+        try await PanelTestSupport.still(hosting.view, atMost: .milliseconds(300))
+        hosting.view.layoutSubtreeIfNeeded()
+        let measured = hosting.sizeThatFits(in: size)
+        XCTAssertLessThanOrEqual(
+          measured.width, size.width + 1,
+          "\(language) \(dark ? "dark" : "light"): the inspector must not ask for more width")
+        XCTAssertLessThanOrEqual(
+          measured.height, size.height + 1, "\(language): and it scrolls, so no more height")
+        XCTAssertFalse(window.isVisible, "layout stays offscreen")
+        XCTAssertFalse(
+          views(PanelNSSlider.self, in: hosting.view).isEmpty,
+          "\(language): the options were drawn, not just the loading line")
+        window.contentViewController = nil
+        window.close()
       }
     }
     await fixture.shutdown()
@@ -180,7 +178,7 @@ final class InspectorRenderTests: InspectorTestCase {
       let languages = AppLanguageStore(
         defaults: TemporaryDefaults.makeForCurrentTest().defaults, systemLanguages: [language])
       PanelLocale.shared.bind(to: languages)
-      for dark in [false, true] {
+      for (size, dark) in PanelTestSupport.layouts(language, sizes: [size]) {
         let (window, hosting) = windowHosting(fixture, size: size, dark: dark)
         try await settle()
         hosting.view.layoutSubtreeIfNeeded()
@@ -229,7 +227,8 @@ final class InspectorRenderTests: InspectorTestCase {
       hosting.sizingOptions = []
       hosting.sceneBridgingOptions = [.toolbars, .title]
       let window = ControlPanelWindow.make(contentViewController: hosting, delegate: nil)
-      for size in [ControlPanelWindow.minimumContentSize, ControlPanelWindow.initialContentSize] {
+      let sizes = [ControlPanelWindow.minimumContentSize, ControlPanelWindow.initialContentSize]
+      for (size, _) in PanelTestSupport.layouts(language, sizes: sizes, dark: false) {
         window.setContentSize(size)
         window.layoutIfNeeded()
         hosting.view.layoutSubtreeIfNeeded()
@@ -346,10 +345,8 @@ final class InspectorRenderTests: InspectorTestCase {
     ]
     // The inspector draws its cards 16 points in from either edge of its column.
     let inner = InspectorColumn<EmptyView>.widths.lowerBound - 2 * 16
-    /// The width of each button of `card` named in `names`, drawn `width` points wide.
-    func buttons(_ card: AnyView, names: [String], width: CGFloat) async throws -> [String: CGFloat] {
-      let (window, view) = fixture.host(size: NSSize(width: width, height: 640)) { card }
-      try await settle()
+    /// The width of each button named in `names` in the settled `view`, whose window then closes.
+    func buttons(_ window: NSWindow, _ view: NSView, names: [String]) -> [String: CGFloat] {
       view.layoutSubtreeIfNeeded()
       var found: [String: CGFloat] = [:]
       for element in AccessibilityElement(object: view).all()
@@ -364,10 +361,15 @@ final class InspectorRenderTests: InspectorTestCase {
       let languages = AppLanguageStore(
         defaults: TemporaryDefaults.makeForCurrentTest().defaults, systemLanguages: [language])
       PanelLocale.shared.bind(to: languages)
-      for (name, keys, card) in cards {
+      // Every card is hosted before the wait, so that one wait settles them all.
+      let hosts = cards.map { card in
+        [inner, 1000].map { width in fixture.host(size: NSSize(width: width, height: 640)) { card.card } }
+      }
+      try await settle()
+      for ((name, keys, _), host) in zip(cards, hosts) {
         let names = keys.map { L(String.LocalizationValue($0)) }
-        let drawn = try await buttons(card, names: names, width: inner)
-        let roomy = try await buttons(card, names: names, width: 1000)
+        let drawn = buttons(host[0].window, host[0].view, names: names)
+        let roomy = buttons(host[1].window, host[1].view, names: names)
         XCTAssertEqual(Set(drawn.keys), Set(names), "\(language) \(name): every button is drawn")
         for label in names {
           let wanted = try XCTUnwrap(roomy[label], "\(language) \(name): \(label)")

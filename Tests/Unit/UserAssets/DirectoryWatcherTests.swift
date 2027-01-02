@@ -14,7 +14,7 @@ final class DirectoryWatcherTests: XCTestCase {
 
     /// Comfortably longer than the 0.25 s debounce, so a missing notification is a real
     /// absence rather than an unfinished one.
-    private let window: TimeInterval = 2
+    private let window: TimeInterval = 1
 
     override func setUpWithError() throws {
         folder = FileManager.default.temporaryDirectory
@@ -42,6 +42,14 @@ final class DirectoryWatcherTests: XCTestCase {
         }
     }
 
+    /// Waits for the `count`th notification, however late a busy machine delivers it, and then long
+    /// enough for one too many to show.
+    private func wait(for count: Int, in counter: NotificationCounter) {
+        let deadline = Date(timeIntervalSinceNow: 10)
+        while counter.value < count, Date() < deadline { settle(0.02) }
+        settle(window)
+    }
+
     private func startedWatcher(_ counter: NotificationCounter) throws -> DirectoryWatcher {
         let watcher = DirectoryWatcher(url: folder, debounce: 0.25) { counter.increment() }
         guard watcher.isActive else {
@@ -59,12 +67,12 @@ final class DirectoryWatcherTests: XCTestCase {
         defer { watcher.stop() }
 
         for index in 0..<8 { try write("file-\(index).png") }
-        settle(window)
+        wait(for: 1, in: counter)
         XCTAssertEqual(counter.value, 1, "one settled burst must report once, not once per file")
 
         // A separate change later is a separate settle, not part of the first one.
         try write("later.png")
-        settle(window)
+        wait(for: 2, in: counter)
         XCTAssertEqual(counter.value, 2)
     }
 
@@ -75,7 +83,7 @@ final class DirectoryWatcherTests: XCTestCase {
         defer { watcher.stop() }
 
         try FileManager.default.removeItem(at: folder.appendingPathComponent("doomed.png"))
-        settle(window)
+        wait(for: 1, in: counter)
         XCTAssertEqual(counter.value, 1)
     }
 

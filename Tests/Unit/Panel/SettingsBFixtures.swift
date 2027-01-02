@@ -11,14 +11,14 @@ class SettingsBTestCase: PanelTestCase {
   /// For the number formatting a model type takes as an argument.
   let english = Locale(identifier: "en_US")
 
-  override func setUp() async throws {
-    try await super.setUp()
+  override func setUpWithError() throws {
+    try super.setUpWithError()
     PanelLocale.shared.bind(to: .english())
   }
 
-  override func tearDown() async throws {
+  override func tearDownWithError() throws {
     PanelLocale.shared.bind(to: .testHost)
-    try await super.tearDown()
+    try super.tearDownWithError()
   }
 }
 
@@ -129,7 +129,7 @@ final class SettingsBHost {
     window.setContentSize(size)
     window.layoutIfNeeded()
     hosting.view.layoutSubtreeIfNeeded()
-    try await Task.sleep(for: .milliseconds(300))
+    try await PanelTestSupport.still(hosting.view, atMost: .milliseconds(300))
     window.layoutIfNeeded()
     hosting.view.layoutSubtreeIfNeeded()
     try await Task.sleep(for: .milliseconds(100))

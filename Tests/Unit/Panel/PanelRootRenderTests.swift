@@ -77,10 +77,10 @@ final class PanelRootRenderTests: PanelTestCase {
     }
   }
 
-  override func tearDown() async throws {
+  override func tearDownWithError() throws {
     // Each harness bound the shared panel language to its own store.
     PanelLocale.shared.bind(to: .testHost)
-    try await super.tearDown()
+    try super.tearDownWithError()
   }
 
   private func settle() async throws { try await Task.sleep(for: .milliseconds(300)) }
@@ -91,12 +91,13 @@ final class PanelRootRenderTests: PanelTestCase {
     let store = makeStore().store
     for language in AppLanguage.supported.map(\.tag) {
       let harness = try Harness(test: self, store: store, language: language)
-      for size in [
+      let sizes = [
         NSSize(width: 760, height: 560), NSSize(width: 960, height: 640),
         NSSize(width: 1240, height: 800),
-      ] {
+      ]
+      for (size, _) in PanelTestSupport.layouts(language, sizes: sizes, dark: false) {
         harness.layout(at: size)
-        try await settle()
+        try await PanelTestSupport.still(harness.hosting.view, atMost: .milliseconds(300))
         harness.layout(at: size)
         let measured = harness.hosting.sizeThatFits(in: size)
         XCTAssertEqual(

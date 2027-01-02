@@ -106,7 +106,7 @@ final class ShellBannersTests: PanelTestCase {
     try await withPanel { panel in
       configureHeld(panel, held: [])
       panel.controller.errors.report(WallpaperActionError(message: "The engine is unavailable."))
-      await AccessibilityClient.connect()
+      AccessibilityClient.connect()
       let hosting = NSHostingView(rootView: PanelBanners().environment(panel.controller).frame(width: 640))
       let window = NSWindow(
         contentRect: NSRect(x: 0, y: 0, width: 640, height: 120), styleMask: [.borderless],

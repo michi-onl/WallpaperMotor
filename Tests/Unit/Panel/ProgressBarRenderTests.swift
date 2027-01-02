@@ -9,20 +9,20 @@ import XCTest
 final class ProgressBarRenderTests: XCTestCase {
   private var windows: [NSWindow] = []
 
-  override func setUp() async throws {
-    try await super.setUp()
+  override func setUpWithError() throws {
+    try super.setUpWithError()
     // SwiftUI builds no accessibility elements for hosted content until a client has asked the app
     // something, and the first check reads that tree.
-    await AccessibilityClient.connect()
+    AccessibilityClient.connect()
   }
 
-  override func tearDown() async throws {
+  override func tearDownWithError() throws {
     for window in windows {
       window.contentView = nil
       window.close()
     }
     windows.removeAll()
-    try await super.tearDown()
+    try super.tearDownWithError()
   }
 
   private func host(_ view: some View, controlSize: ControlSize) -> NSView {

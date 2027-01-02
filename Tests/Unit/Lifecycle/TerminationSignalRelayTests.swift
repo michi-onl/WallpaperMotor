@@ -257,7 +257,8 @@ final class TerminationSignalRelayTests: XCTestCase {
             }
             let deadline = Date().addingTimeInterval(10)
             while !ran.raised, Date() < deadline {
-                _ = RunLoop.main.run(mode: mode, before: deadline)
+                // Running a block does not end the pass, so a pass up to the deadline would sleep through it.
+                _ = RunLoop.main.run(mode: mode, before: Date().addingTimeInterval(0.05))
             }
             XCTAssertTrue(ran.raised, "the request was not delivered in \(mode.rawValue)")
         }

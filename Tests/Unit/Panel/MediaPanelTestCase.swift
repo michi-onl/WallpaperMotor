@@ -25,14 +25,14 @@ class MediaPanelTestCase: PanelTestCase {
     return folder
   }
 
-  override func setUp() async throws {
-    try await super.setUp()
+  override func setUpWithError() throws {
+    try super.setUpWithError()
     PanelLocale.shared.bind(to: .english())
   }
 
-  override func tearDown() async throws {
+  override func tearDownWithError() throws {
     PanelLocale.shared.bind(to: .testHost)
-    try await super.tearDown()
+    try super.tearDownWithError()
   }
 
   /// `withPanel` over a pixiv of the test's own, for a test whose answers depend on the request

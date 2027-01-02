@@ -417,7 +417,8 @@ class IdleWorktreeTests(unittest.TestCase):
 
     def git(self, directory, *arguments):
         subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false",
-                        "-C", str(directory), *arguments], check=True, capture_output=True,
+                        # Background maintenance makes and removes files while `age` walks the tree.
+                        "-c", "maintenance.auto=false", "-C", str(directory), *arguments], check=True, capture_output=True,
                        env={"PATH": os.environ["PATH"], "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"})
 
     def build_output(self, checkout):

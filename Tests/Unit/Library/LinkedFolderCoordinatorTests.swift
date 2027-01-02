@@ -75,7 +75,7 @@ final class LinkedFolderCoordinatorTests: XCTestCase {
   private var coordinator: LinkedFolderCoordinator!
   private let watcherStopped = AsyncGate()
 
-  override func setUp() async throws {
+  override func setUpWithError() throws {
     root = FileManager.default.temporaryDirectory.appendingPathComponent(
       "linked-folder-tests-\(UUID().uuidString)", isDirectory: true)
     try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
@@ -116,7 +116,7 @@ final class LinkedFolderCoordinatorTests: XCTestCase {
     }
   }
 
-  override func tearDown() async throws {
+  override func tearDownWithError() throws {
     coordinator.stop()
     try? FileManager.default.removeItem(at: root)
   }

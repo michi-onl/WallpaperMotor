@@ -12,10 +12,10 @@ final class WebMVideoWallpaperWindowTests: XCTestCase {
   private var windows: [WebMVideoWallpaperWindow] = []
   private let frame = NSRect(x: 0, y: 0, width: 320, height: 200)
 
-  override func tearDown() async throws {
+  override func tearDownWithError() throws {
     for window in windows { window.stop() }
     windows.removeAll()
-    try await super.tearDown()
+    try super.tearDownWithError()
   }
 
   private func makeWindow(file: WebMFile?, url: URL = URL(fileURLWithPath: "/nonexistent.webm"), paused: Bool = false)
