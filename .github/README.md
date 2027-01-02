@@ -29,7 +29,7 @@ Based on upstream [main (b3fb99c)](https://github.com/MMFoundation/WallpaperMach
 | build: stamp the commit without rebuilding the Rust bridge | [`fix/stamp-commit-outside-rust`](https://github.com/michi-onl/WallpaperMotor/compare/main...fix/stamp-commit-outside-rust) | Not proposed yet |
 | test: run the script tests beside the Xcode build | [`test/run-script-tests-beside-the-build`](https://github.com/michi-onl/WallpaperMotor/compare/main...test/run-script-tests-beside-the-build) | Not proposed yet |
 | Stop two Steam tests from failing under load | [`test/fix-flaky-steam-tests`](https://github.com/michi-onl/WallpaperMotor/compare/main...test/fix-flaky-steam-tests) | Not proposed yet |
-| Subscribe to the selected wallpapers on Steam | [`de/wallpapermotor-strings`](https://github.com/michi-onl/WallpaperMotor/compare/feat/tidy-menu-bar-panel...de/wallpapermotor-strings), stacked on `feat/tidy-menu-bar-panel` | Not proposed yet |
+| Translate WallpaperMotor's own strings into German | [`de/wallpapermotor-strings`](https://github.com/michi-onl/WallpaperMotor/compare/feat/tidy-menu-bar-panel...de/wallpapermotor-strings), stacked on `feat/tidy-menu-bar-panel` | Not proposed yet |
 | i18n(de): add German translation draft | [`de/german-translation`](https://github.com/michi-onl/WallpaperMotor/compare/main...de/german-translation) | Not proposed yet |
 
 These branches are not in the build:
