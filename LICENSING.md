@@ -74,7 +74,7 @@ does not pass through MMFoundation's Open Collective. Sponsoring MMFoundation th
 a gift that buys nothing in return ([SPONSORS.md](SPONSORS.md)).
 
 A listing on the website's thank-you wall and in the
-[README's list](README.md#thank-you-to-every-priority-support-member) is not part of
+[README's list](README.md#priority-support-members) is not part of
 the purchase. People who bought Priority Support under its earlier name, Supporter,
 were promised that listing and keep it. A new buyer may turn the same listing on as a
 courtesy; it is off by default and not part of what they buy.

@@ -29,7 +29,7 @@ every month. The money goes to MMFoundation and backs its work on WallpaperMachi
 and OhMyShot. Every contribution, and every expense with its receipt, is public
 there. The tiers are recognition only: sponsoring unlocks nothing, and the app stays
 the same for everyone. Sponsors appear in the
-[README](README.md#sponsors-on-open-collective), a company with its logo and a link and
+[README](README.md#sponsors), a company with its logo and a link and
 a person with their avatar, as Open Collective draws them.
 
 ## Priority Support.
@@ -66,7 +66,7 @@ links the purchase to you.
 People who bought Priority Support under its earlier name, Supporter, were promised
 a sponsor place: a name and picture on the website's
 [thank-you wall](https://www.wallpapermachine.app/#sponsors) and in the
-[README's list](README.md#thank-you-to-every-priority-support-member). That listing
+[README's list](README.md#priority-support-members). That listing
 stays, and they can still change it from their account.
 
 New buyers can choose to appear on the thank-you wall. It's off by default and isn't
