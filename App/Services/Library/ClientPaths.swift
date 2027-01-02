@@ -110,6 +110,8 @@ enum ClientPaths {
     static var settledPosterCacheURL: URL { cacheURL.appendingPathComponent("SettledPosters", isDirectory: true) }
     /// A still of each wallpaper as it last looked on a desktop, for pictures larger than its preview.
     static var wallpaperStillCacheURL: URL { cacheURL.appendingPathComponent("WallpaperStills", isDirectory: true) }
+    /// The model that sorts wallpapers (`WallpaperClassifier`), downloaded when a sorting is turned on.
+    static var sortingModelURL: URL { cacheURL.appendingPathComponent("SortingModel", isDirectory: true) }
     /// Cached post-download/post-import background compatibility pre-check verdicts.
     static var compatibilityCacheURL: URL { cacheURL.appendingPathComponent("CompatibilityCache.json") }
     /// The saved Steam sign-in. Kept out of backups so a token never travels to a backup drive.

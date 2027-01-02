@@ -493,6 +493,8 @@ final class PanelFixture {
   /// What the controller built next switches and pauses in Settings › Library & Steam; nil leaves
   /// the rows out, as in the panels of most tests.
   var stillRendering: WallpaperStillBaker?
+  /// What the controller built next sorts wallpapers with; empty leaves the switches out.
+  var sorters: [WallpaperSorter] = []
 
   /// A controller over this fixture's stores. The fixture builds one on first use; a test that
   /// needs the panel reopened over the same stores builds another.
@@ -521,6 +523,7 @@ final class PanelFixture {
       spaces: self.spaces, systemConditions: systemConditions,
       searchTranslation: .fake(defaults: defaults, backend: translation, language: language))
     controller.stillRendering = stillRendering
+    controller.sorters = sorters
     controller.signInToPixiv = { nil }
     return controller
   }
