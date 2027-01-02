@@ -140,7 +140,9 @@ the window.
   [daily count](docs/features/telemetry.md#daily-active-count) that it ran that day, with
   its version and no install ID, so we know how many Macs use it. If you turn on
   [Send performance data](docs/features/telemetry.md), it sends one small report a day
-  with load times, frame rates and your Mac's model. That report has no names, files or
+  with load times, frame rates, memory and energy use, and whether the app crashed. The
+  report also holds the Workshop IDs of wallpapers you used, your Mac's model, hardware
+  and macOS version, and a random install ID. It has no names, files or
   account details, and turning it off deletes what was sent. Sign-ins and passwords stay
   on your Mac.
 - **Signed updates.** Sparkle checks WallpaperMachine’s signed feed and verifies the

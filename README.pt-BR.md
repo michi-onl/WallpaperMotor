@@ -135,7 +135,9 @@ sem abrir a janela.
   [contagem diária](docs/features/telemetry.md#daily-active-count) de que foi usado naquele dia, com a
   versão e sem ID de instalação, para sabermos quantos Macs o usam. Se você ativar
   [Enviar dados de desempenho](docs/features/telemetry.md), ele envia um pequeno relatório por dia
-  com tempos de carregamento, taxas de quadros e o modelo do seu Mac. Esse relatório não tem nomes,
+  com tempos de carregamento, taxas de quadros, uso de memória e energia e se o app travou. O relatório
+  também inclui os IDs do Workshop dos papéis de parede que você usou, o modelo, o hardware e a versão do
+  macOS do seu Mac e um ID de instalação aleatório. Ele não tem nomes,
   arquivos nem dados de conta, e desativá-lo apaga o que já foi enviado. Suas sessões e senhas ficam no seu Mac.
 - **Atualizações assinadas.** O Sparkle verifica a assinatura da lista de atualizações do
   WallpaperMachine e do arquivo antes de extraí-lo. O download vem do nosso site, com o GitHub como
