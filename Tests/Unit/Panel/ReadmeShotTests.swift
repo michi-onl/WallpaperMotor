@@ -114,7 +114,7 @@ final class ReadmeShotTests: PanelTestCase {
 
   // MARK: The panel
 
-  /// The Library page in the dark appearance, once per wallpaper in `played` with that one playing.
+  /// The Library page in the light appearance, a new Mac's, once per wallpaper in `played` with that one playing.
   private func drawPanels(_ items: [Item], playing played: [Item]) async throws -> [NSImage] {
     let bridge = Bridge(noPointer: .init())
     let panel = try PanelFixture(
@@ -167,7 +167,7 @@ final class ReadmeShotTests: PanelTestCase {
 
     let host = ShellFixtureHost(panel: panel)
     defer { host.close() }
-    host.setDark(true)
+    host.setDark(false)
     host.layout(at: Self.panelSize)
     var images: [NSImage] = []
     for (item, option) in zip(played, options) {
