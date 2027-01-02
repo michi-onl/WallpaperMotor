@@ -33,13 +33,13 @@
 </p>
 
 <p>
-  <a href="#빠른-시작">빠른 시작</a>&ensp;·&ensp;
-  <a href="#앱-소개">앱 소개</a>&ensp;·&ensp;
-  <a href="#개인정보-보호와-보안">개인정보 보호와 보안</a>&ensp;·&ensp;
-  <a href="#자주-묻는-질문">자주 묻는 질문</a>&ensp;·&ensp;
-  <a href="#오픈-소스와-직접-빌드">직접 빌드하기</a>&ensp;·&ensp;
-  <a href="https://www.wallpapermachine.app/guides/">가이드(영문)</a>&ensp;·&ensp;
-  <a href="docs/README.md">문서(영문)</a>&ensp;·&ensp;
+  <a href="#빠른-시작">빠른 시작</a>&nbsp;·
+  <a href="#앱-소개">앱 소개</a>&nbsp;·
+  <a href="#개인정보-보호와-보안">개인정보 보호와 보안</a>&nbsp;·
+  <a href="#자주-묻는-질문">자주 묻는 질문</a>&nbsp;·
+  <a href="#오픈-소스와-직접-빌드">직접 빌드하기</a>&nbsp;·
+  <a href="https://www.wallpapermachine.app/guides/">가이드(영문)</a>&nbsp;·
+  <a href="docs/README.md">문서(영문)</a>&nbsp;·
   <a href="SPONSORS.md">후원하기</a>
 </p>
 
@@ -89,12 +89,13 @@ nix-darwin을 통한 선언적 설정 방법을 확인할 수 있습니다.
 
 앱은 창 하나로 되어 있습니다. 위쪽에 보관함(모든 배경화면, 즐겨찾기, 내 컬렉션), Steam 창작마당, pixiv, 설정 탭이 있고, 아래쪽 막대에 지금 재생 중인 항목이 표시됩니다.
 웹사이트의 [브라우저 데모](https://www.wallpapermachine.app/#app)에서 샘플 보관함으로 직접 써 볼 수 있습니다.
+
 창을 닫아도 앱은 메뉴 막대에서 계속 실행되며, 여기서 일시 정지, 재개, 음소거를 하거나
 이전·다음·무작위 배경화면으로 전환합니다. 디스플레이가 여러 대라면 각각 따로 조작합니다.
 로그인 시 자동 실행하도록 설정하면 창을 열지 않고 메뉴 막대에서 시작합니다.
 
 | 기능 | 설명 |
-| --- | --- |
+| :--- | :--- |
 | [**창작마당**](docs/features/workshop-downloads.md) | 로그인 없이 둘러보고, 여러 배경화면을 동시에 다운로드하고, 클릭 한 번으로 업데이트합니다. |
 | [**배경화면 옵션**](docs/features/wallpaper-properties.md) | 제작자가 만든 옵션을 바꾸고, 바로 미리 보고, 프리셋으로 저장합니다. |
 | [**재생목록**](docs/features/playlists.md) | 정해진 시간마다 또는 잠금을 해제할 때마다 배경화면을 바꾸거나, 낮과 밤 배경화면을 전환합니다. |
@@ -133,7 +134,7 @@ nix-darwin을 통한 선언적 설정 방법을 확인할 수 있습니다.
 ## 아키텍처
 
 | 계층 | 역할 |
-| --- | --- |
+| :--- | :--- |
 | **Swift 셸** | AppKit 앱입니다. 컨트롤 패널은 네이티브 SwiftUI([`App/Views/ControlPanel`](App/Views/ControlPanel))이고, [웹 배경화면](docs/features/web-wallpapers.md)은 별도의 웹 뷰에서 실행됩니다. |
 | **Rust 코어** | 렌더러([`Renderer/`](Renderer))입니다. 디스플레이, 배경화면 창, 동영상 디코딩, 오디오 캡처를 맡으며 uniffi로 Swift와 연결됩니다. |
 | **C++ 장면 엔진** | 프로젝트 자체 장면 엔진([`Renderer/Engine`](Renderer/Engine))으로, Rust 코어에 정적으로 링크되어 장면 배경화면을 그립니다. |

@@ -34,13 +34,13 @@
 </p>
 
 <p>
-  <a href="#quick-start">Quick start</a>&ensp;·&ensp;
-  <a href="#the-app">The app</a>&ensp;·&ensp;
-  <a href="#privacy-and-security">Privacy</a>&ensp;·&ensp;
-  <a href="#faq">FAQ</a>&ensp;·&ensp;
-  <a href="#build-from-source">Build it</a>&ensp;·&ensp;
-  <a href="https://www.wallpapermachine.app/guides/">Guides</a>&ensp;·&ensp;
-  <a href="docs/README.md">Documentation</a>&ensp;·&ensp;
+  <a href="#quick-start">Quick start</a>&nbsp;·
+  <a href="#the-app">The app</a>&nbsp;·
+  <a href="#privacy-and-security">Privacy</a>&nbsp;·
+  <a href="#faq">FAQ</a>&nbsp;·
+  <a href="#build-from-source">Build it</a>&nbsp;·
+  <a href="https://www.wallpapermachine.app/guides/">Guides</a>&nbsp;·
+  <a href="docs/README.md">Documentation</a>&nbsp;·
   <a href="SPONSORS.md">Sponsor</a>
 </p>
 
@@ -101,9 +101,9 @@ you have more than one. When it launches at login, it starts in the menu bar wit
 the window.
 
 | Feature | What it does |
-| --- | --- |
+| :--- | :--- |
 | [**Workshop**](docs/features/workshop-downloads.md) | Browse without signing in, download several wallpapers at once and update them in one click. |
-| [**Wallpaper options**](docs/features/wallpaper-properties.md) | Change the options its artist made, preview them live and save them as presets. |
+| [**Wallpaper options**](docs/features/wallpaper-properties.md) | Change the options the artist made, preview them live and save them as presets. |
 | [**Playlists**](docs/features/playlists.md) | Rotate wallpapers on a timer or at each unlock, or switch between day and night. |
 | [**Displays**](docs/features/display-layouts.md) | Give each display its own wallpaper, mirror another display, or save the wallpapers of several displays as a set. |
 | [**Battery and pausing**](docs/features/performance.md#playback) | Covered displays pause on their own. On battery, you can lower the quality or pause. |
@@ -142,7 +142,7 @@ The [documentation](docs/README.md) covers every feature.
 ## Architecture
 
 | Layer | What it does |
-| --- | --- |
+| :--- | :--- |
 | **Swift shell** | The AppKit app. Its control panel is native SwiftUI ([`App/Views/ControlPanel`](App/Views/ControlPanel)), and [web wallpapers](docs/features/web-wallpapers.md) run in web views of their own. |
 | **Rust core** | The renderer ([`Renderer/`](Renderer)): displays, wallpaper windows, video decode and audio capture, bridged to Swift with uniffi. |
 | **C++ scene engine** | The project's scene engine ([`Renderer/Engine`](Renderer/Engine)), statically linked into the Rust core, draws scene wallpapers. |

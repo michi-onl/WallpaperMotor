@@ -31,13 +31,13 @@
 </p>
 
 <p>
-  <a href="#快速开始">快速开始</a>&ensp;·&ensp;
-  <a href="#应用一览">应用一览</a>&ensp;·&ensp;
-  <a href="#隐私与安全">隐私与安全</a>&ensp;·&ensp;
-  <a href="#常见问题">常见问题</a>&ensp;·&ensp;
-  <a href="#开源与自行构建">自行构建</a>&ensp;·&ensp;
-  <a href="https://www.wallpapermachine.app/zh/guides/">使用指南</a>&ensp;·&ensp;
-  <a href="docs/README.md">文档（英文）</a>&ensp;·&ensp;
+  <a href="#快速开始">快速开始</a>&nbsp;·
+  <a href="#应用一览">应用一览</a>&nbsp;·
+  <a href="#隐私与安全">隐私与安全</a>&nbsp;·
+  <a href="#常见问题">常见问题</a>&nbsp;·
+  <a href="#开源与自行构建">自行构建</a>&nbsp;·
+  <a href="https://www.wallpapermachine.app/zh/guides/">使用指南</a>&nbsp;·
+  <a href="docs/README.md">文档（英文）</a>&nbsp;·
   <a href="SPONSORS.md">赞助</a>
 </p>
 
@@ -84,7 +84,7 @@ nix-darwin 声明式配置应用的方法。
 关闭窗口后，应用会继续在菜单栏中运行，你可以在那里暂停、恢复、静音，或切换到上一张、下一张或随机一张壁纸；有多台显示器时，每台显示器都可以单独操作。登录时自动启动的话，应用会直接在菜单栏中运行，不打开窗口。
 
 | 功能 | 作用 |
-| --- | --- |
+| :--- | :--- |
 | [**创意工坊**](docs/features/workshop-downloads.md) | 无需登录即可浏览，可同时下载多张壁纸，并一键更新。 |
 | [**壁纸选项**](docs/features/wallpaper-properties.md) | 调整作者提供的选项，实时预览效果，并保存为预设。 |
 | [**播放列表**](docs/features/playlists.md) | 按时间间隔或在每次解锁时更换壁纸，也可以在白天和夜晚的壁纸之间切换。 |
@@ -108,7 +108,7 @@ nix-darwin 声明式配置应用的方法。
 ## 架构
 
 | 层 | 作用 |
-| --- | --- |
+| :--- | :--- |
 | **Swift 外壳** | AppKit 应用。控制面板是原生 SwiftUI 界面（[`App/Views/ControlPanel`](App/Views/ControlPanel)），[网页壁纸](docs/features/web-wallpapers.md)在各自的 web view 中运行。 |
 | **Rust 核心** | 渲染器（[`Renderer/`](Renderer)）：负责显示器、壁纸窗口、视频解码和音频捕获，通过 uniffi 桥接到 Swift。 |
 | **C++ 场景引擎** | 本项目的场景引擎（[`Renderer/Engine`](Renderer/Engine)），静态链接进 Rust 核心，负责绘制场景壁纸。 |

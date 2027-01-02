@@ -10,8 +10,8 @@
 <h3>Papéis de parede do Wallpaper Engine, agora no macOS.</h3>
 
 <p>
-  Um app gratuito e de código aberto para Mac que reproduz papéis de parede de cena, de vídeo e web do Wallpaper Engine
-  do Workshop da Steam na sua mesa.
+  Um app gratuito e de código aberto para Mac que reproduz na sua mesa papéis de parede de cena, de vídeo e web
+  do Wallpaper Engine, direto do Workshop da Steam.
 </p>
 
 <p>
@@ -33,13 +33,13 @@
 </p>
 
 <p>
-  <a href="#início-rápido">Início rápido</a>&ensp;·&ensp;
-  <a href="#o-app">O app</a>&ensp;·&ensp;
-  <a href="#privacidade-e-segurança">Privacidade</a>&ensp;·&ensp;
-  <a href="#perguntas-frequentes">Perguntas frequentes</a>&ensp;·&ensp;
-  <a href="#compilar-a-partir-do-código-fonte">Compile você mesmo</a>&ensp;·&ensp;
-  <a href="https://www.wallpapermachine.app/guides/">Guias (em inglês)</a>&ensp;·&ensp;
-  <a href="docs/README.md">Documentação (em inglês)</a>&ensp;·&ensp;
+  <a href="#início-rápido">Início rápido</a>&nbsp;·
+  <a href="#o-app">O app</a>&nbsp;·
+  <a href="#privacidade-e-segurança">Privacidade</a>&nbsp;·
+  <a href="#perguntas-frequentes">Perguntas frequentes</a>&nbsp;·
+  <a href="#compilar-a-partir-do-código-fonte">Compile você mesmo</a>&nbsp;·
+  <a href="https://www.wallpapermachine.app/guides/">Guias (em inglês)</a>&nbsp;·
+  <a href="docs/README.md">Documentação (em inglês)</a>&nbsp;·
   <a href="SPONSORS.md">Patrocine</a>
 </p>
 
@@ -97,7 +97,7 @@ ou ir para o papel de parede anterior, o próximo ou um aleatório, em cada moni
 sem abrir a janela.
 
 | Recurso | O que faz |
-| --- | --- |
+| :--- | :--- |
 | [**Workshop**](docs/features/workshop-downloads.md) | Navegue sem iniciar sessão, baixe vários papéis de parede ao mesmo tempo e atualize-os com um clique. |
 | [**Opções do papel de parede**](docs/features/wallpaper-properties.md) | Altere as opções que o artista criou, veja o resultado ao vivo e salve-as como predefinições. |
 | [**Playlists**](docs/features/playlists.md) | Alterne papéis de parede por tempo ou a cada desbloqueio, ou entre o dia e a noite. |
@@ -136,7 +136,7 @@ A [documentação](docs/README.md) (em inglês) descreve todos os recursos.
 ## Arquitetura
 
 | Camada | O que faz |
-| --- | --- |
+| :--- | :--- |
 | **Shell em Swift** | O app AppKit. O painel de controle é SwiftUI nativo ([`App/Views/ControlPanel`](App/Views/ControlPanel)), e os [papéis de parede web](docs/features/web-wallpapers.md) rodam em web views próprias. |
 | **Núcleo em Rust** | O renderizador ([`Renderer/`](Renderer)): monitores, janelas de papel de parede, decodificação de vídeo e captura de áudio, ligado ao Swift com uniffi. |
 | **Motor de cenas em C++** | O motor de cenas do projeto ([`Renderer/Engine`](Renderer/Engine)), vinculado estaticamente ao núcleo em Rust, desenha os papéis de parede de cena. |
