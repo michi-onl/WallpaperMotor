@@ -302,10 +302,24 @@ Engine you own. The app bundles neither.
 
 ---
 
+<details>
+<summary><sub>Wallpapers shown at the top</sub></summary>
+
+- [千咲 · 不散的春之花](https://steamcommunity.com/sharedfiles/filedetails/?id=3632513108) by 夜莺Night
+- [Cyberpunk: Edgerunner-Lucy](https://steamcommunity.com/sharedfiles/filedetails/?id=3521337568) by 凉粥
+- [RedBull F1 2026](https://steamcommunity.com/sharedfiles/filedetails/?id=3648679058) by a bad driver
+- [流萤 · 仲夏萤火之约](https://steamcommunity.com/sharedfiles/filedetails/?id=3276911872) by 夜莺Night
+- [绝区零 · 艾莲乔](https://steamcommunity.com/sharedfiles/filedetails/?id=3288938880) by BIGDEECK
+- [Into The Abyss](https://steamcommunity.com/sharedfiles/filedetails/?id=3626305963) by Blloopy
+
+All artwork rights remain with their owners.
+
+</details>
+
 <p>
   <sub>
-    A project of <a href="https://mmfoundation.dev/">MMFoundation</a>. Not affiliated with Wallpaper Engine or Valve.<br>
-    Wallpapers shown: <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3632513108">千咲 · 不散的春之花</a> and <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3276911872">流萤 · 仲夏萤火之约</a> by 夜莺Night, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3521337568">Cyberpunk: Edgerunner-Lucy</a> by 凉粥, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3648679058">RedBull F1 2026</a> by a bad driver, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3288938880">绝区零 · 艾莲乔</a> by BIGDEECK and <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3626305963">Into The Abyss</a> by Blloopy. All artwork rights remain with their owners.<br>
-    Friend link: <a href="https://linux.do">linux.do</a> (Where possible begins)
+    A project of <a href="https://mmfoundation.dev/">MMFoundation</a>, not affiliated with Wallpaper Engine or Valve.
+    &ensp;·&ensp;
+    Friend link: <a href="https://linux.do">linux.do</a>
   </sub>
 </p>

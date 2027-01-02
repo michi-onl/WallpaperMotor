@@ -212,9 +212,24 @@ WallpaperMachine 是 [MMFoundation](https://mmfoundation.dev/zh/) 的项目。MM
 
 ---
 
+<details>
+<summary><sub>顶部图中的壁纸</sub></summary>
+
+- 夜莺Night 的 [千咲 · 不散的春之花](https://steamcommunity.com/sharedfiles/filedetails/?id=3632513108)
+- 凉粥 的 [Cyberpunk: Edgerunner-Lucy](https://steamcommunity.com/sharedfiles/filedetails/?id=3521337568)
+- a bad driver 的 [RedBull F1 2026](https://steamcommunity.com/sharedfiles/filedetails/?id=3648679058)
+- 夜莺Night 的 [流萤 · 仲夏萤火之约](https://steamcommunity.com/sharedfiles/filedetails/?id=3276911872)
+- BIGDEECK 的 [绝区零 · 艾莲乔](https://steamcommunity.com/sharedfiles/filedetails/?id=3288938880)
+- Blloopy 的 [Into The Abyss](https://steamcommunity.com/sharedfiles/filedetails/?id=3626305963)
+
+所有作品的版权归其所有者。
+
+</details>
+
 <p>
   <sub>
-    <a href="https://mmfoundation.dev/zh/">MMFoundation</a> 的项目，与 Wallpaper Engine 及 Valve 均无关联。<br>图中壁纸：夜莺Night 的 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3632513108">千咲 · 不散的春之花</a>和<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3276911872">流萤 · 仲夏萤火之约</a>，凉粥的 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3521337568">Cyberpunk: Edgerunner-Lucy</a>，a bad driver 的 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3648679058">RedBull F1 2026</a>，BIGDEECK 的 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3288938880">绝区零 · 艾莲乔</a>，以及 Blloopy 的 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3626305963">Into The Abyss</a>。所有作品的版权归其所有者。<br>
-    友情链接：<a href="https://linux.do">linux.do</a>（一切可能，从这里开始）
+    <a href="https://mmfoundation.dev/zh/">MMFoundation</a> 的项目，与 Wallpaper Engine 及 Valve 均无关联。
+    &ensp;·&ensp;
+    友情链接：<a href="https://linux.do">linux.do</a>
   </sub>
 </p>
