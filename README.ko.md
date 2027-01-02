@@ -138,7 +138,7 @@ nix-darwin을 통한 선언적 설정 방법을 확인할 수 있습니다.
 - **서명된 업데이트.** Sparkle은 WallpaperMachine의 업데이트 목록과 설치 파일의 서명을
   확인한 뒤 압축을 풉니다. 공식 웹사이트를 먼저 사용하고 연결이 실패하면 GitHub에서
   다시 시도합니다. [다운로드와 재시작 시점은 직접 선택합니다](docs/features/updates.md).
-- **잦은 릴리스.** 모든 버전은 영어와 简体中文으로 [변경 내역](CHANGELOG.md)에 정리됩니다.
+- **변경 내역.** 모든 버전은 영어와 简体中文으로 [변경 내역](CHANGELOG.md)에 정리됩니다.
 - **문제 보고.** 배경화면 세부 정보의 **작동하지 않나요? GitHub에 문제 보고**를 누르면
   내용이 미리 채워진 [이슈](https://github.com/WallpaperMachine/WallpaperMachine/issues)가 열리고,
   [진단 정보 보고서](docs/features/diagnostics.md)는 공유하기 전에 홈 폴더,
@@ -243,7 +243,7 @@ Mac 사용자 이름, Steam 계정 이름은 자동으로 가려집니다.
 </details>
 
 <details>
-<summary><b>WallpaperMachine은 정말 무료인가요?</b></summary>
+<summary><b>WallpaperMachine은 무료인가요?</b></summary>
 
 네. 서명된 빌드는 무료이고, 소스 코드 전체가 공개되어 있어서 직접 빌드해도 됩니다.
 프로젝트를 후원하고 싶다면 WallpaperMachine을 만드는 MMFoundation을

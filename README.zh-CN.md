@@ -114,9 +114,9 @@ nix-darwin 声明式配置应用的方法。
   ```sh
   gh attestation verify WallpaperMachine-*-arm64.dmg --repo WallpaperMachine/WallpaperMachine
   ```
-- **没有追踪。** 应用会连接 Steam 以使用创意工坊，在你打开 pixiv 时连接 pixiv，并连接官网（或 GitHub）检查更新。应用每天还会发送一次[使用计数](docs/features/telemetry.md#daily-active-count)，只说明它当天运行过，带有版本号，不带安装 ID，用来统计有多少台 Mac 在用。如果你打开[发送性能数据](docs/features/telemetry.md)，应用每天会发送一份小报告，内容是加载耗时、帧率和你的 Mac 型号。报告不包含名称、文件或账户信息，关闭后会删除已发送的数据。登录信息和密码保存在你的 Mac 上。
+- **隐私。** 应用会连接 Steam 以使用创意工坊，在你打开 pixiv 时连接 pixiv，并连接官网（或 GitHub）检查更新。应用每天还会发送一次[使用计数](docs/features/telemetry.md#daily-active-count)，只说明它当天运行过，带有版本号，不带安装 ID，用来统计有多少台 Mac 在用。如果你打开[发送性能数据](docs/features/telemetry.md)，应用每天会发送一份小报告，内容是加载耗时、帧率和你的 Mac 型号。报告不包含名称、文件或账户信息，关闭后会删除已发送的数据。登录信息和密码保存在你的 Mac 上。
 - **签名更新。** Sparkle 会验证 WallpaperMachine 的更新列表，并在解压前验证安装包的签名。更新优先从官网下载，GitHub 是备用源；[何时下载、何时重启由你决定](docs/features/updates.md)。
-- **频繁更新。** [更新日志](CHANGELOG.md)以英文和简体中文记录每一个版本。
+- **更新日志。** [更新日志](CHANGELOG.md)以英文和简体中文记录每一个版本。
 - **问题反馈。** 任意壁纸详情中的**无法正常使用？在 GitHub 上反馈**会打开一个预先填好的 [issue](https://github.com/WallpaperMachine/WallpaperMachine/issues)；[诊断报告](docs/features/diagnostics.md)会在你分享之前移除你的个人文件夹路径、Mac 用户名和 Steam 账户名。
 
 ## 架构
@@ -183,7 +183,7 @@ WallpaperMachine 为搭载 Apple 芯片（M1 或更新机型）、运行 macOS 1
 </details>
 
 <details>
-<summary><b>WallpaperMachine 真的免费吗？</b></summary>
+<summary><b>WallpaperMachine 免费吗？</b></summary>
 
 是的。签名版免费下载，如果你更想自己构建，完整源代码就在这里。想支持这个项目，可以在 [Open Collective](https://opencollective.com/mmfoundation) 上赞助开发 WallpaperMachine 的 MMFoundation。网站上的[优先支持](https://www.wallpapermachine.app/zh/pricing/)是一项付费服务，你的问题会优先得到回复。它不购买任何许可：有没有它，应用都一样。两者的说明见 [SPONSORS.md](SPONSORS.md)（英文）。
 

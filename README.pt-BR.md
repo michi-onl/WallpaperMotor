@@ -130,7 +130,7 @@ sem abrir a janela.
   ```sh
   gh attestation verify WallpaperMachine-*-arm64.dmg --repo WallpaperMachine/WallpaperMachine
   ```
-- **Sem rastreamento.** O app se conecta à Steam para o Workshop, ao pixiv quando você o abre e
+- **Privacidade.** O app se conecta à Steam para o Workshop, ao pixiv quando você o abre e
   ao nosso site (ou ao GitHub) para verificar atualizações. Ele também envia uma
   [contagem diária](docs/features/telemetry.md#daily-active-count) de que foi usado naquele dia, com a
   versão e sem ID de instalação, para sabermos quantos Macs o usam. Se você ativar
@@ -140,7 +140,7 @@ sem abrir a janela.
 - **Atualizações assinadas.** O Sparkle verifica a assinatura da lista de atualizações do
   WallpaperMachine e do arquivo antes de extraí-lo. O download vem do nosso site, com o GitHub como
   alternativa; [você escolhe quando baixar e reiniciar](docs/features/updates.md).
-- **Versões frequentes.** O [changelog](CHANGELOG.md) descreve cada versão, em inglês e 简体中文.
+- **Changelog.** O [changelog](CHANGELOG.md) descreve cada versão, em inglês e 简体中文.
 - **Relatos de problemas.** **Não funciona? Relatar no GitHub**, nos detalhes de
   qualquer papel de parede, abre uma
   [issue](https://github.com/WallpaperMachine/WallpaperMachine/issues) já preenchida, e os
@@ -248,7 +248,7 @@ fora do modo global, encaminhe `steamserver.net`, `steamcontent.com`,
 </details>
 
 <details>
-<summary><b>O WallpaperMachine é mesmo gratuito?</b></summary>
+<summary><b>O WallpaperMachine é gratuito?</b></summary>
 
 Sim. O download assinado é gratuito, e o código-fonte completo está aqui se você
 preferir compilar você mesmo. Para apoiar o projeto,

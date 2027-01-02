@@ -63,9 +63,9 @@
 
 1. **Download** the [free disk image](https://www.wallpapermachine.app/download) for the latest version.
 2. **Install**: open it and drag WallpaperMachine to Applications.
-3. **Open** it. Releases after 1.8.2 are notarized by Apple and open right away.
-   1.8.2 and older aren't, so macOS holds their first launch: click **Open Anyway**
-   in System Settings → Privacy & Security, once.
+3. **Open** it. Apple notarized the releases after 1.8.2, so they open right away. macOS
+   blocks the first launch of 1.8.2 and older until you click **Open Anyway** in
+   System Settings → Privacy & Security.
 
 With [Homebrew](https://brew.sh), one command does the first two steps:
 
@@ -77,8 +77,8 @@ For Nix, the [Nix guide](docs/nix.md) covers the flake package and declarative
 configuration with Home Manager or nix-darwin.
 
 On first launch, a guide helps you set up the app. The app checks for updates and asks before downloading.
-The [install guide](https://www.wallpapermachine.app/guides/install/) walks through
-every step with pictures.
+The [install guide](https://www.wallpapermachine.app/guides/install/) shows each
+step with pictures.
 
 - **Without a Steam account:** the bundled video wallpaper Aurora Drift, pixiv illustrations,
   your own videos and pictures, and browsing the whole Workshop.
@@ -106,19 +106,19 @@ the window.
 | [**Preview**](docs/features/wallpaper-properties.md#live-preview) | Try an installed scene, video or web wallpaper in its own window, with the current options and separate playback controls, before changing the desktop. Sliders, colours and switches show in it as you change them. |
 | [**Workshop**](docs/features/workshop-downloads.md) | Browse the live Steam Workshop without signing in, including [collections and each author's wallpapers](docs/features/workshop-downloads.md#collections-authors-and-subscriptions) and an item's newest [comments](docs/features/workshop-downloads.md#comments). Sign in to Steam to see your subscriptions and favorites, and to subscribe or unsubscribe. With a Steam account that owns Wallpaper Engine, you can download several wallpapers at once in the app. It checks once a day for [updates](docs/features/workshop-downloads.md#updates) to the ones you have, and you install them in one click. |
 | [**pixiv**](docs/features/pixiv.md) | Browse pixiv's illustration rankings and search by tag. Save any page of a work as a still wallpaper. Sign in to pixiv for members-only works and, if your account allows them, R-18. |
-| [**Settings**](docs/features/wallpaper-properties.md#properties) | Change every option the wallpaper's artist made, plus [Wallpaper Engine’s own colour adjustments, image filters, flip, mouse parallax and playback rate](docs/features/wallpaper-properties.md#wallpaper-engine-options) for scenes and videos. Changes are saved when you apply them. [Named property presets](docs/features/wallpaper-properties.md#property-presets) keep several versions and can be exported or imported. An optional switch in Settings [shows your edits on the desktop](docs/features/wallpaper-properties.md#showing-edits-on-the-desktop) as you make them. |
+| [**Settings**](docs/features/wallpaper-properties.md#properties) | Change every option the wallpaper's artist made, plus [Wallpaper Engine’s own colour adjustments, image filters, flip, mouse parallax and playback rate](docs/features/wallpaper-properties.md#wallpaper-engine-options) for scenes and videos. Applying a wallpaper saves your changes. [Named property presets](docs/features/wallpaper-properties.md#property-presets) keep several versions and can be exported or imported. An optional switch in Settings [shows your edits on the desktop](docs/features/wallpaper-properties.md#showing-edits-on-the-desktop) as you make them. |
 | [**Music**](docs/features/audio-response.md) | Turn on Audio response and wallpapers made for sound react to what your Mac plays. [Media integration](docs/features/media-integration.md) is on by default, so wallpapers with a music display show the current song. |
 | [**Playlists**](docs/features/playlists.md) | Let each display rotate through all wallpapers, favorites, its own list or a [local collection](docs/features/control-panel.md#local-collections), on a timer or each time you unlock the Mac. Click Play or Shuffle on a collection to start one. You can reorder a list, save named playback plans, or switch between a day and a night wallpaper. If a wallpaper fails to apply, the playlist skips it temporarily. |
 | [**Displays**](docs/features/control-panel.md#target-display) | Every display gets its own wallpaper, or mirrors another, with its own scaling, position, frame rate and volume. [Fit with blurred backdrop](docs/features/wallpaper-properties.md#fit-with-blurred-backdrop) shows a wallpaper whole on a screen of another shape and fills the edges with a blurred copy instead of black bars. [Apply one wallpaper to every display, copy or swap wallpapers and save multi-display arrangements](docs/features/display-layouts.md) to restore their wallpaper choices from Settings or Shortcuts. |
 | [**Battery**](docs/features/performance.md#playback) | On battery, wallpapers can keep running, drop to a render scale and frame rate you choose, pause, or pause only while you work in other apps. Low Power Mode, a hot Mac and a low battery can lower quality the same way instead of pausing. This is off until you turn it on. [Performance](docs/features/performance.md) covers the other playback and quality settings. |
-| [**Energy**](docs/features/performance.md#energy-use) | Settings → Performance shows the power the app draws and, on a laptop, its share of a full charge per hour. Change a setting there and it compares before and after. Each installed wallpaper gets its own rating once it has been measured. |
+| [**Energy**](docs/features/performance.md#energy-use) | Settings → Performance shows the power the app draws and, on a laptop, its share of a full charge per hour. Change a setting there and it compares before and after. Each installed wallpaper gets its own rating once the app has measured it. |
 | [**Native**](docs/features/appearance.md) | Follows the macOS light or dark appearance and your accent colour. Available in English, [简体中文, 繁體中文, 日本語, 한국어 or Português](docs/features/control-panel.md#language). |
 | [**Import**](docs/features/control-panel.md#downloads-and-import) | Bring the Wallpaper Engine folders you already have, or your own videos and pictures. Drop them on the library or the Dock icon, or use Import; the app copies them and leaves the originals alone. |
 | [**Linked folders**](docs/features/linked-folders.md) | Link a folder of your own wallpapers, and anything you add to it shows up in the library. Turn on **Mirror deletions** to also remove what you delete from the folder. |
 | [**Keep your setup**](docs/features/backup-restore.md#local-backup-and-restore) | Export your settings and retained files, and optionally the whole wallpaper library. You can preview conflicts before restoring. The restore runs at the next launch and is recoverable. Sign-ins and passwords stay on this Mac. |
 | [**External drive**](docs/features/library-location.md) | Keep the wallpaper library and downloads on an external drive or in another folder, and move them back to this Mac at any time. Settings and Steam sign-ins stay on this Mac. |
 | [**Picture placement**](docs/features/wallpaper-properties.md#image-placement) | Drag, position and zoom imported pictures and saved pixiv pages separately for each display, without changing the original image. |
-| [**Desktop widgets**](docs/features/desktop-widgets.md) | Put clocks (digital, analog or another city's), dates (in other calendars too), a month calendar, notes, countdowns, a greeting, the battery level and the next sunrise or sunset on the desktop over any wallpaper. They stay when the wallpaper changes. Start from a ready-made widget (a big clock, a clock over its date, world clocks, a lunar date and more) or a blank one. On a large canvas of each display, drag widgets into place and resize or turn them by their handles; the selected widget's controls are beside the canvas. Style them with any installed font, italic, letter spacing and case, a colour or a gradient, an outline, a glow, a shadow of any colour and direction, a background plate and a tilt, or pick a ready-made style such as Neon or Glass. Clocks can stack their numbers or drop AM/PM, and clock faces can show numbers or minute ticks. |
+| [**Desktop widgets**](docs/features/desktop-widgets.md) | Put clocks (digital, analog or another city's), dates (in other calendars too), a month calendar, notes, countdowns, a greeting, the battery level and the next sunrise or sunset on the desktop over any wallpaper. They stay when the wallpaper changes. Start from a blank widget or a ready-made one, such as a big clock, world clocks, a clock over its date or a lunar date. Drag widgets into place on a large canvas of each display, and resize or turn them by their handles. The selected widget's controls are beside the canvas. Style them with any installed font, italic, letter spacing and case, a colour or a gradient, an outline, a glow, a shadow of any colour and direction, a background plate and a tilt, or pick a ready-made style such as Neon or Glass. Clocks can stack their numbers or drop AM/PM, and clock faces can show numbers or minute ticks. |
 | [**Automatic pausing**](docs/architecture.md#desktop-wallpaper-windows-and-private-api-handling) | When a display is covered, its wallpaper stops. Sleep or lock pauses all of them. [Playback rules](docs/features/performance.md#playback) can also pause or mute them while another app plays sound, while any other app or one you choose is in front, while an app you choose is running, when the battery is low, in Low Power Mode, when the Mac runs hot, during a Focus, or once nobody has touched the keyboard, mouse or trackpad for a while. With several displays, you can also keep only the one you are using playing. These rules never undo a pause you set yourself. |
 | [**Automation**](docs/features/automation.md) | Change wallpapers by weekday and time, by sunrise and sunset (calculated locally), or with light and dark appearance. Set [a different wallpaper for each desktop](docs/features/spaces.md), or a temporary wallpaper or playlist for a Focus. Keyboard shortcuts, Shortcuts, Siri, Spotlight and links can control playback, mute every wallpaper, pick a random wallpaper, and apply wallpapers, saved playlists or property presets. |
 | [**Lock screen**](docs/features/lock-screen.md) | Scene, video, web and still wallpapers can animate the lock screen too. Experimental and off by default. |
@@ -135,7 +135,7 @@ the window.
   ```sh
   gh attestation verify WallpaperMachine-*-arm64.dmg --repo WallpaperMachine/WallpaperMachine
   ```
-- **No tracking.** The app connects to Steam for the Workshop, to pixiv when you open
+- **Privacy.** The app connects to Steam for the Workshop, to pixiv when you open
   it, and to our website (or GitHub) for update checks. It also sends a
   [daily count](docs/features/telemetry.md#daily-active-count) that it ran that day, with
   its version and no install ID, so we know how many Macs use it. If you turn on
@@ -146,7 +146,7 @@ the window.
 - **Signed updates.** Sparkle checks WallpaperMachine’s signed feed and verifies the
   archive before extraction. Updates come through our website with GitHub as a backup;
   [you choose when to download and restart](docs/features/updates.md).
-- **Frequent releases.** The [changelog](CHANGELOG.md) covers every version, in English
+- **Changelog.** The [changelog](CHANGELOG.md) covers every version, in English
   and 简体中文.
 - **Problem reports.** **Not working? Report on GitHub** in any
   wallpaper's details opens a prefilled
@@ -164,7 +164,7 @@ the window.
 | **Metal** | Scenes render natively on Metal. If the native renderer cannot draw a scene, the scene keeps its last picture and the app says why in [Settings → Performance](docs/features/performance.md). Video wallpapers play with the app's own players (AVFoundation, and a WebM player for WebM and Matroska files). |
 | **Lock screen** | A sandboxed ExtensionKit extension ([`Extension/`](Extension)). |
 
-How the pieces talk to each other: [docs/architecture.md](docs/architecture.md).
+How the parts communicate: [docs/architecture.md](docs/architecture.md).
 Where each file lives: [docs/repository-layout.md](docs/repository-layout.md).
 
 ## FAQ
@@ -232,11 +232,11 @@ install the same signed disk image with
 [Homebrew](https://formulae.brew.sh/cask/wallpapermachine)
 (`brew install --cask wallpapermachine`), or
 [build it from the source](#build-from-source). Releases after 1.8.2
-are signed with a Developer ID and notarized by Apple, so they open right away;
-1.8.2 and older are not notarized, so macOS holds their first launch until you
+are signed with a Developer ID and notarized by Apple, so they open right away.
+macOS blocks the first launch of 1.8.2 and older, which are not notarized, until you
 click Open Anyway in System Settings → Privacy & Security. The
-[install guide](https://www.wallpapermachine.app/guides/install/) walks through
-it, from the download to the first-run guide. From then on the app checks for
+[install guide](https://www.wallpapermachine.app/guides/install/) covers
+everything from the download to the first-run guide. After that, the app checks for
 new versions itself. Choose the version in the menu bar to read its notes and install it.
 A copy installed with Homebrew offers the same update.
 
@@ -255,7 +255,7 @@ outside global mode, route `steamserver.net`, `steamcontent.com`,
 </details>
 
 <details>
-<summary><b>Is WallpaperMachine really free?</b></summary>
+<summary><b>Is WallpaperMachine free?</b></summary>
 
 Yes. The signed download is free, and the complete source is here if you
 would rather build it yourself. To support the project,
@@ -351,8 +351,8 @@ no code needed ([how it reaches the app](docs/localization.md#contributing-trans
 ## Sponsors
 
 WallpaperMachine is a project of [MMFoundation](https://mmfoundation.dev/), which takes
-sponsorship on [Open Collective](https://opencollective.com/mmfoundation), where every
-contribution and every expense is public. Sponsors appear here: a company with its logo
+sponsorship on [Open Collective](https://opencollective.com/mmfoundation). Every
+contribution and expense is public there. Sponsors appear here: a company with its logo
 and a link, a person with their avatar. Sponsoring does not unlock any features. [SPONSORS.md](SPONSORS.md) explains how to give.
 
 <!-- MMFoundation's sponsors, drawn by Open Collective and kept current there (its images are
@@ -380,10 +380,10 @@ and a link, a person with their avatar. Sponsoring does not unlock any features.
 ## Priority Support members
 
 Thank you to every Priority Support member. Those who choose to be shown are listed here and on the
-[thank-you wall](https://www.wallpapermachine.app/#sponsors). Members who bought it
-under its earlier name, Supporter, keep the place it promised them. New buyers can
-choose to appear on the thank-you wall. It's off by default and isn't part of what
-they buy.
+[thank-you wall](https://www.wallpapermachine.app/#sponsors). The listing is off by
+default for new buyers and isn't part of what they buy. Members who bought Priority
+Support under its earlier name, Supporter, keep the place they were promised.
+
 [Priority Support](https://www.wallpapermachine.app/pricing/) is a paid service
 that answers your questions first; the app and its source stay free for everyone.
 To sponsor the project, see [SPONSORS.md](SPONSORS.md).
@@ -401,7 +401,7 @@ The source is offered under the GNU General Public License, version 3 only
 recorded in [ThirdParty/provenance.json](ThirdParty/provenance.json). Every recipient
 keeps every right the GPL grants, whether or not they buy Priority Support.
 
-[LICENSING.md](LICENSING.md) is the account of where the code comes from, the license of
+[LICENSING.md](LICENSING.md) explains where the code comes from, the license of
 each third-party component, Priority Support, and where the source of each download is. The
 Apache-2.0 and GPL-3.0 components the build used to link (MoltenVK, the Vulkan loader,
 SPIRV-Tools, glslang, the vendored spirv_reflect, and the spirv Rust crate) were removed
